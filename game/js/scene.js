@@ -3,7 +3,7 @@
    좌표: x = 뒷벽을 따라 오른쪽, z = 앞(카메라 쪽), y = 위 */
 
 const T = THREE;
-const VIEW = { W:1320, H:816 };
+const VIEW = { W:1600, H:900 };
 let GL = null, root = null, cur = null;
 
 function glRenderer(){
@@ -165,7 +165,7 @@ const A = {
     wbox(L, -6, -6, 0, L.w + 12, 8, 16, f); wbox(L, -6, L.h - 2, 0, L.w + 12, 8, 8, f); wbox(L, -6, 0, 0, 8, L.h, 8, f); wbox(L, L.w - 2, 0, 0, 8, L.h, 8, f);
     if (o.open){
       wbox(L, L.w * .5, 0, 18, L.w * .5, L.h, 2, '#bfe3ea', { transparent:true, opacity:.55 });
-      for (let i = 0; i < 7; i++) wbox(L, -14 + i * 10, -18, 8 + (i % 2) * 14 + i * 3, 10, L.h + 26 - i * 4, 4, i % 2 ? '#f08a6b' : '#f7a080');
+      const cu = wbox(L, -10, -6, 26, 46, L.h + 12, 6, '#f7a080'); cu.rotation.y = L.wall === 'B' ? .5 : -.5;   // 바람에 날리는 커튼 한 장
     } else {
       wbox(L, L.w/2 - 3, 0, 0, 6, L.h, 6, f);
       for (let i = 0; i < 6; i++) wbox(L, 0, L.h - 8 - i * 7, 6, L.w, 4, 7, '#fbf6e8');
@@ -225,7 +225,7 @@ const A = {
     mount(L, (g, W, H) => { rr(g, 0, 0, W, H, 0, '#c58a4e'); g.fillStyle = '#a8713d'; for (let x = 0; x < W; x += 46) g.fillRect(x, 0, 2, H); }, '#7a4a28', 5);
     const t = (u, h, c) => wbox(L, u, L.h - h - 16, 8, 6, h, 5, c);
     t(36, 165, '#8a5a34'); wbox(L, 16, L.h - 196, 8, 46, 12, 5, '#7f8b95'); t(106, 120, '#8a5a34'); wbox(L, 92, L.h - 166, 8, 34, 36, 4, '#aeb7bd');
-    wbox(L, 168, L.h - 112, 8, 62, 52, 22, '#3ea35a'); wbox(L, 228, L.h - 92, 8, 40, 8, 8, '#3ea35a'); t(L.w - 22, 96, '#8a5a34'); wbox(L, L.w - 32, L.h - 136, 8, 26, 30, 5, '#aeb7bd');
+    wbox(L, 168, L.h - 30, 4, 4, 18, 4, '#8a5a34'); wbox(L, 150, L.h - 96, 4, 50, 66, 26, '#3ea35a'); wbox(L, 140, L.h - 40, 4, 70, 8, 26, '#3ea35a'); t(L.w - 22, 96, '#8a5a34'); wbox(L, L.w - 32, L.h - 136, 8, 26, 30, 5, '#aeb7bd');
   },
 
   /* ───────── 바닥에 놓인 가구 ───────── */
@@ -347,7 +347,7 @@ const A = {
   },
   ballBasket(L){
     const C = ['#d9493f','#fff','#f7c94b','#2f7fc1','#ef7f3a','#3ea35a'];
-    [0,1].forEach(k => [0,1,2].forEach(i => [0,1].forEach(j => ball(L.x + 34 + i * 56, 30 + k * 50, L.z + 34 + j * 56 + k * 6, 27, C[(i + j * 2 + k * 3) % 6]))));
+    [0,1].forEach(k => [0,1,2].forEach(i => [0,1].forEach(j => ball(L.x + 40 + i * 52, 28 + k * 44, L.z + 42 + j * 52, 21, C[(i + j * 2 + k * 3) % 6]))));
     const b = '#6b7580';
     [[0,0],[L.w-5,0],[0,L.d-5],[L.w-5,L.d-5]].forEach(([a,c]) => box(L.x + a, 0, L.z + c, 5, L.h, 5, b));
     [10, L.h * .55, L.h].forEach(y => { box(L.x, y, L.z + L.d - 5, L.w, 4, 5, b); box(L.x, y, L.z, L.w, 4, 5, b); box(L.x + L.w - 5, y, L.z, 5, 4, L.d, b); box(L.x, y, L.z, 5, 4, L.d, b); });
@@ -511,7 +511,6 @@ function classDeco(){
   bookcase({ x:6, z:700, w:66, d:210, h:150, face:'x' });
   desk3d(130, 560); desk3d(350, 560); desk3d(570, 560, { cc:'#7fc06a' });
   plant(52, 56, 1.1);
-  cyl(640, 0, 40, 26, 58, '#7fb0d0', { top:30 });
 }
 function labDeco(){
   bookcase({ x:6, z:640, w:66, d:220, h:190, face:'x', c:'#78b49f' });
@@ -524,7 +523,7 @@ const LAYOUT = {
     classroom:{ room:ROOM.classroom, deco:classDeco, at:{
       door:{ wall:'L', a:420, y:0, w:112, h:210 }, window:{ wall:'L', a:100, y:96, w:270, h:130 }, clock:{ wall:'B', a:44, y:172, w:58, h:58 },
       board:{ wall:'B', a:130, y:90, w:400, h:136 }, timetable:{ wall:'B', a:560, y:90, w:104, h:136 }, locker:{ x:700, z:4, w:190, d:60, h:162 },
-      arttable:{ x:210, z:220, w:290, d:176, h:76 }, desk:{ x:610, z:270, w:130, d:126, h:100 }, minjun:{ foot:[110, 300] }, teacher:{ foot:[628, 170] } } },
+      arttable:{ x:210, z:220, w:290, d:176, h:76 }, desk:{ x:610, z:270, w:130, d:126, h:100 }, minjun:{ foot:[110, 300] }, teacher:{ foot:[820, 420] } } },
     storage:{ room:ROOM.storage, deco(){ stackBox(760, 20, '#e3b878'); stackBox(860, 90, '#d59a5a'); bookcase({ x:6, z:560, w:60, d:180, h:150, face:'x', c:'#8f6a42' }); plant(50, 90, .9, '#4faa55'); poster('L', 90, 110, 96, 96, '#fff8e6', '#ef7f3a'); }, at:{
       cabinet:{ x:4, z:220, w:76, d:230, h:196, face:'x' }, roles:{ wall:'B', a:80, y:82, w:120, h:150 }, shelf:{ x:240, z:4, w:230, d:66, h:206 }, record:{ wall:'B', a:500, y:100, w:90, h:122 },
       basket:{ x:320, z:290, w:190, d:130, h:66 }, seoa:{ foot:[610, 300] }, door:{ wall:'B', a:640, y:0, w:112, h:210 } } }
@@ -533,7 +532,7 @@ const LAYOUT = {
     lab:{ room:ROOM.lab, deco:labDeco, at:{
       schedule:{ wall:'L', a:370, y:88, w:116, h:140 }, sink:{ x:150, z:4, w:370, d:128, h:92, face:'z' }, faucet:{ box:[310, 92, 4, 56, 74, 64] }, drain:{ box:[292, 88, 44, 90, 6, 60] },
       puddle:{ x:170, z:150, w:330, d:150 }, door:{ wall:'B', a:640, y:0, w:112, h:210 }, labtable:{ x:300, z:400, w:340, d:130, h:86 }, doyun:{ foot:[640, 300] } } },
-    prep:{ room:ROOM.prep, deco(){ stackBox(760, 240, '#c9a468'); plant(56, 60, 1); poster('B', 60, 100, 100, 120, '#fff8e6', '#46a83f'); }, at:{
+    prep:{ room:ROOM.prep, deco(){ stackBox(880, 30, '#c9a468'); plant(56, 60, 1); poster('B', 60, 100, 100, 120, '#fff8e6', '#46a83f'); }, at:{
       door:{ wall:'L', a:520, y:0, w:112, h:210 }, guide:{ wall:'L', a:290, y:88, w:124, h:146 }, pots:{ x:170, z:280, w:300, d:110, h:94 }, worklog:{ wall:'B', a:210, y:96, w:96, h:128 },
       shelf:{ x:360, z:4, w:280, d:70, h:210, face:'z' }, jimin:{ foot:[580, 330] }, teacher:{ foot:[760, 160] } } }
   },
@@ -596,7 +595,7 @@ for (const c of CASES) for (const p of c.places){
 /* 현장 시점: 끌어서 이동, 확대·축소 */
 const VW = { x:0, z:0, zoom:1, tx:0, tz:0, tzoom:1, raf:0, onFrame:null };
 const CAM_P = new T.Vector3(760, 900, 1420), CAM_T = new T.Vector3(470, 20, 300);
-const ZOOM_MIN = .5, ZOOM_MAX = 1.22, FIT = 1.14;
+const ZOOM_MIN = .5, ZOOM_MAX = 1.22, FIT = 1.24;
 function applyView(cam){
   const off = new T.Vector3(VW.x, 0, VW.z);
   cam.position.copy(CAM_P).sub(CAM_T).multiplyScalar(FIT * VW.zoom).add(CAM_T).add(off).add(off.clone().multiplyScalar(.35));
@@ -617,7 +616,7 @@ function stepView(){
 }
 function kickView(){ clampView(); if (!VW.raf) VW.raf = requestAnimationFrame(stepView); }
 function setPan(x, z){ VW.tx = x; VW.tz = z; kickView(); }
-function setZoom(z){ VW.tzoom = z; kickView(); }
+function setZoom(z){ VW.tzoom = z; kickView(); if (typeof tutorDid === 'function') tutorDid('zoom'); }
 function resetView(){ VW.tx = VW.tz = 0; VW.tzoom = 1; kickView(); }
 /* 지금 시점으로 다시 그리고 인물·조사 영역을 맞춥니다 */
 function renderLive(){
@@ -636,13 +635,14 @@ function mountScene(c, p){
 }
 function hotLayerHTML(c, p){
   const hots = p.objects.map(ob => { const h = hotPath(ob, c.people); return h ? `<path class="hot ${ob.exit ? 'exit' : ''}" data-act="inspect" data-id="${ob.id}" d="${h.d}"><title>${esc(ob.name)}</title></path>` : ''; }).join('');
-  return `<svg class="hot-layer" viewBox="0 0 ${VIEW.W} ${VIEW.H}">${hots}</svg>`;
+  const tags = p.objects.filter(o => o.person).map(o => { const s = spriteBox(o, c.people); return `<div class="npc-name" data-act="inspect" data-id="${o.id}" style="left:${s.x + s.w/2}px; top:${s.y}px">${esc(c.people[o.person].name)}</div>`; }).join('');
+  return `<svg class="hot-layer" viewBox="0 0 ${VIEW.W} ${VIEW.H}">${hots}</svg>${tags}`;
 }
 function updateOverlays(c, p){
   for (const ob of p.objects){
     const el = document.querySelector(`.hot[data-id="${ob.id}"]`), h = el && hotPath(ob, c.people);
     if (h) el.setAttribute('d', h.d);
-    if (ob.person){ const sp = document.querySelector(`.sprite[data-foot="${ob.id}"]`); if (sp){ const s = spriteBox(ob, c.people); sp.style.cssText = `left:${s.x}px; top:${s.y}px; width:${s.w}px; height:${s.h}px`; } }
+    if (ob.person){ const sp = document.querySelector(`.sprite[data-foot="${ob.id}"]`); if (sp){ const s = spriteBox(ob, c.people); sp.style.cssText = `left:${s.x}px; top:${s.y}px; width:${s.w}px; height:${s.h}px`; const tg = document.querySelector(`.npc-name[data-id="${ob.id}"]`); if (tg){ tg.style.left = s.x + s.w/2 + 'px'; tg.style.top = s.y + 'px'; } } }
   }
 }
 

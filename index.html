@@ -472,6 +472,329 @@ line.seq-now{stroke-width:10;}
 .res-notes .notebox{font-size:17px; font-weight:600;} .res-notes .notebox b{font-weight:800;}
 .res-foot{color:#3b2a24; font-size:14px;}
 
+/* ───── 피드백 반영: 짧은 글 · 조작 연습 · AI와 함께 ───── */
+/* 정보 지도 */
+.progress-box .pgh b{font-size:17px;}
+.imap{display:block; width:100%; height:auto; margin:2px 0;}
+.imap .newnode{animation:nodepop .9s ease 2;}
+@keyframes nodepop{50%{transform:scale(1.55)}}
+.pgc{display:flex; justify-content:space-between; font-family:var(--f-title); font-size:17px;} .pgc .r{color:var(--rust);} .pgc .e{color:var(--teal);}
+.robot-note.nudge{animation:nudge .6s ease 2; box-shadow:0 0 0 5px var(--gold), 0 7px 0 rgba(20,12,16,.35);}
+@keyframes nudge{25%{transform:translateX(-5px)} 75%{transform:translateX(5px)}}
+.howto{margin-top:8px; width:100%; min-height:40px; border:3px solid var(--ink); border-radius:12px; background:#f6dfa0; font-family:var(--f-title); font-size:17px;}
+.viewctl.glow{box-shadow:0 0 0 6px var(--gold), 0 0 24px 6px rgba(233,185,73,.8); animation:nudge .8s ease infinite;}
+/* 조작 연습 */
+.tutor{position:absolute; left:280px; top:84px; width:1320px; height:816px; pointer-events:none; display:none; z-index:30;}
+.tutor.on{display:block;}
+.tutor-card{pointer-events:auto; position:absolute; left:50%; top:22px; transform:translateX(-50%); width:620px; background:var(--cream); border:5px solid var(--ink); border-radius:28px; padding:14px 26px 18px; text-align:center; box-shadow:0 8px 0 rgba(20,12,16,.4);}
+.tutor-head{display:flex; align-items:center; gap:10px; justify-content:center;} .tutor-head .robot{width:54px;} .tutor-head b{font-family:var(--f-title); font-weight:400; font-size:22px; color:var(--teal);}
+.tdots{display:flex; gap:6px; margin-left:8px;} .tdots i{width:14px; height:14px; border-radius:50%; border:3px solid var(--ink); background:#fff;} .tdots i.on{background:var(--teal);}
+.tutor-card h3{margin:6px 0 2px; font-size:36px;}
+.tutor-card p{margin:0 0 12px; font-size:25px; line-height:1.5; font-weight:700; word-break:keep-all;} .tutor-card p b{color:#c9402a;}
+.tutor-card .btn{min-width:260px;} .btn.pulse{animation:glow 1s ease-in-out infinite;}
+.tutor-hand{position:absolute; font-size:90px; filter:drop-shadow(0 4px 4px rgba(0,0,0,.4));}
+.hand-drag{left:560px; top:430px; animation:hdrag 2s ease-in-out infinite;}
+@keyframes hdrag{0%,100%{transform:translateX(-120px)} 50%{transform:translateX(120px)}}
+.hand-zoom{left:-250px; top:560px; animation:hzoom 1.2s ease-in-out infinite;}
+@keyframes hzoom{50%{transform:translate(-14px,10px) scale(.88)}}
+.hand-tap{left:600px; top:420px; animation:htap 1s ease-in-out infinite;}
+@keyframes htap{50%{transform:translateY(22px) scale(.9)}}
+/* 단서 처리 과정 */
+.ai-box .ai-in{flex:1; min-width:0;}
+.aiflow{display:flex; flex-wrap:wrap; align-items:center; gap:6px;}
+.aiflow .af{display:inline-flex; flex-direction:column; background:#fffaf0; border:3px solid #4f9a94; border-radius:14px; padding:4px 12px; font-family:var(--f-title); font-size:19px; color:#1a1014; opacity:0; animation:afin .35s ease forwards;}
+.aiflow .af small{font-size:13px; color:#3f7a74;}
+.aiflow em{font-style:normal; font-size:24px; color:#4f9a94; font-weight:800;}
+@keyframes afin{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+.zoom-right .ctext{font-family:var(--f-title); font-size:28px; line-height:1.4; color:#1a1014; text-align:center; padding:18px;}
+.zoom-right .ai-box{margin-top:12px;}
+.flow{margin-top:20px;} .flow span{font-size:22px; padding:10px 18px;}
+.facts{grid-template-columns:repeat(3,1fr);}
+.brief .sec p{font-size:27px; line-height:1.6;}
+/* 가설 예상 */
+.guess-btn{align-self:flex-start; margin-top:4px; border:3px solid var(--ink); border-radius:999px; background:#fff; padding:6px 16px; font-family:var(--f-title); font-size:18px;}
+.hyp.guessed{background:#fff1c9; box-shadow:0 0 0 5px var(--gold), 0 6px 0 rgba(20,12,16,.35);} .hyp.guessed .guess-btn{background:var(--gold);}
+.myg{display:inline-block; font-family:var(--f-title); font-size:14px; background:var(--gold); border-radius:999px; padding:1px 8px; border:2px solid var(--ink);}
+.concl .others{display:flex; flex-wrap:wrap; gap:6px;} .concl .others .cc{font-size:16px; padding:4px 12px;}
+.vs{font-family:var(--f-title); font-size:23px; line-height:1.6; border-radius:18px; padding:14px 16px; border:4px solid var(--ink); text-align:center;}
+.vs.same{background:#d7ecd0;} .vs.diff{background:#fde3d6;} .vs.none{background:#efe6d2; font-size:20px;} .vs small{display:block; font-size:15px;}
+.vs b{color:#c9402a; font-weight:400;}
+.concl .warn .wline{margin:auto 0 0; font-size:19px; font-weight:700;}
+/* 한 문장 결론 */
+.rep-body{flex-direction:column; gap:10px; padding:4px 20px 14px;}
+.rep-sentence{padding:16px 22px;}
+.sent{font-family:var(--f-title); font-size:30px; line-height:1.9; text-align:center; color:#1a1014;}
+.sent .sm{font-size:.8em;}
+.blank{font-family:var(--f-title); font-size:26px; border:4px dashed #a8977c; border-radius:16px; background:#fff; padding:2px 14px; margin:0 3px; color:#8a7a6a; vertical-align:middle;}
+.blank.filled{border-style:solid; border-color:var(--ink); color:#1a1014; background:#fff6dc;}
+.blank.cur{box-shadow:0 0 0 5px var(--gold); background:#fff1c9;}
+.blank.ok{border:4px solid var(--green); background:#e3f0da; color:#1a1014;} .blank.no{border:4px solid var(--rust); background:#fde3d6; color:#1a1014;}
+.rep-choices{padding:10px 18px;} .rep-choices h4, .rep-order h4{margin:0 0 8px; font-size:22px; display:flex; align-items:center; gap:10px;}
+.rep-choices h4 small{font-family:var(--f-body); font-size:14px; color:#5a4a3c;}
+.rep-choices .opts{display:flex; flex-wrap:wrap; gap:10px;}
+.rep-choices .opt{min-height:56px; padding:6px 16px; font-size:19px; gap:8px; border-radius:16px;}
+.rep-choices .opt .head-av{width:46px; height:46px;}
+.rep-order{padding:10px 18px; flex:1; min-height:0; display:flex; flex-direction:column; gap:8px;}
+.rep-order .seq-slots .slot{min-height:56px; padding:6px 10px; flex-direction:row; align-items:center;}
+.rep-order .seq-pool{display:flex; flex-wrap:wrap; gap:10px;}
+.rep-order .scard{min-height:56px; padding:8px 16px 8px 56px; font-size:18px;}
+.rep-foot{display:flex; align-items:center; gap:12px;} .rep-foot .robot{width:54px;} .rep-foot .tip{font-size:18px; font-weight:700; color:#fff6e0;} .rep-foot .tip b{color:var(--gold);}
+.rep-foot .sp{flex:1;}
+/* 결과 */
+.res-sent{background:#fffaf0; border:3px solid var(--ink); border-radius:16px; padding:4px 12px; text-align:center;}
+.res-sent small{font-family:var(--f-title); font-size:16px; color:var(--green);}
+.res-sent .sent{font-size:22px; line-height:1.75;} .res-sent .blank{font-size:20px; padding:0 10px; border-width:3px;}
+.res-row{grid-template-columns:170px 1fr 1.25fr 60px; padding:4px 12px;}
+.res-row .mine s{color:#8a7a6a;} .res-row .mine b{font-size:16.5px; color:#1a1014; margin:0;}
+.res-row .ex .cc{margin-right:2px;}
+.chain{display:flex; flex-wrap:wrap; align-items:center; gap:4px;} .chain span{background:#fff3d6; border:2px solid var(--ink); border-radius:10px; padding:2px 8px; font-size:15px; font-weight:700;} .chain em{font-style:normal; color:var(--rust); font-weight:800;}
+.res-flow > b{width:auto;}
+.res-notes{flex:0 0 auto;}
+.team{align-self:stretch; display:flex; flex-direction:column; gap:3px; background:#e3eedf; border:3px solid var(--teal); border-radius:14px; padding:8px 10px; font-size:14.5px; font-weight:700; text-align:left;}
+.team b{font-family:var(--f-title); font-weight:400; font-size:17px; color:#23403d;}
+.sent{font-size:36px; line-height:1.9;} .blank{font-size:30px;}
+.rep-sentence{padding:22px 26px;}
+.rep-choices .opt{min-height:64px; font-size:22px;}
+.rep-order .seq-slots .slot{min-height:70px;} .rep-order .slot .st{font-size:20px;}
+.rep-order .scard{min-height:66px; font-size:21px;}
+.vs{font-size:21px;}
+.res-row{padding:7px 12px;} .res-row .it{font-size:20px;} .res-row .mine{font-size:18px;} .res-row .ex{font-size:16.5px;}
+.res-sent .sent{font-size:25px;} .res-sent .blank{font-size:22px;}
+.res-notes .notebox{font-size:19px;}
+
+/* ───── v3: 단서 보관함 · 쉬운 AI 분석 ───── */
+.scene-full{left:250px; width:1110px;}
+.inv-left{width:250px; padding:0 10px 12px 12px;}
+.tutor{left:250px; width:1110px;}
+.inv ~ .round.sound-btn{right:520px;}
+.bag{position:absolute; right:10px; top:84px; bottom:12px; width:226px; border-radius:18px; padding:10px; display:flex; flex-direction:column; gap:6px; background:#f3dca6;}
+.bag h4{margin:0; font-size:23px; text-align:center;}
+.bagc{display:flex; justify-content:space-around; font-family:var(--f-title); font-size:17px;} .bagc .r{color:#c9402a;} .bagc .e{color:#2f7a74;}
+.slots{flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:minmax(0,1fr); gap:7px; align-content:stretch;}
+.slot2{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border-radius:16px; border:3px dashed #b8a07a; background:rgba(255,250,240,.55); padding:4px; min-height:0; overflow:hidden;}
+.slot2.req{border-color:#e9a48c;} .slot2.ext{border-color:#8cc3bd;}
+.slot2 i{font-style:normal; font-size:28px; line-height:1; color:#b8a07a; font-family:var(--f-title);}
+.slot2 > b{position:absolute; left:6px; top:3px; font-family:var(--f-title); font-weight:400; font-size:14px; color:#8a7a6a;}
+.slot2.got{border:3px solid var(--ink); background:#fffaf0; box-shadow:0 4px 0 rgba(20,12,16,.3); cursor:pointer;}
+.slot2.got.req{background:#ffe9df;} .slot2.got.ext{background:#e1f2ef;}
+.slot2.got i{font-size:34px;}
+.slot2.got span{font-size:12.5px; font-weight:800; line-height:1.15; text-align:center; word-break:keep-all; color:#1a1014; max-height:2.4em; overflow:hidden;}
+.slot2.got > b{color:#fff; background:var(--rust); border-radius:999px; padding:0 6px;} .slot2.got.ext > b{background:var(--teal);}
+.slot2.newin{animation:slotin .7s ease;}
+@keyframes slotin{0%{transform:scale(.6)} 60%{transform:scale(1.15)} 100%{transform:none}}
+.bag .lock{font-family:var(--f-title); font-size:16px; text-align:center; color:#5a3a24;}
+.flyitem{position:absolute; left:800px; top:450px; margin:-50px 0 0 -50px; width:100px; height:100px; font-size:84px; line-height:100px; text-align:center; z-index:80; pointer-events:none; transition:transform .6s cubic-bezier(.5,-0.3,.6,1), opacity .6s; filter:drop-shadow(0 6px 6px rgba(0,0,0,.4));}
+.robot-note p{font-size:19px;}
+/* 아이템 칸 (분석 화면) */
+.ctile{position:relative; display:inline-flex; align-items:center; justify-content:center; width:70px; height:70px; border-radius:16px; border:3px solid var(--ink); background:#fffaf0; cursor:pointer; box-shadow:0 4px 0 rgba(20,12,16,.3);}
+.ctile i{font-style:normal; font-size:38px;} .ctile b{position:absolute; right:-6px; top:-8px; min-width:26px; height:26px; border-radius:999px; background:var(--rust); color:#fff; font-family:var(--f-title); font-weight:400; font-size:16px; display:flex; align-items:center; justify-content:center; border:2px solid var(--ink);}
+.ctile.ext b{background:var(--teal);}
+.ctile.ok{background:#e3f0da;} .ctile.no{background:#fde3d6; box-shadow:0 0 0 4px #e0604c;}
+/* AI 분석 화면 */
+.ana{position:absolute; inset:0; display:flex; flex-direction:column;}
+.asteps{display:flex; align-items:center; justify-content:center; gap:10px; padding:4px 20px 10px;}
+.asteps .as{display:flex; align-items:center; gap:8px; min-width:150px; justify-content:center; padding:8px 20px; border:4px solid var(--ink); border-radius:999px; background:var(--cream); font-family:var(--f-title); font-size:26px; color:var(--ink);}
+.asteps .as b{display:inline-flex; width:36px; height:36px; border-radius:50%; background:var(--paper2); border:3px solid var(--ink); align-items:center; justify-content:center; font-weight:400;}
+.asteps .as.done{background:#d7ecd0;} .asteps .as.now{background:var(--teal); color:#fff;} .asteps .as.now b{background:var(--gold); color:var(--ink);}
+.asteps em{font-style:normal; font-size:34px; color:#a89a8c;}
+.abody{flex:1; min-height:0; margin:0 24px; display:flex; align-items:center; justify-content:center;}
+.kinds{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; width:100%; height:100%;}
+.kbox{background:var(--paper); border:4px solid var(--ink); border-radius:24px; padding:16px; text-align:center; display:flex; flex-direction:column; gap:6px;}
+.kbox h3{margin:0; font-size:40px;} .kbox small{font-family:var(--f-title); font-size:20px; color:#5a4a3c;}
+.kbox .tiles{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; align-content:flex-start; margin-top:10px;}
+.kbox .tiles > i{font-size:20px; color:#a89a8c;}
+.hcards{display:grid; gap:18px; width:100%;}
+.hcards.n3{grid-template-columns:repeat(3,1fr);} .hcards.n4{grid-template-columns:repeat(4,1fr);} .hcards.n5{grid-template-columns:repeat(5,1fr);}
+.hcard{position:relative; background:var(--paper); border:4px solid var(--ink); border-radius:24px; padding:18px 14px 16px; min-height:300px; display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; box-shadow:0 7px 0 rgba(20,12,16,.35);}
+.hcard .hl{display:inline-flex; width:62px; height:62px; border-radius:50%; background:var(--teal); color:#fff; font-family:var(--f-title); font-weight:400; font-size:38px; align-items:center; justify-content:center; border:4px solid var(--ink);}
+.hcard p{margin:0; font-family:var(--f-title); font-size:29px; line-height:1.3; color:#1a1014; word-break:keep-all;}
+.hcard .guess-btn{margin-top:auto; align-self:center; font-size:22px; padding:8px 22px;}
+.hcard.guessed{background:#fff1c9; box-shadow:0 0 0 6px var(--gold), 0 7px 0 rgba(20,12,16,.35);} .hcard.guessed .guess-btn{background:var(--gold);}
+.marks{display:flex; gap:10px;} .mk{font-family:var(--f-title); font-size:28px; padding:2px 14px; border-radius:999px; border:3px solid var(--ink);} .mk.ok{background:#cfe3bd;} .mk.no{background:#f2c2b2;}
+.mtiles{display:flex; flex-wrap:wrap; gap:10px; justify-content:center;} .mtiles .ctile{width:54px; height:54px;} .mtiles .ctile i{font-size:28px;}
+.stamp2{margin-top:auto; font-family:var(--f-title); font-size:28px; padding:4px 18px; border-radius:14px; border:4px solid currentColor; transform:rotate(-4deg);}
+.stamp2.bad{color:#c9402a;} .stamp2.best, .stamp2.ok{color:#3f7a2e; background:#e3f0da;} .stamp2.unk{color:#8a7a6a;}
+.hcard.v-bad{opacity:.62; background:#efe6d2;} .hcard.v-best, .hcard.v-ok{box-shadow:0 0 0 6px #6f9a4c, 0 7px 0 rgba(20,12,16,.35);}
+.final{display:flex; gap:24px; width:100%; align-items:stretch;}
+.fbest{flex:1.4; background:#e3f0da; border:5px solid #3f7a2e; border-radius:28px; padding:26px; text-align:center; display:flex; flex-direction:column; gap:16px; justify-content:center;}
+.fbest small{font-family:var(--f-title); font-size:26px; color:#3f7a2e;} .fbest > b{font-family:var(--f-title); font-weight:400; font-size:48px; line-height:1.25; color:#1a1014; word-break:keep-all;}
+.fbest .tiles{display:flex; flex-wrap:wrap; gap:14px; justify-content:center;}
+.fside{flex:1; display:flex; flex-direction:column; gap:16px; justify-content:center;}
+.fside .vs{font-size:28px; padding:22px;} .vs.part{background:#fff3d6;}
+.afoot{display:flex; align-items:center; gap:16px; padding:10px 24px 18px;} .afoot .robot{width:90px; flex:none;}
+.abubble{flex:1; background:var(--talk); border-radius:30px; padding:18px 30px; font-family:var(--f-title); font-size:30px; color:#1a1014; text-align:center; box-shadow:0 6px 0 rgba(20,12,16,.3);}
+.btn.big{min-height:70px; font-size:28px; padding:10px 30px;}
+.slots{grid-auto-rows:98px; align-content:start; overflow-y:auto;}
+.inv-left .robot-note{flex:0 0 auto; min-height:150px;}
+.inv-left .viewctl{margin-top:auto;}
+.kbox .ctile{width:96px; height:96px;} .kbox .ctile i{font-size:54px;} .kbox .ctile b{min-width:32px; height:32px; font-size:19px;}
+.fbest .ctile{width:84px; height:84px;} .fbest .ctile i{font-size:46px;}
+
+/* ───── v4: 더 크게 · 더 간단하게 ───── */
+/* 첫 화면 2×3 */
+.main .cases{left:30px; right:30px; top:160px; bottom:24px; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; gap:46px 26px;}
+.main .case-card{height:auto; padding:22px 24px; justify-content:center; gap:14px; text-align:center; align-items:center;}
+.main .case-card h3{font-size:40px; margin:0; line-height:1.25;}
+.main .case-card .stamp{align-self:center !important; font-size:26px;}
+.main .case-card .meta{font-size:21px; margin:0;}
+.robo-card{display:flex; align-items:center; justify-content:center; gap:10px; background:rgba(255,250,240,.88); border:4px solid var(--ink); border-radius:22px; box-shadow:0 7px 0 rgba(20,12,16,.4);}
+.robo-card .robot{width:190px; flex:none;}
+.robo-card .bubble{font-size:32px; line-height:1.45; padding:16px 22px; font-family:var(--f-title); font-weight:400;}
+/* AI 분석: 가설 카드 가운데 큰 글씨 */
+.hcard{justify-content:center; min-height:380px; cursor:pointer; font-family:inherit; color:inherit;}
+.hcard p{font-size:40px; line-height:1.3;}
+.hcard .hl{width:76px; height:76px; font-size:46px;}
+.hcards.n5 .hcard p{font-size:34px;}
+.marks{gap:14px;} .mk{font-size:36px; padding:4px 18px;}
+.fbest{flex:1; padding:40px; gap:24px;} .fbest > b{font-size:64px;} .fbest small{font-size:32px;}
+.vsl{font-family:var(--f-title); font-size:32px; border-radius:18px; padding:12px 20px; border:4px solid var(--ink);} .vsl.same{background:#d7ecd0;} .vsl.diff{background:#fde3d6;}
+.fbest .btn{align-self:center;}
+.abubble{font-size:34px;}
+/* 결론 쓰기: 문장이 화면 가득 */
+.rep-full{flex:1; margin:6px 24px 14px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px;}
+.rep-full .sent{font-size:52px; line-height:2.1;}
+.rep-full .blank{font-size:44px; padding:4px 22px; border-width:5px;}
+.rep-tip{margin:10px 0 0; font-family:var(--f-title); font-size:28px; color:#8a7a6a;}
+.rep-screen .rep-foot{justify-content:center; gap:30px; padding:0 24px 22px;}
+.pickdlg{width:1200px;} .pickdlg h2{text-align:center; font-size:44px;}
+.pick-grid{display:flex; flex-wrap:wrap; gap:16px; justify-content:center;}
+.pick-grid .opt{min-height:90px; font-size:30px; padding:12px 28px; font-family:var(--f-title); font-weight:400;}
+.pick-grid .opt .head-av{width:56px; height:56px;}
+/* 결과: 점수 + 정답 문장 + 버튼 */
+.res2{flex:1; display:flex; flex-direction:column; gap:14px; padding:0 24px 18px; min-height:0;}
+.res-top{display:flex; align-items:center; justify-content:center; gap:26px;}
+.res-top .score-big{font-size:110px;} .res-top .score-big small{font-size:40px;} .res-top .rank{font-size:36px;} .res-top .robot{width:96px;} .res-top .bubble{font-size:28px; font-family:var(--f-title); font-weight:400;}
+.res2 .res-sent{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:20px;}
+.res2 .res-sent small{font-size:26px;}
+.res2 .res-sent .sent{font-size:40px; line-height:2;} .res2 .res-sent .blank{font-size:34px; padding:2px 16px; border-width:4px;}
+.res-hint{display:flex; align-items:center; gap:12px; font-family:var(--f-title); font-size:26px;}
+.res2 .res-actions{display:flex; flex-direction:row; justify-content:center; gap:18px; margin:0;}
+.res2 .res-actions .btn{width:auto; min-height:70px; font-size:26px;}
+.res2 .res-foot{text-align:center; font-family:var(--f-title); font-size:22px; color:#f1e8da;}
+/* 탐정 수첩: 그림 + 이름 */
+.nb-item{font-size:22px; font-family:var(--f-title); font-weight:400;} .nb-item .num{background:#fffaf0 !important; font-size:26px; border-width:3px;}
+.nbbig{font-size:110px; text-align:center; line-height:1.1;}
+.nb-detail h3{text-align:center; font-size:40px;} .nb-detail .ctext{font-family:var(--f-title); font-size:32px; text-align:center;}
+.say1{font-family:var(--f-title); font-size:26px; text-align:center; background:var(--talk); border-radius:20px; padding:14px;}
+
+/* ───── v5: 게임 화면 꽉 채우기 · 힌트 · AI 연출 ───── */
+.scene-full{left:0; top:0; width:1600px; height:900px;}
+.tutor{left:0; top:0; width:1600px; height:900px;}
+.inv-top{z-index:5; pointer-events:none;} .inv-top > *{pointer-events:auto;}
+.inv-top .round, .inv-top .case-pill{box-shadow:0 5px 0 rgba(20,12,16,.45), 0 0 0 3px rgba(255,255,255,.35);}
+.inv-left{z-index:5; top:90px; bottom:14px; pointer-events:none; background:none;} .inv-left > *{pointer-events:auto;}
+.inv-left .paper, .bag{background:rgba(255,250,240,.9); backdrop-filter:blur(3px);}
+.bag{z-index:5; top:90px; bottom:14px; background:rgba(243,220,166,.92);}
+.inv ~ .round.sound-btn{z-index:6;}
+/* 힌트: 반짝이는 단서 */
+.hot.hinted{stroke:#fff36b; stroke-width:10; fill:rgba(255,243,107,.22); animation:hintglow 1.1s ease-in-out infinite; filter:drop-shadow(0 0 12px #ffd23c);}
+@keyframes hintglow{50%{stroke:#ffb12e; fill:rgba(255,243,107,.05); stroke-width:6}}
+/* 누를 때 부향이 분석 중 */
+.scanning{position:absolute; z-index:40; transform:translate(-50%, -150%); background:#23403d; color:#a6f0df; font-family:var(--f-title); font-size:24px; padding:8px 18px 12px; border-radius:16px; border:3px solid #a6f0df; pointer-events:none; white-space:nowrap; box-shadow:0 6px 14px rgba(0,0,0,.35);}
+.scanning i{position:absolute; left:14px; right:14px; bottom:5px; height:4px; border-radius:4px; background:linear-gradient(90deg,#a6f0df 50%, rgba(166,240,223,.2) 50%); background-size:200% 100%; animation:scanbar .76s linear forwards;}
+@keyframes scanbar{from{background-position:100% 0} to{background-position:0 0}}
+/* 분석 단계 '생각 중' */
+.abody{position:relative;}
+.thinking{position:absolute; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; background:rgba(43,32,36,.88); border-radius:28px; animation:thinkout 1.3s ease forwards;}
+.thinking > div{display:flex; flex-direction:column; align-items:center; gap:14px;}
+.thinking .robot{width:150px; animation:bob 1s ease-in-out infinite;}
+.thinking b{font-family:var(--f-title); font-weight:400; font-size:40px; color:#a6f0df;}
+.thinking i{width:360px; height:12px; border-radius:8px; background:linear-gradient(90deg,#a6f0df 50%, rgba(166,240,223,.15) 50%); background-size:200% 100%; animation:scanbar 1.1s linear forwards;}
+@keyframes thinkout{0%,80%{opacity:1} 100%{opacity:0}}
+/* 부향이 말: 타이핑 */
+.robot-note p.typing::after{content:'▍'; color:var(--teal); animation:blink2 .6s steps(1) infinite;}
+@keyframes blink2{50%{opacity:0}}
+.rn-head .robot{width:64px;}
+
+/* ───── v6: 인물에게 질문하기 · 설명 카드 ───── */
+.qchoices{position:absolute; left:20px; bottom:calc(100% + 18px); display:flex; flex-direction:column; align-items:flex-start; gap:10px;}
+.qbtn{font-family:var(--f-title); font-size:26px; padding:10px 24px; border:4px solid var(--ink); border-radius:22px; background:var(--cream); color:#1a1014; box-shadow:0 5px 0 rgba(20,12,16,.45); text-align:left; animation:fadein .3s ease both;}
+.qbtn:nth-child(2){animation-delay:.08s} .qbtn:nth-child(3){animation-delay:.16s}
+.qbtn:active{transform:translateY(3px);}
+.qbtn.used{background:#e8dfcc; color:#7a6a58;}
+.qbadge{position:absolute; right:80px; top:-22px; font-family:var(--f-title); font-size:22px; padding:6px 18px; border-radius:16px; border:3px solid var(--ink); white-space:nowrap;}
+.qbadge.good{background:#f7d65c;} .qbadge.bad{background:#e8dfcc; color:#5a4a3c;}
+.infocard{position:absolute; z-index:45; transform:translate(-50%, -115%); width:340px; background:var(--cream); border:4px solid var(--ink); border-radius:22px; padding:14px 18px; box-shadow:0 8px 0 rgba(20,12,16,.4); text-align:center; animation:fadein .25s ease; pointer-events:none;}
+.infocard b{font-family:var(--f-title); font-weight:400; font-size:24px;} .infocard p{margin:6px 0; font-size:20px; font-weight:700; line-height:1.45; color:#1a1014; word-break:keep-all;}
+.infocard small{font-family:var(--f-title); font-size:16px; color:#3f7a74;}
+
+.qchoices{left:50%; transform:translateX(-50%); align-items:center;}
+.inv-top .round.hint{background:#f7d65c; font-size:24px;}
+.inv ~ .round.sound-btn{right:640px;}
+
+/* 대화 중에는 배경만 남기고 다른 UI는 잠깐 숨김 */
+.inv-top, .inv-left, .bag{transition:opacity .25s;}
+.inv.talking .inv-top, .inv.talking .inv-left, .inv.talking .bag{opacity:0; pointer-events:none;}
+.inv.talking ~ .round.sound-btn{opacity:0; pointer-events:none;}
+.inv.talking .dim{z-index:6;} .inv.talking .portrait{z-index:7;} .inv.talking .talk{z-index:8;}
+
+/* ───── v7: 주고받는 대화 장면 ───── */
+.talk{left:0; top:0; bottom:auto; width:1600px; height:900px; transform:none;}
+.talk.on{display:block;}
+.portrait{right:40px; bottom:-170px; width:500px; height:800px;}
+.npc-bubble{position:absolute; right:70px; top:56px; width:860px; min-height:150px; background:#fffaf0; border:5px solid var(--ink); border-radius:44px; padding:44px 46px 34px; box-shadow:0 10px 0 rgba(20,12,16,.35); text-align:center; animation:popin .3s ease;}
+.npc-bubble::after{content:''; position:absolute; right:250px; bottom:-38px; border:20px solid transparent; border-top:36px solid var(--ink);}
+.npc-bubble::before{content:''; position:absolute; right:254px; bottom:-26px; border:16px solid transparent; border-top:30px solid #fffaf0; z-index:1;}
+.npc-bubble .talk-name{left:46px; top:-26px; font-size:26px; padding:6px 24px;}
+.npc-bubble .talk-text{font-size:36px; line-height:1.5; font-weight:700;}
+.npc-bubble .qbadge{right:40px; top:-24px; font-size:24px;}
+.npc-bubble.robot{right:auto; left:50%; transform:translateX(-50%);} .npc-bubble.robot::after, .npc-bubble.robot::before{display:none;}
+@keyframes popin{from{transform:scale(.85); opacity:0} to{transform:none; opacity:1}}
+.me-area{position:absolute; left:60px; bottom:46px; width:820px; display:flex; flex-direction:column; align-items:flex-start; gap:14px;}
+.me-bubble{position:relative; background:#d7ecf5; border:5px solid var(--ink); border-radius:34px 34px 34px 8px; padding:16px 28px; font-family:var(--f-title); font-size:30px; color:#1a1014; box-shadow:0 7px 0 rgba(20,12,16,.35); animation:popin .25s ease;}
+.me-bubble b{display:block; font-weight:400; font-size:20px; color:#2f7fc1;}
+.me-area .qchoices{position:static; transform:none; flex-direction:column; align-items:flex-start; gap:10px;}
+.me-area .qbtn{font-size:28px; padding:12px 28px 12px 22px; border-radius:30px 30px 30px 8px;}
+.me-area .qbtn::before{content:'🕵️ '; font-size:22px;}
+.tap-close{position:absolute; right:40px; bottom:20px; font-family:var(--f-title); font-size:20px; color:#fff6e0; background:rgba(43,32,36,.7); padding:6px 16px; border-radius:999px; z-index:9;}
+.portrait img.robot{width:330px; margin-bottom:380px;}
+
+/* ───── v8: 더 큰 말풍선 · 자연스러운 꼭지 ───── */
+.npc-bubble{right:50px; top:36px; width:1020px; min-height:190px; padding:52px 56px 44px; border-radius:52px; display:flex; flex-direction:column; justify-content:center;}
+.npc-bubble .talk-text{font-size:44px; line-height:1.45;}
+.npc-bubble .talk-name{font-size:30px; top:-30px; left:56px; padding:8px 28px;}
+.npc-bubble .qbadge{font-size:28px; top:-28px; padding:8px 22px;}
+.npc-bubble::before{display:none;}
+.npc-bubble::after{border:none; width:46px; height:46px; right:262px; bottom:-27px; background:#fffaf0; border-right:5px solid var(--ink); border-bottom:5px solid var(--ink); border-bottom-right-radius:10px; transform:rotate(45deg) skew(8deg, 8deg); box-shadow:6px 6px 0 rgba(20,12,16,.18);}
+.me-area{bottom:40px; width:900px; gap:16px;}
+.me-bubble{font-size:36px; padding:18px 34px; border-radius:40px 40px 40px 10px;}
+.me-bubble b{font-size:22px;}
+.me-area .qbtn{font-size:32px; padding:14px 32px 14px 24px; border-radius:36px 36px 36px 10px;}
+.me-area .qbtn::before{font-size:26px;}
+.npc-bubble::after{right:214px; width:52px; height:52px; bottom:-30px;}
+
+/* ───── v9: 설명 카드 위치 · 현장 오가기 · 이름 ───── */
+.infocard, .scanning{transform:none; animation:justfade .2s ease;}
+@keyframes justfade{from{opacity:0} to{opacity:1}}
+.infocard::after{content:''; position:absolute; left:var(--tail); width:22px; height:22px; margin-left:-13px; background:var(--cream); border:solid var(--ink); border-width:0 4px 4px 0;}
+.infocard.up::after{bottom:-15px; transform:rotate(45deg);} .infocard.down::after{top:-15px; transform:rotate(225deg);}
+.npc-bubble.robot{left:290px; transform:none;}
+.btn.gold{background:#f7d65c; color:#1a1014;}
+.name-card{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:980px; padding:44px 50px; display:flex; align-items:center; justify-content:center; gap:50px;}
+.name-card .robot{flex:none;}
+.name-in{flex:1; display:flex; flex-direction:column; gap:22px; text-align:center;}
+.name-in h2{margin:0; font-size:56px;}
+.name-in input{width:100%; box-sizing:border-box; font-family:var(--f-title); font-size:52px; text-align:center; padding:14px; border:5px solid var(--ink); border-radius:26px; background:#fff; color:#1a1014; outline:none; user-select:text; -webkit-user-select:text;}
+.name-in input:focus{border-color:var(--teal);} .name-in input::placeholder{color:#c9bda8;}
+.name-in .btn{align-self:center; min-width:260px; font-size:36px;}
+.robo-card .bubble{word-break:keep-all;} .robo-card > div{display:flex; flex-direction:column; align-items:center; gap:14px;}
+.robo-card .robot{width:165px !important;} .robo-card .bubble{font-size:30px; padding:14px 18px;}
+
+/* ───── v10: 이름 쓰는 화면 자판 (터치) ───── */
+.name-card{width:1300px; padding:26px 36px 34px; flex-direction:column; gap:24px;}
+.name-top{display:flex; align-items:center; gap:34px; width:100%;}
+.name-in{gap:14px;} .name-in h2{font-size:50px;}
+.name-top > .btn{flex:none; min-width:210px; min-height:120px; font-size:44px;}
+.kbd{display:flex; flex-direction:column; gap:14px; width:100%; touch-action:none;}
+.kbd > div{display:flex; justify-content:center; gap:12px;}
+.key{width:110px; height:104px; padding:0; font-family:var(--f-title); font-size:50px; color:#1a1014; background:#fff; border:4px solid var(--ink); border-radius:22px; box-shadow:0 6px 0 var(--ink); touch-action:none;}
+.key.v{background:#e3f1ee;} .key:active{transform:translateY(5px); box-shadow:0 1px 0 var(--ink); background:#f7d65c;}
+.key.wide{width:184px; font-size:32px; background:#efe4cc;} .key.on{background:#f7d65c;} .key.del{background:#fde3d6;}
+/* ───── v13: 인물 머리 위 이름표 ───── */
+.npc-name{position:absolute; transform:translate(-50%, calc(-100% - 4px)); font-family:var(--f-title); font-size:24px; line-height:1; color:#fff; background:rgba(43,32,36,.88); border:3px solid #fff6d0; border-radius:999px; padding:7px 16px 8px; white-space:nowrap;}
+.inv.talking .npc-name{visibility:hidden;}
+.infocard.side::after{display:none;}
+
 </style>
 </head>
 <body>
@@ -517,8 +840,8 @@ const CASES = [
 {
   id:'case1', no:1, title:'사라진 파란 색연필통', level:'하', levelLabel:'하 · 입문',
   core:'시간 순서와 물건의 이동 경로 추론',
-  situation:'미술 수업이 끝난 후, 민준이가 사용하던 **파란 색연필통을 찾지 못하고** 있어요. 민준이는 __수업이 끝날 때까지__ 색연필통을 __교실에__ 두었다고 기억해요.',
-  mission:'__색연필통이 마지막으로 있었던 장소__와, __수업 뒤 교실을 정리한 과정__을 조사해 **색연필통이 어디로 갔는지** 밝혀내세요.',
+  situation:'미술 수업 뒤 **민준의 파란 색연필통이 사라졌어요.**',
+  mission:'__마지막 위치__와 __정리 과정__을 조사해 **어디로 갔는지** 찾기!',
   people:{
     minjun:{ name:'민준', role:'색연필통을 잃어버린 학생', look:'boyA', img:'minjun' },
     seoa:{ name:'서아', role:'미술 재료 정리를 맡은 학생', look:'girlA', img:'seoa' },
@@ -526,7 +849,7 @@ const CASES = [
   },
   places:[
     { id:'classroom', name:'6학년 교실', bg:'classroom',
-      intro:'6학년 교실에 도착했어요. 색연필통이 마지막으로 있었던 곳부터 살펴볼까요?',
+      intro:'여기는 6학년 교실이에요. 색연필통이 있던 곳부터 봐요.',
       objects:[
         { id:'door', name:'교실 뒤편 통로', art:'door', o:{label:'뒤편 보관장'}, exit:'storage' },
         { id:'window', name:'창문', art:'window', o:{view:'sky'}, comment:'창밖으로 운동장이 보여요. 창문은 닫혀 있고, 색연필통과는 관련이 없어 보여요.' },
@@ -540,7 +863,7 @@ const CASES = [
         { id:'teacher', name:'담임 선생님', art:'person', person:'teacher', comment:'"미술 수업이 끝나고 바로 정리 활동을 했단다. 정리 역할은 보관장 문에 붙은 역할표대로 나눴지."' }
       ] },
     { id:'storage', name:'교실 뒤편 미술 재료 보관장', bg:'backroom',
-      intro:'교실 뒤편 미술 재료 보관장이에요. 정리한 물건들이 모이는 곳이네요.',
+      intro:'여기는 미술 재료 보관장이에요. 정리한 물건이 모이는 곳이에요.',
       objects:[
         { id:'cabinet', name:'미술 도구 보관함', art:'cabinet', comment:'붓, 물통, 팔레트가 칸마다 정리되어 있어요. 개인 물건은 보이지 않아요.' },
         { id:'roles', name:'정리 역할표', art:'poster', o:{title:'정리 역할표', lines:['칠판: 하준','바닥: 민서','미술 도구: 서아','창문: 도현'], tone:'#f4ead2'}, clue:'c3' },
@@ -553,32 +876,26 @@ const CASES = [
   ],
   clues:{
     c1:{ n:1, req:true, title:'미술 활동 책상 위 메모', kind:'기록', cat:['장소','시간'],
-      text:'공동 미술 활동 책상 위 메모에 "민준 – 수업 끝나기 직전 색연필통 여기 둠"이라고 적혀 있어요.',
+      text:'공동 책상 메모: "색연필통 여기 둠"',
       doc:{ title:'책상 위 메모', lines:['민준 —','수업 끝나기 직전,','파란 색연필통','여기(공동 책상)에 둠!'] },
-      ai:{ say:'색연필통이 마지막으로 있던 곳은 개인 책상이 아니라 공동 책상이었네요. 그 뒤에 이 책상에서 무슨 일이 있었을까요?',
-        type:'기록 · 장소와 시간 정보', related:'수업이 끝난 뒤의 교실 활동', possible:'공동 책상에 남은 물건이 다른 곳으로 옮겨졌을 가능성', check:'수업 종료 직후에 어떤 활동이 있었는지' } },
+      ai:{ say:'마지막 위치는 공동 책상!', next:'그 뒤에 무슨 일?' } },
     c2:{ n:2, req:true, title:'시간표와 종례 기록', kind:'기록', cat:['시간'],
-      text:'시간표에 "5교시 미술 → 정리 활동 → 종례" 순서가 적혀 있어요. 미술 수업이 끝나자마자 정리 활동이 진행되었어요.',
+      text:'미술 → 바로 정리 활동 → 종례',
       doc:{ title:'오늘의 시간표', lines:['5교시  미술','  ↓ 바로','정리 활동','  ↓','종례'] },
-      ai:{ say:'미술 수업 바로 다음에 정리 활동이 있었어요. 시간 순서를 정리하면 "색연필통을 놓음 → 수업 끝 → 정리"가 되겠네요.',
-        type:'기록 · 시간 정보', related:'정리 활동을 맡은 사람', possible:'정리하는 동안 물건의 위치가 바뀌었을 가능성', check:'정리 활동에서 누가 어떤 역할을 맡았는지' } },
+      ai:{ say:'수업 끝나자마자 정리했어요.', next:'정리 담당은 누구?' } },
     c3:{ n:3, req:true, title:'정리 역할표', kind:'기록', cat:['인물','행동'],
-      text:'정리 역할표에 서아가 "공동 미술 도구와 남은 재료 정리"를 맡았다고 적혀 있어요.',
+      text:'서아 = 미술 도구·남은 재료 정리',
       doc:{ title:'정리 역할표', lines:['칠판 지우기 — 하준','바닥 쓸기 — 민서','공동 미술 도구·','남은 재료 정리 — 서아','창문 닫기 — 도현'] },
-      ai:{ say:'공동 책상의 물건을 정리하는 사람은 서아였어요. 역할표는 "해야 할 일"이니까, 실제로 무엇을 했는지는 따로 확인해야 해요.',
-        type:'기록 · 인물과 행동 정보', related:'서아의 실제 정리 행동', possible:'공동 책상의 물건을 서아가 옮겼을 가능성', check:'서아에게 정리할 때 무엇을 했는지 물어보기' } },
+      ai:{ say:'공동 책상 정리는 서아 담당!', next:'서아가 실제로 한 일' } },
     c4:{ n:4, req:true, title:'서아의 진술', kind:'진술', cat:['인물','행동'],
-      text:'서아: "공동 책상에 남아 있던 미술 도구들을 공동 바구니로 옮겼어. 누구 것인지는 하나하나 확인하지 못했어."',
-      ai:{ say:'서아의 말은 역할표 내용과 잘 맞아요. 남아 있던 도구를 공동 바구니로 옮겼다면, 그 바구니를 직접 살펴보면 확실해지겠죠?',
-        type:'진술 · 인물과 행동 정보', related:'정리 역할표, 공동 준비물 바구니', possible:'색연필통이 공동 바구니로 옮겨졌을 가능성', check:'공동 준비물 바구니 안' } },
+      text:'"남은 도구를 공동 바구니로 옮겼어요"',
+      ai:{ say:'역할표와 말이 맞아요.', next:'공동 바구니 속' } },
     c5:{ n:5, req:false, title:'공동 준비물 바구니', kind:'흔적', cat:['물리적 흔적','장소'],
-      text:'공동 준비물 바구니의 색종이 아래에 색연필통과 비슷한 파란색 물건이 살짝 보여요.',
-      ai:{ say:'파란 물건이 보이긴 하지만, 아직 민준이의 것이라고 확정할 수는 없어요. 다른 단서와 함께 생각해야 해요.',
-        type:'흔적 · 물리적 흔적', related:'서아의 진술', possible:'옮겨진 물건이 바구니 속에 있을 가능성', check:'민준이에게 직접 확인해 보기' } },
+      text:'색종이 아래 파란 물건이 살짝!',
+      ai:{ say:'파란 물건 발견! 아직 확정은 아니에요.', next:'민준이 것인지' } },
     c6:{ n:6, req:false, title:'민준의 개인 책상과 사물함', kind:'사실', cat:['장소'],
-      text:'민준의 개인 책상과 사물함에는 색연필통이 없어요. 다른 개인 물품은 그대로 놓여 있어요.',
-      ai:{ say:'개인 자리에는 색연필통이 없어요. 다른 물건은 그대로라서, 개인 자리에서 사라졌다기보다 다른 곳에 있었을 것 같아요.',
-        type:'관찰한 사실 · 장소 정보', related:'책상 위 메모', possible:'"사물함에 넣고 잊었다"는 설명이 맞지 않을 가능성', check:'색연필통이 마지막으로 있던 장소' } }
+      text:'민준 자리·사물함: 색연필통 없음',
+      ai:{ say:'개인 자리에선 사라지지 않았어요.', next:'마지막 위치' } }
   },
   relations:[
     ['c1','c2','시간','색연필통을 둔 직후 정리 활동 시작'],
@@ -594,16 +911,16 @@ const CASES = [
     { id:'h3', title:'다른 반 학생이 실수로 가져갔다', desc:'다른 반 학생이 교실에 들렀다가 자기 물건으로 착각해 가져갔다.', sup:[], con:['c4','c5'], unk:['다른 반 학생이 교실에 들어왔다는 기록이나 진술이 없어요.'] }
   ],
   report:{
-    place:{ options:['교실 뒤편 공동 미술 재료 보관장','민준의 개인 책상과 사물함','복도 분실물 보관함'], ok:0,
-      hint:['c1','c5'], explain:'색연필통은 공동 책상에 놓였다가(단서 1) 정리 과정에서 보관장의 공동 바구니로 옮겨졌어요(단서 5).' },
-    person:{ ok:'seoa', hint:['c3','c4'], explain:'서아는 공동 미술 도구 정리를 맡았고(단서 3), 남은 도구를 바구니로 옮겼다고 말했어요(단서 4). 서아는 맡은 일을 한 것이고 잘못을 저지른 사람이 아니에요.' },
-    coactor:{ ok:null, hint:['c3','c4'], explain:'역할표와 진술을 보면 정리는 서아 혼자 했어요. 함께 행동한 사람은 없어요.' },
-    cause:{ options:['남은 미술 도구를 정리하기 위해 공동 바구니로 옮김','자기 물건인 줄 알고 누군가 가져감','민준이 집에 가져가 놓고 잊어버림'], ok:0,
-      hint:['c3','c4'], explain:'서아는 정리 역할을 하려고 남은 도구를 옮겼어요. 색연필통을 가지려는 목적이 아니었어요.' },
-    seq:{ steps:['민준이 색연필통을 공동 미술 활동 책상에 놓음','미술 수업이 끝남','서아가 남은 미술 도구를 정리함','색연필통이 공동 바구니로 옮겨짐','민준이 색연필통을 찾지 못함'],
-      hint:['c1','c2','c4'], explain:'메모(단서 1) → 시간표(단서 2) → 서아의 진술(단서 4) 순서로 연결하면 사건의 흐름이 보여요.' }
+    place:{ options:['교실 뒤 미술 재료 보관장','민준의 책상·사물함','복도 분실물 보관함'], ok:0,
+      hint:['c1','c5'], explain:'공동 책상(단서 1) → 바구니(단서 5)' },
+    person:{ ok:'seoa', hint:['c3','c4'], explain:'정리 담당(단서 3) · "바구니로 옮겼어요"(단서 4)' },
+    coactor:{ ok:null, hint:['c3','c4'], explain:'정리는 서아 혼자(단서 3, 4)' },
+    cause:{ options:['남은 도구를 정리하며 바구니로 옮긴 것','누가 자기 것인 줄 알고 가져간 것','민준이 집에 가져가고 잊은 것'], ok:0,
+      hint:['c3','c4'], explain:'맡은 정리 역할(단서 3, 4) · 가지려던 게 아님' },
+    seq:{ steps:['공동 책상에 둠','수업 끝','서아가 정리','바구니로 이동','민준이 못 찾음'],
+      hint:['c1','c2','c4'], explain:'메모(단서 1) → 시간표(단서 2) → 진술(단서 4)' }
   },
-  note:'서아는 맡은 정리 역할을 열심히 했을 뿐이에요. 이 사건은 "누가 잘못했나"보다 "물건이 어디로, 왜 이동했나"를 찾는 사건이에요. 공동 물건과 개인 물건을 구분해 두면 같은 일을 막을 수 있어요.',
+  note:'서아는 맡은 일을 했을 뿐! 공동 물건·개인 물건을 나눠 두면 막을 수 있어요.',
   keyPoint:'시간 순서, 물건의 마지막 위치, 정리 담당자의 진술을 연결했는지'
 },
 
@@ -611,8 +928,8 @@ const CASES = [
 {
   id:'case2', no:2, title:'과학실 세면대에 물이 넘쳤어요', level:'중', levelLabel:'중 · 도전',
   core:'물리적 흔적, 활동 기록, 원인과 결과 추론',
-  situation:'과학실 수업을 마친 후 **세면대 주변 바닥에 물이 고여** 있어요. __수도꼭지는 잠겨__ 있지만 세면대에는 __흙탕물__이 남아 있어요.',
-  mission:'__과학실__과 __과학 준비실__을 조사해 **물이 넘친 원인**을 찾아내세요. **수도꼭지 문제인지, 배수 문제인지** 구분하는 것이 중요해요!',
+  situation:'과학실 **세면대에 물이 넘쳤어요.** __수도꼭지는 잠겨__ 있어요.',
+  mission:'**수도꼭지 문제? 배수 문제?** __과학실·준비실__에서 원인 찾기!',
   people:{
     doyun:{ name:'도윤', role:'실험 도구 세척을 맡은 학생', look:'boyB', img:'doyun' },
     jimin:{ name:'지민', role:'실험 도구 정리를 맡은 학생', look:'girlB', img:'jimin' },
@@ -620,7 +937,7 @@ const CASES = [
   },
   places:[
     { id:'lab', name:'과학실', bg:'lab',
-      intro:'과학실에 도착했어요. 바닥이 젖어 있으니 조심해서 살펴봐요.',
+      intro:'여기는 과학실이에요. 바닥이 젖어 있어요.',
       objects:[
         { id:'schedule', name:'실험 일정표', art:'poster', o:{title:'실험 일정표', lines:['3교시','흙과 식물 실험','(화분 사용)'], tone:'#eef0dc'}, clue:'c1' },
         { id:'sink', name:'세면대', art:'sink', o:{muddy:true}, clue:'c3' },
@@ -632,7 +949,7 @@ const CASES = [
         { id:'doyun', name:'도윤', art:'person', person:'doyun', clue:'c5' }
       ] },
     { id:'prep', name:'과학 준비실', bg:'prep',
-      intro:'과학 준비실이에요. 실험 재료와 기록이 보관된 곳이에요.',
+      intro:'여기는 과학 준비실이에요. 실험 재료와 기록이 있어요.',
       objects:[
         { id:'door', name:'과학실 문', art:'door', o:{label:'과학실'}, exit:'lab' },
         { id:'guide', name:'세척 안내표', art:'poster', o:{title:'세척 안내', lines:['① 흙 먼저 털기','② 세면대에서','   물로 씻기','③ 거름망 확인'], tone:'#f5ecd6'}, clue:'c8' },
@@ -645,39 +962,31 @@ const CASES = [
   ],
   clues:{
     c1:{ n:1, req:true, title:'실험 일정표', kind:'기록', cat:['시간','행동'],
-      text:'사건 직전 3교시에 흙과 식물(화분)을 이용한 실험이 진행되었어요.',
+      text:'사건 직전: 흙·식물 실험',
       doc:{ title:'실험 일정표', lines:['3교시','흙과 식물 관찰 실험','준비물: 화분, 흙, 모종','정리: 도윤(세척), 지민(정리)'] },
-      ai:{ say:'사건 바로 전에 흙을 사용한 실험이 있었어요. 흙이 이 사건과 어떻게 연결될 수 있을지 생각해 봐요.',
-        type:'기록 · 시간과 행동 정보', related:'세면대와 배수구의 상태', possible:'실험에 쓴 흙이 세면대로 들어갔을 가능성', check:'배수구 거름망에 무엇이 남아 있는지' } },
+      ai:{ say:'흙을 쓴 활동이 있었어요.', next:'배수구 상태' } },
     c2:{ n:2, req:true, title:'배수구 거름망', kind:'흔적', cat:['물리적 흔적'],
-      text:'배수구 거름망에 흙 알갱이가 여러 겹 쌓여 있어요.',
-      ai:{ say:'배수구에서 흙이 발견됐어요. 과학실에서 흙을 사용한 활동이 있었는지 확인해 보면 좋겠어요.',
-        type:'흔적 · 물리적 흔적', related:'흙을 사용한 과학실 활동', possible:'흙이 배수구로 흘러 들어가 물길을 막았을 가능성', check:'세면대 배수 상태와 세척한 실험 도구' } },
+      text:'거름망에 흙 알갱이 가득',
+      ai:{ say:'흙이 물길을 막았을까요?', next:'흙이 들어온 경로' } },
     c3:{ n:3, req:true, title:'세면대 내부', kind:'흔적', cat:['물리적 흔적','장소'],
-      text:'세면대 안에 물이 빠지지 않고 고여 있던 흔적(흙탕물 자국)이 있어요.',
-      ai:{ say:'물이 "빠지지 않고" 고여 있었어요. 물이 너무 많이 나와서인지, 물이 빠지는 길이 막혀서인지 구분해야 해요.',
-        type:'흔적 · 물리적 흔적', related:'수도꼭지 상태, 배수구 상태', possible:'배수가 잘 되지 않았을 가능성', check:'수도꼭지가 제대로 잠겨 있는지' } },
+      text:'물이 빠지지 않고 고인 흔적',
+      ai:{ say:'물이 많아서? 안 빠져서?', next:'수도꼭지 상태' } },
     c4:{ n:4, req:true, title:'수도꼭지 상태', kind:'사실', cat:['물리적 흔적'],
-      text:'수도꼭지 손잡이가 잠금 위치에 있어요. 물이 계속 흘러나온 흔적은 없어요.',
-      ai:{ say:'수도꼭지는 정상으로 보여요. 그렇다면 "물이 계속 나와서 넘쳤다"는 설명은 맞지 않을 수 있어요.',
-        type:'관찰한 사실 · 시설 상태', related:'세면대에 고인 물', possible:'원인이 수도꼭지가 아닌 다른 곳에 있을 가능성', check:'물이 빠지는 쪽(배수구)의 상태' } },
+      text:'잠김 · 계속 흐른 흔적 없음',
+      ai:{ say:'수도꼭지 문제는 아니에요.', next:'물이 빠지는 쪽' } },
     c5:{ n:5, req:true, title:'도윤의 진술', kind:'진술', cat:['인물','행동'],
-      text:'도윤: "실험이 끝나고 빨리 정리하려고, 흙이 묻은 화분을 세면대에서 바로 씻었어."',
-      ai:{ say:'흙을 털지 않고 바로 씻었다면 흙이 어디로 갔을까요? 배수구의 흙과 연결해서 생각해 봐요.',
-        type:'진술 · 인물과 행동 정보', related:'배수구 거름망의 흙, 세척 안내', possible:'화분의 흙이 배수구에 쌓였을 가능성', check:'세척 직후 배수 상태를 적은 기록' } },
+      text:'"흙 묻은 화분을 바로 씻었어요"',
+      ai:{ say:'그 흙은 어디로 갔을까요?', next:'세척 직후 기록' } },
     c6:{ n:6, req:true, title:'세척 작업 기록', kind:'기록', cat:['시간','행동'],
-      text:'세척 작업 기록에 "화분 세척 직후 배수가 느려짐"이라고 적혀 있어요.',
+      text:'화분 세척 직후 → 배수 느려짐',
       doc:{ title:'세척 작업 기록', lines:['비커·시험관 세척 — 이상 없음','화분 세척 — 도윤','※ 화분 세척 직후','   물 빠짐이 느려짐'] },
-      ai:{ say:'비커를 씻을 때는 괜찮았고, 화분을 씻은 "직후"에 배수가 느려졌어요. 시간 순서가 원인을 알려 주는 힌트가 될 수 있어요.',
-        type:'기록 · 시간과 행동 정보', related:'도윤의 진술, 배수구의 흙', possible:'화분 세척이 배수 문제의 시작이었을 가능성', check:'다른 실험 도구 세척 때도 문제가 있었는지' } },
+      ai:{ say:'시간 순서가 원인을 알려 줘요.', next:'다른 도구 세척 때는?' } },
     c7:{ n:7, req:false, title:'준비실의 화분', kind:'흔적', cat:['물리적 흔적','장소'],
-      text:'과학 준비실 화분 바닥과 주변에 젖은 흙이 묻어 있어요.',
-      ai:{ say:'화분이 젖어 있고 흙도 묻어 있어요. 최근에 물로 씻었다는 흔적일 수 있어요.',
-        type:'흔적 · 물리적 흔적', related:'도윤의 진술', possible:'화분이 흙이 묻은 채 씻겼을 가능성', check:'세척 방법 안내' } },
+      text:'화분 바닥에 젖은 흙',
+      ai:{ say:'흙 묻은 채 씻은 흔적!', next:'세척 방법' } },
     c8:{ n:8, req:false, title:'세척 안내표', kind:'기록', cat:['행동'],
-      text:'세척 안내표에 "흙을 먼저 털어 낸 뒤 세면대에서 씻기"라고 안내되어 있어요.',
-      ai:{ say:'안내표와 실제로 씻은 방법을 비교해 보세요. 어떤 차이가 있나요?',
-        type:'기록 · 행동 규칙', related:'도윤의 세척 방법', possible:'안내 순서를 건너뛰어 흙이 세면대로 들어갔을 가능성', check:'도윤이 어떻게 씻었는지' } }
+      text:'① 흙 털기 ② 씻기 ③ 거름망 확인',
+      ai:{ say:'안내와 실제 방법이 달라요.', next:'도윤의 세척 순서' } }
   },
   relations:[
     ['c1','c2','인과','흙 실험 → 거름망의 흙'],
@@ -695,16 +1004,16 @@ const CASES = [
     { id:'h4', title:'비커를 씻다가 물을 너무 많이 틀었다', desc:'실험 도구(비커·시험관)를 씻으면서 물이 넘쳤다.', sup:['c3'], con:['c2','c6'], unk:['지민은 비커를 정리했지만, 흙과의 관련은 확인되지 않아요.'] }
   ],
   report:{
-    place:{ options:['과학실 수도꼭지와 배관','과학실 세면대와 배수구','과학 준비실 화분 받침대','과학실 실험대'], ok:1,
-      hint:['c2','c3','c4'], explain:'수도꼭지는 정상이었고(단서 4), 흙이 쌓인 곳은 세면대 배수구 거름망이었어요(단서 2, 3).' },
-    person:{ ok:'doyun', hint:['c5','c6'], explain:'화분을 씻은 사람은 도윤이었고(단서 5), 그 직후 배수가 느려졌어요(단서 6). 도윤은 정리를 서두르다 실수를 한 것이에요.' },
-    coactor:{ ok:null, hint:['c6'], explain:'지민은 비커와 시험관만 정리했고, 기록에서도 화분 세척은 도윤 혼자 했어요.' },
-    cause:{ options:['수도꼭지가 고장 나 물이 계속 나옴','누군가 장난으로 배수구를 막음','화분을 빠르게 씻고 정리하려다 흙이 배수구에 쌓임','천장에서 물이 새어 떨어짐'], ok:2,
-      hint:['c2','c5','c8'], explain:'빨리 정리하려고 흙을 털지 않고 씻었기 때문에(단서 5, 8) 흙이 배수구에 쌓였어요(단서 2).' },
-    seq:{ steps:['흙이 묻은 화분을 세면대에서 씻음','흙이 배수구 거름망에 쌓임','물이 잘 빠지지 않게 됨','세면대에 물이 고임','물이 주변 바닥으로 넘침'],
-      hint:['c5','c2','c6','c3'], explain:'"씻음 → 흙이 쌓임 → 배수가 느려짐 → 고임 → 넘침"처럼 원인에서 결과로 이어지게 놓아야 해요.' }
+    place:{ options:['수도꼭지·배관','세면대 배수구','준비실 화분 받침대','실험대'], ok:1,
+      hint:['c2','c3','c4'], explain:'수도꼭지 정상(단서 4) · 흙은 배수구에(단서 2, 3)' },
+    person:{ ok:'doyun', hint:['c5','c6'], explain:'화분 세척(단서 5) → 직후 배수 느려짐(단서 6)' },
+    coactor:{ ok:null, hint:['c6'], explain:'지민은 비커만 정리(단서 6)' },
+    cause:{ options:['수도꼭지가 고장 나 물이 계속 나온 것','누가 장난으로 배수구를 막은 것','흙 묻은 화분을 바로 씻어 흙이 쌓인 것','천장에서 물이 샌 것'], ok:2,
+      hint:['c2','c5','c8'], explain:'흙 안 털고 씻음(단서 5, 8) → 흙 쌓임(단서 2)' },
+    seq:{ steps:['흙 묻은 화분 세척','거름망에 흙 쌓임','물이 안 빠짐','세면대에 물 고임','바닥으로 넘침'],
+      hint:['c5','c2','c6','c3'], explain:'씻음 → 쌓임 → 막힘 → 고임 → 넘침' }
   },
-  note:'도윤은 정리를 빨리 끝내려다 세척 순서를 놓친 것이에요. 고의가 아닌 실수이므로, "누구 탓"보다 "흙을 먼저 털고 씻기" 같은 예방 방법을 함께 생각해요.',
+  note:'서두르다 생긴 실수예요. "흙 먼저 털기"로 막을 수 있어요!',
   keyPoint:'흙이라는 물리적 흔적과 실험 활동 기록, 수도꼭지 상태를 비교해 원인을 구분했는지'
 },
 
@@ -712,8 +1021,8 @@ const CASES = [
 {
   id:'case3', no:3, title:'복도 게시판의 작품이 떨어졌어요', level:'중', levelLabel:'중 · 도전',
   core:'환경적 원인과 설치 상태의 복합 관계 추론',
-  situation:'복도 게시판에 전시했던 **미술 작품 일부가 바닥에 떨어져** 있어요. 작품이 망가지지는 않았지만 __게시판에서 떨어져__ 있어요.',
-  mission:'**작품이 떨어진 이유**와 __그때 주변 환경__을 조사하세요. **원인이 하나가 아닐 수도** 있어요!',
+  situation:'복도 게시판의 **작품 일부가 떨어졌어요.**',
+  mission:'**떨어진 이유** 찾기! __원인이 여러 개__일 수도 있어요.',
   people:{
     jimin:{ name:'지민', role:'작품 전시를 맡은 학생', look:'girlB', img:'jimin' },
     hyunsu:{ name:'현수', role:'복도를 지나간 학생', look:'boyE', img:'hyunsu' },
@@ -721,7 +1030,7 @@ const CASES = [
   },
   places:[
     { id:'hall', name:'2층 복도', bg:'hall',
-      intro:'2층 복도에 도착했어요. 게시판과 주변을 꼼꼼히 살펴봐요.',
+      intro:'여기는 2층 복도예요. 게시판 주변을 살펴봐요.',
       objects:[
         { id:'window', name:'복도 창문', art:'window', o:{open:true, view:'sky'}, clue:'c3' },
         { id:'board', name:'게시판', art:'bulletin', clue:'c1' },
@@ -732,7 +1041,7 @@ const CASES = [
         { id:'door', name:'교실 문', art:'door', o:{label:'6학년 교실'}, exit:'classroom' }
       ] },
     { id:'classroom', name:'6학년 교실', bg:'classroom',
-      intro:'6학년 교실이에요. 작품을 전시하기 전에 준비했던 곳이에요.',
+      intro:'여기는 6학년 교실이에요. 전시를 준비한 곳이에요.',
       objects:[
         { id:'door', name:'복도로 나가는 문', art:'door', o:{label:'2층 복도'}, exit:'hall' },
         { id:'board', name:'칠판', art:'board', o:{lines:['작품 전시 준비','두꺼운 작품 주의!']}, comment:'칠판에 "두꺼운 작품 주의!"라고 쓰여 있어요. 무엇을 주의하라는 걸까요?' },
@@ -745,38 +1054,30 @@ const CASES = [
   ],
   clues:{
     c1:{ n:1, req:true, title:'게시판의 빈자리', kind:'흔적', cat:['장소','물리적 흔적'],
-      text:'떨어진 작품들의 자리는 게시판 오른쪽 위에 몰려 있어요. 다른 곳의 작품은 그대로 붙어 있어요.',
-      ai:{ say:'게시판 전체가 아니라 "오른쪽 위"에서만 떨어졌어요. 그 자리에만 있는 특별한 점이 있을까요?',
-        type:'흔적 · 장소 정보', related:'오른쪽 위의 고정 상태', possible:'특정 위치의 고정 상태에 문제가 있었을 가능성', check:'그 위치의 자석' } },
+      text:'오른쪽 위 작품만 떨어짐',
+      ai:{ say:'왜 그 자리만?', next:'그 자리의 자석' } },
     c2:{ n:2, req:true, title:'약한 고정 자석', kind:'흔적', cat:['물리적 흔적'],
-      text:'게시판 오른쪽 위의 자석이 다른 자석보다 약하게 붙어 있어요. 살짝만 건드려도 미끄러져요.',
-      ai:{ say:'오른쪽 위 자석은 힘이 약해요. 작품이 떨어진 위치와 자석이 약한 위치가 같다는 점이 중요해 보여요.',
-        type:'흔적 · 물리적 상태', related:'게시판의 빈자리', possible:'고정력이 부족했을 가능성', check:'자석이 언제부터 약했는지, 몇 개를 붙였는지' } },
+      text:'오른쪽 위 자석 = 약하게 붙음',
+      ai:{ say:'떨어진 자리 = 자석 약한 자리!', next:'언제부터 약했나' } },
     c3:{ n:3, req:true, title:'열려 있던 창문', kind:'사실', cat:['시간','장소'],
-      text:'작품이 떨어진 시간에 복도 창문이 열려 있었어요. 지금도 커튼이 바람에 흔들려요.',
-      ai:{ say:'창문이 열려 있으면 바람이 들어올 수 있어요. 하지만 바람만으로 설명이 될지는 다른 단서와 비교해 봐야 해요.',
-        type:'관찰한 사실 · 환경 정보', related:'게시판 주변의 움직임', possible:'바람이 작품을 흔들었을 가능성', check:'창문이 열린 뒤 무슨 일이 있었는지 본 사람' } },
+      text:'사건 시간에 창문 열림',
+      ai:{ say:'바람이 들어올 수 있어요.', next:'흔들림을 본 사람' } },
     c4:{ n:4, req:true, title:'전시 준비 기록', kind:'기록', cat:['인물','행동'],
-      text:'전시 준비 기록에 "지민 – 두꺼운 작품 여러 장을 자석 1~2개로 부착"이라고 적혀 있어요.',
+      text:'두꺼운 작품 + 자석 1~2개',
       doc:{ title:'전시 준비 기록', lines:['게시 담당: 지민','두꺼운 작품 6장','→ 자석 1~2개씩 부착','(자석이 부족해 보임)'] },
-      ai:{ say:'두꺼운 작품은 무거워서 자석이 더 필요해요. 안내와 실제 붙인 방법을 비교해 보세요.',
-        type:'기록 · 인물과 행동 정보', related:'작품 부착 안내, 약한 자석', possible:'설치 방법 때문에 고정력이 부족했을 가능성', check:'남은 자석이 있었는지' } },
+      ai:{ say:'무거운데 자석은 적었어요.', next:'남은 자석' } },
     c5:{ n:5, req:true, title:'현수의 진술', kind:'진술', cat:['인물','시간'],
-      text:'현수: "창문이 열리고 나서 게시판 주변 종이들이 펄럭펄럭 흔들리는 걸 봤어. 나는 만지지 않았어."',
-      ai:{ say:'"창문이 열린 뒤"에 흔들렸다는 시간 순서가 담겨 있어요. 창문 단서와 함께 묶어 볼 수 있겠네요.',
-        type:'진술 · 목격 정보', related:'열린 창문', possible:'바람이 작품을 움직이게 했을 가능성', check:'흔들린 작품이 어느 위치였는지' } },
+      text:'"창문 열린 뒤 종이가 펄럭였어요"',
+      ai:{ say:'창문 → 흔들림 순서!', next:'흔들린 자리' } },
     c6:{ n:6, req:true, title:'선생님의 진술', kind:'진술', cat:['인물','시간'],
-      text:'담임 선생님: "게시판 오른쪽 자석은 지난주 점검 때부터 힘이 약해져 있었단다. 교체하려고 적어 두었지."',
-      ai:{ say:'자석은 사건 전부터 약했어요. 이번에 갑자기 생긴 문제가 아니라 원래 있던 상태라는 뜻이에요.',
-        type:'진술 · 시설 상태 정보', related:'약한 고정 자석', possible:'시설 상태가 원인 중 하나일 가능성', check:'다른 원인이 함께 작용했는지' } },
+      text:'"오른쪽 자석, 지난주부터 약했어요"',
+      ai:{ say:'원래 있던 문제였어요.', next:'다른 원인도 있나' } },
     c7:{ n:7, req:false, title:'바닥에 떨어진 작품의 위치', kind:'흔적', cat:['물리적 흔적','장소'],
-      text:'가벼운 작품일수록 창문 쪽 바닥에 더 많이 떨어져 있어요.',
-      ai:{ say:'가벼운 작품이 창문 쪽으로 더 멀리 가 있어요. 무엇인가가 작품을 움직였다는 흔적일 수 있어요.',
-        type:'흔적 · 장소 정보', related:'열린 창문', possible:'공기 흐름이 작품을 날렸을 가능성', check:'창문의 상태' } },
+      text:'가벼운 작품 → 창문 쪽 바닥',
+      ai:{ say:'무언가 작품을 날렸어요.', next:'창문 상태' } },
     c8:{ n:8, req:false, title:'교실의 여분 자석', kind:'사실', cat:['물리적 흔적'],
-      text:'전시 준비 후 사용하지 않은 자석이 교실 책상 위에 많이 남아 있어요.',
-      ai:{ say:'자석이 모자라서 적게 붙인 것은 아니었네요. 더 붙일 수 있었는데 적게 붙였다는 점을 생각해 봐요.',
-        type:'관찰한 사실', related:'전시 준비 기록', possible:'자석을 충분히 쓰지 않았을 가능성', check:'부착 안내 내용' } }
+      text:'쓰지 않은 자석이 많이 남음',
+      ai:{ say:'자석이 모자란 건 아니었어요.', next:'부착 안내' } }
   },
   relations:[
     ['c1','c2','장소','떨어진 위치 = 자석이 약한 위치'],
@@ -794,16 +1095,16 @@ const CASES = [
     { id:'h4', title:'자석이 약해서 저절로 떨어졌다', desc:'바람과 관계없이 자석 힘이 약해서 시간이 지나자 떨어졌다.', sup:['c2','c4','c6'], con:['c5','c7'], unk:['창문을 열기 전에도 떨어지고 있었는지는 확인되지 않아요.'] }
   ],
   report:{
-    place:{ options:['2층 복도 게시판 왼쪽 아래','6학년 교실 뒤 게시판','2층 복도 게시판 오른쪽 위','2층 복도 창문 아래 바닥'], ok:2,
-      hint:['c1','c2'], explain:'작품의 빈자리와 약한 자석은 모두 게시판 오른쪽 위에 있었어요(단서 1, 2).' },
-    person:{ ok:'jimin', hint:['c4'], explain:'작품을 게시한 사람은 지민이에요(단서 4). 지민은 전시를 위해 작품을 붙인 "관련 인물"일 뿐, 작품을 떨어뜨린 사람이 아니에요.' },
-    coactor:{ ok:null, hint:['c4','c5'], explain:'현수는 장면을 본 목격자일 뿐 함께 행동하지 않았어요. 공동 행동자는 없어요.' },
-    cause:{ options:['지나가던 학생이 일부러 떼어 냄','바람만으로 모든 작품이 떨어짐','자석만 약해서 저절로 떨어짐','약한 자석과 열린 창문의 바람이 함께 작용함'], ok:3,
-      hint:['c2','c3','c5','c6'], explain:'자석이 약했고(단서 2, 6) 창문이 열린 뒤 작품이 흔들렸어요(단서 3, 5). 두 가지가 "함께" 작용한 복합 원인이에요.' },
-    seq:{ steps:['지민이 작품을 게시판에 붙임','두꺼운 작품이 적은 수의 약한 자석으로 고정됨','창문이 열린 상태에서 바람이 들어옴','고정력이 부족한 작품부터 떨어짐'],
-      hint:['c4','c2','c3','c5'], explain:'설치(단서 4) → 약한 고정(단서 2) → 바람(단서 3, 5) → 떨어짐 순서예요.' }
+    place:{ options:['복도 게시판 왼쪽 아래','교실 뒤 게시판','복도 게시판 오른쪽 위','복도 창문 아래 바닥'], ok:2,
+      hint:['c1','c2'], explain:'빈자리 = 약한 자석 자리(단서 1, 2)' },
+    person:{ ok:'jimin', hint:['c4'], explain:'작품을 붙인 사람(단서 4) · 떨어뜨린 사람 아님!' },
+    coactor:{ ok:null, hint:['c4','c5'], explain:'현수는 본 사람일 뿐(단서 5)' },
+    cause:{ options:['지나가던 학생이 떼어 낸 것','바람만 분 것','자석만 약했던 것','약한 자석 + 창문 바람이 함께 작용한 것'], ok:3,
+      hint:['c2','c3','c5','c6'], explain:'약한 자석(단서 2, 6) + 바람(단서 3, 5)' },
+    seq:{ steps:['지민이 작품 게시','약한 자석으로 고정','창문으로 바람','약한 자리부터 떨어짐'],
+      hint:['c4','c2','c3','c5'], explain:'게시(단서 4) → 약한 고정(단서 2) → 바람(단서 3, 5)' }
   },
-  note:'지민은 작품을 게시한 관련 인물일 뿐 범인이 아니에요. 작품이 떨어진 원인은 "약한 자석"과 "열린 창문의 바람"이라는 설치 상태와 환경이 함께 작용한 것이에요.',
+  note:'원인은 한 사람이 아니라 설치 상태 + 환경! 원인이 여러 개일 수 있어요.',
   keyPoint:'자석의 상태, 창문 개방, 작품의 위치를 함께 고려해 복합 원인을 추론했는지'
 },
 
@@ -811,8 +1112,8 @@ const CASES = [
 {
   id:'case4', no:4, title:'비 오는 날 복도에 물기가 생겼어요', level:'상', levelLabel:'상 · 심화',
   core:'여러 장소의 흔적과 인물 행동을 시간 순서로 연결',
-  situation:'__비가 많이 내린 날__, 학교 현관에서 복도까지 **물기가 길게 이어져** 있어요. 다친 사람은 없지만 미끄러질 위험이 있어요.',
-  mission:'__현관, 1층 복도, 체육 교구 보관실__을 조사해 **물기가 생긴 과정을 순서대로** 밝혀내세요. **두 사람의 행동이 어떻게 이어졌는지**가 열쇠예요.',
+  situation:'__비 오는 날__ 현관~복도에 **물기가 길게 생겼어요.**',
+  mission:'__세 장소__를 조사해 **물기가 생긴 순서** 밝히기!',
   people:{
     sua:{ name:'수아', role:'현관 매트를 옮긴 학생', look:'girlC', img:'sua' },
     hyunwoo:{ name:'현우', role:'체육 교구 카트를 운반한 학생', look:'boyC', img:'hyunwoo' },
@@ -820,7 +1121,7 @@ const CASES = [
   },
   places:[
     { id:'entrance', name:'학교 현관', bg:'entrance',
-      intro:'학교 현관이에요. 밖에는 비가 세차게 내리고 있어요.',
+      intro:'여기는 학교 현관이에요. 밖에 비가 세차게 와요.',
       objects:[
         { id:'glassdoor', name:'현관 출입문', art:false, comment:'출입문 밖으로 비가 세차게 내리고 있어요. 학생들이 젖은 신발로 들어오는 곳이에요.' },
         { id:'weather', name:'오늘의 날씨 안내판', art:'weatherBoard', clue:'c1' },
@@ -832,7 +1133,7 @@ const CASES = [
         { id:'toHall', name:'1층 복도 입구', art:'opening', o:{label:'1층 복도'}, exit:'hall1' }
       ] },
     { id:'hall1', name:'1층 복도', bg:'hall1',
-      intro:'1층 복도예요. 바닥의 물기가 어떤 모양으로 퍼져 있는지 살펴봐요.',
+      intro:'여기는 1층 복도예요. 물기 모양을 살펴봐요.',
       objects:[
         { id:'toEntrance', name:'현관 쪽 입구', art:'opening', o:{label:'현관'}, exit:'entrance' },
         { id:'ceiling', name:'천장 쪽 벽', art:false, comment:'천장과 맞닿은 벽 위쪽을 살펴봐요. 얼룩이나 물방울이 떨어지는 모습은 보이지 않아요.' },
@@ -844,7 +1145,7 @@ const CASES = [
         { id:'toGym', name:'체육 교구 보관실 문', art:'door', o:{label:'교구 보관실'}, exit:'gym' }
       ] },
     { id:'gym', name:'체육 교구 보관실', bg:'gym',
-      intro:'체육 교구 보관실이에요. 공, 콘, 운반용 카트가 보관되는 곳이에요.',
+      intro:'여기는 체육 교구 보관실이에요. 카트가 있는 곳이에요.',
       objects:[
         { id:'door', name:'복도로 나가는 문', art:'door', o:{label:'1층 복도'}, exit:'hall1' },
         { id:'cart', name:'운반용 카트', art:'cart', comment:'운반용 카트예요. 바퀴 홈에 물기가 조금 남아 있어요. 비 오는 현관 쪽을 지나왔나 봐요.' },
@@ -855,46 +1156,36 @@ const CASES = [
   ],
   clues:{
     c1:{ n:1, req:true, title:'기상 기록', kind:'기록', cat:['시간'],
-      text:'날씨 안내판에 "오늘 오전 9시~11시 많은 비"라고 적혀 있어요. 사건이 일어난 시간에 비가 많이 내렸어요.',
+      text:'09~11시 많은 비',
       doc:{ title:'오늘의 날씨', lines:['☂ 비 (많음)','09:00 ~ 11:00','강수량 많음','미끄럼 주의!'] },
-      ai:{ say:'사건 시간에 비가 많이 왔어요. 물기가 "어디에서" 들어왔는지 여러 가능성을 생각해 볼 수 있겠어요.',
-        type:'기록 · 시간 정보', related:'젖은 신발 자국, 천장 누수 여부', possible:'바깥의 빗물이 실내로 들어왔을 가능성', check:'물기가 들어온 길' } },
+      ai:{ say:'물기는 밖에서 왔을까요?', next:'물기가 들어온 길' } },
     c2:{ n:2, req:true, title:'젖은 신발 자국', kind:'흔적', cat:['물리적 흔적','장소'],
-      text:'젖은 신발 자국이 현관 출입문에서 복도 방향으로 길게 이어져 있어요.',
-      ai:{ say:'신발 자국의 방향이 "현관 → 복도"예요. 물기를 옮긴 것이 무엇인지 알려 주는 흔적이에요.',
-        type:'흔적 · 물리적 흔적', related:'복도 물기의 분포', possible:'젖은 신발이 빗물을 복도로 옮겼을 가능성', check:'원래는 신발의 물기를 무엇이 막아 주는지' } },
+      text:'젖은 발자국: 현관 → 복도',
+      ai:{ say:'신발이 빗물을 옮겼어요.', next:'물기를 막는 것' } },
     c3:{ n:3, req:true, title:'매트가 있던 자리', kind:'흔적', cat:['장소','물리적 흔적'],
-      text:'원래 현관 중앙에 있어야 할 매트가 옆으로 밀려나 있고, 매트 자리는 비어 있어요.',
-      ai:{ say:'매트는 젖은 신발의 물기를 닦아 주는 역할을 해요. 그런데 그 자리가 비어 있었네요. 왜 옮겨졌을까요?',
-        type:'흔적 · 장소 정보', related:'매트를 옮긴 사람, 바퀴 자국', possible:'매트가 없어 물기가 걸러지지 않았을 가능성', check:'누가, 왜 매트를 옮겼는지' } },
+      text:'현관 중앙 매트 → 옆으로 밀림',
+      ai:{ say:'물기를 닦을 매트가 없었어요.', next:'매트를 옮긴 사람' } },
     c4:{ n:4, req:true, title:'카트 바퀴 자국', kind:'흔적', cat:['물리적 흔적','행동'],
-      text:'체육 교구 카트가 현관 매트 자리 주변을 지나 복도 쪽으로 간 바퀴 자국이 있어요.',
-      ai:{ say:'카트가 매트 자리 근처를 지나갔어요. 매트가 옮겨진 일과 카트가 지나간 일이 관련 있을까요?',
-        type:'흔적 · 행동 정보', related:'매트가 있던 자리, 카트 운반', possible:'카트를 옮기려고 매트를 치웠을 가능성', check:'카트를 운반한 사람의 진술' } },
+      text:'카트 바퀴 자국 → 매트 자리 주변',
+      ai:{ say:'카트와 매트, 관계 있을까요?', next:'카트 옮긴 사람' } },
     c5:{ n:5, req:true, title:'수아의 진술', kind:'진술', cat:['인물','행동'],
-      text:'수아: "카트가 지나갈 수 있도록 매트를 옆으로 옮겨 줬어. 그다음엔 수업 종이 쳐서 바로 교실로 갔어."',
-      ai:{ say:'매트를 옮긴 이유가 나왔어요. "그다음"에 매트가 어떻게 되었는지는 아직 몰라요.',
-        type:'진술 · 인물과 행동 정보', related:'매트 자리, 카트 운반', possible:'매트가 원래 자리로 돌아오지 않았을 가능성', check:'카트를 운반한 사람이 매트를 봤는지' } },
+      text:'"카트 지나가게 매트를 옮겼어요"',
+      ai:{ say:'옮긴 이유는 알았어요. 그다음은?', next:'매트를 되돌렸나' } },
     c6:{ n:6, req:true, title:'현우의 진술', kind:'진술', cat:['인물','시간'],
-      text:'현우: "같은 시간에 체육 교구 카트를 운반했어. 매트가 원래 자리로 돌아갔는지는 확인하지 못했어."',
-      ai:{ say:'두 사람의 진술이 같은 시간으로 이어져요. 둘 다 매트를 다시 놓았는지 확인하지 못했다는 점이 중요해요.',
-        type:'진술 · 인물과 시간 정보', related:'수아의 진술', possible:'두 사람의 행동이 이어져 매트가 빠진 상태로 남았을 가능성', check:'매트가 없던 곳의 물기' } },
+      text:'"카트를 옮기느라 매트는 확인 못 했어요"',
+      ai:{ say:'둘 다 매트를 확인 못 했어요.', next:'매트 없던 곳의 물기' } },
     c7:{ n:7, req:true, title:'복도 물기의 분포', kind:'흔적', cat:['장소','물리적 흔적'],
-      text:'복도 물기는 매트가 깔려 있지 않았던 출입 동선을 따라 집중되어 있어요. 우산꽂이 쪽은 비교적 말라 있어요.',
-      ai:{ say:'물기가 아무 데나 있는 게 아니라 "사람이 다니는 길"에 모여 있어요. 물기를 옮긴 것이 무엇인지 범위를 좁혀 줘요.',
-        type:'흔적 · 장소 정보', related:'젖은 신발 자국, 매트 자리', possible:'신발에 묻은 빗물이 원인일 가능성', check:'천장 같은 다른 곳에서 물이 샜는지' } },
+      text:'물기 = 매트 없는 출입 동선',
+      ai:{ say:'사람이 다닌 길에 물기!', next:'천장 누수는?' } },
     c8:{ n:8, req:true, title:'시설 점검 기록', kind:'진술', cat:['물리적 흔적'],
-      text:'시설 주무관님: "천장과 벽을 모두 점검했는데 누수 흔적은 없었어요. 점검 기록에도 그렇게 남겨 두었어요."',
-      ai:{ say:'누수가 없다면 "천장에서 물이 샜다"는 가설은 맞지 않아요. 다른 가설을 지워 나가는 것도 추론의 중요한 방법이에요.',
-        type:'진술 · 시설 상태 정보', related:'복도 물기의 분포', possible:'물기가 건물 안이 아니라 밖에서 들어왔을 가능성', check:'물기가 들어온 경로' } },
+      text:'천장·벽 누수 없음',
+      ai:{ say:'누수 가설은 지워요.', next:'물기가 들어온 경로' } },
     c9:{ n:9, req:false, title:'우산꽂이', kind:'사실', cat:['물리적 흔적'],
-      text:'우산꽂이에 젖은 우산이 여러 개 꽂혀 있어요. 물방울은 우산꽂이 아래에만 모여 있어요.',
-      ai:{ say:'우산도 물기를 만들 수 있어요. 하지만 우산꽂이의 물방울과 복도 물기의 위치를 비교해 봐야 해요.',
-        type:'관찰한 사실', related:'복도 물기의 분포', possible:'우산 물기가 원인일 가능성(검토 필요)', check:'물기가 집중된 위치' } },
+      text:'우산 물방울 = 꽂이 아래만',
+      ai:{ say:'우산 물기는 그 자리에만!', next:'물기 위치 비교' } },
     c10:{ n:10, req:false, title:'벽에 세워진 매트', kind:'사실', cat:['장소'],
-      text:'현관 매트가 바닥이 아닌 현관 옆 벽면에 세워진 채로 있어요.',
-      ai:{ say:'매트가 아직도 제자리로 돌아가지 않았어요. 옮긴 뒤 그대로 남겨진 것으로 보여요.',
-        type:'관찰한 사실 · 장소 정보', related:'매트가 있던 자리', possible:'매트를 되돌려 놓지 않았을 가능성', check:'매트를 옮긴 사람' } }
+      text:'매트가 벽에 세워진 채',
+      ai:{ say:'아직도 제자리가 아니에요.', next:'옮긴 사람' } }
   },
   relations:[
     ['c1','c2','인과','많은 비 → 젖은 신발 자국'],
@@ -915,16 +1206,16 @@ const CASES = [
     { id:'h5', title:'누군가 장난으로 물을 뿌렸다', desc:'누군가 일부러 복도에 물을 뿌렸다.', sup:[], con:['c2','c5','c6'], unk:['물을 뿌린 도구나 목격 진술이 없어요.'] }
   ],
   report:{
-    place:{ options:['체육 교구 보관실 안','학교 현관과 연결된 1층 복도','2층 계단참','1층 복도 천장','운동장 출입구'], ok:1,
-      hint:['c2','c3','c7'], explain:'물기는 매트가 빠진 현관에서 시작해(단서 3) 신발 자국을 따라 1층 복도로 이어졌어요(단서 2, 7).' },
-    person:{ ok:'sua', hint:['c3','c5'], explain:'매트를 옮긴 사람은 수아예요(단서 5). 수아는 카트가 지나가도록 도와주려고 한 행동이에요.' },
-    coactor:{ ok:'hyunwoo', hint:['c4','c6'], explain:'현우는 같은 시간에 카트를 운반하며 이 과정에 함께했어요(단서 4, 6). 두 사람 모두 학교 활동을 돕다가 생긴 일이에요.' },
-    cause:{ options:['천장 누수로 빗물이 떨어짐','젖은 우산에서 떨어진 물만으로 생김','카트 이동을 위해 매트를 옮긴 뒤 제자리에 돌려놓지 않아 젖은 신발의 빗물이 들어옴','카트 바퀴에 묻은 물이 복도에 퍼짐','누군가 장난으로 물을 뿌림'], ok:2,
-      hint:['c3','c5','c6','c7','c8'], explain:'누수는 없었고(단서 8), 매트가 빠진 동선에 물기가 몰려 있었어요(단서 3, 7). 매트를 옮긴 뒤 아무도 되돌려 놓지 못한 것이 원인이에요(단서 5, 6).' },
-    seq:{ steps:['비가 많이 내림','수아가 카트 이동을 위해 매트를 옮김','현우가 카트를 운반함','매트가 원래 위치로 돌아오지 않음','젖은 신발의 빗물이 복도까지 이어짐'],
-      hint:['c1','c5','c6','c10','c2'], explain:'비(단서 1) → 매트 이동(단서 5) → 카트 운반(단서 6) → 매트 미복귀(단서 10) → 물기 이동(단서 2) 순서예요.' }
+    place:{ options:['체육 교구 보관실','현관과 이어진 1층 복도','2층 계단참','1층 복도 천장','운동장 출입구'], ok:1,
+      hint:['c2','c3','c7'], explain:'매트 빈 현관(단서 3) → 발자국 따라 복도(단서 2, 7)' },
+    person:{ ok:'sua', hint:['c3','c5'], explain:'매트를 옮긴 사람(단서 5) · 도우려던 행동' },
+    coactor:{ ok:'hyunwoo', hint:['c4','c6'], explain:'같은 시간 카트 운반(단서 4, 6)' },
+    cause:{ options:['천장에서 빗물이 샌 것','젖은 우산 물만 떨어진 것','매트를 옮기고 되돌려 놓지 않은 것','카트 바퀴 물이 퍼진 것','누가 장난으로 물을 뿌린 것'], ok:2,
+      hint:['c3','c5','c6','c7','c8'], explain:'누수 없음(단서 8) · 매트 빈 길에 물기(단서 3, 7)' },
+    seq:{ steps:['많은 비','수아가 매트 옮김','현우가 카트 운반','매트 제자리 안 옴','빗물이 복도까지'],
+      hint:['c1','c5','c6','c10','c2'], explain:'비(단서 1) → 매트(단서 5) → 카트(단서 6) → 미복귀(단서 10)' }
   },
-  note:'수아와 현우는 학교 활동을 돕기 위해 행동했고, 일부러 위험을 만든 것이 아니에요. "책임자 찾기"보다 "물건을 옮긴 뒤 제자리 확인하기" 같은 안전 관리 방법을 함께 생각해요.',
+  note:'둘 다 돕다가 생긴 일이에요. "옮긴 물건은 제자리 확인!"',
   keyPoint:'세 장소의 단서를 연결하고, 두 인물의 행동과 물기 사이의 시간적·인과적 관계를 설명했는지'
 },
 
@@ -932,8 +1223,8 @@ const CASES = [
 {
   id:'case5', no:5, title:'학교 텃밭의 식물이 시들고 있어요', level:'상', levelLabel:'상 · 심화',
   core:'상반되는 관찰 자료와 복합 원인 검증',
-  situation:'학교 텃밭의 **식물들이 시들고** 있어요. 특히 __수도에서 멀리 떨어진 구역__의 식물이 많이 시들었어요. 그런데 __물주기 기록__에는 **모든 구역에 물을 주었다**고 되어 있어요.',
-  mission:'__텃밭, 수도 시설, 도구 보관장__을 조사해 **기록과 실제 상황이 다른 이유**를 찾아내세요.',
+  situation:'먼 구역 **식물이 시들어요.** 그런데 기록은 __매일 물 줌 ✔__',
+  mission:'**기록과 실제가 다른 이유** 찾기!',
   people:{
     yujin:{ name:'유진', role:'텃밭 도구 정리를 맡은 학생', look:'girlD', img:'yujin' },
     seojun:{ name:'서준', role:'물주기 활동에 참여한 학생', look:'boyD', img:'seojun' },
@@ -941,7 +1232,7 @@ const CASES = [
   },
   places:[
     { id:'garden', name:'학교 텃밭', bg:'garden',
-      intro:'학교 텃밭이에요. 구역마다 식물 상태가 어떻게 다른지 비교해 봐요.',
+      intro:'여기는 학교 텃밭이에요. 구역마다 식물을 비교해 봐요.',
       objects:[
         { id:'obs', name:'텃밭 관찰 기록판', art:'signpost', o:{title:'관찰 기록'}, clue:'c1' },
         { id:'nearbed', name:'수도와 가까운 구역', art:'gardenBed', o:{moist:true}, comment:'수도와 가까운 구역이에요. 잎이 싱싱하고 초록색이에요.' },
@@ -954,7 +1245,7 @@ const CASES = [
         { id:'toTap', name:'수도 시설 쪽 표지판', art:'arrowSign', o:{label:'수도 시설'}, exit:'tap' }
       ] },
     { id:'tap', name:'텃밭 수도 시설', bg:'tap',
-      intro:'텃밭 수도 시설이에요. 물이 수도에서 텃밭까지 가는 길을 따라가 봐요.',
+      intro:'여기는 수도 시설이에요. 물이 가는 길을 따라가 봐요.',
       objects:[
         { id:'tapbody', name:'수도꼭지', art:'tap', clue:'c6' },
         { id:'connect', name:'호스 연결 부분', art:false, clue:'c4' },
@@ -966,7 +1257,7 @@ const CASES = [
         { id:'toGarden', name:'텃밭 쪽 표지판', art:'arrowSign', o:{label:'텃밭'}, exit:'garden' }
       ] },
     { id:'shed', name:'텃밭 도구 보관장', bg:'shed',
-      intro:'텃밭 도구 보관장이에요. 도구를 정리하는 곳이에요.',
+      intro:'여기는 도구 보관장이에요. 도구를 정리하는 곳이에요.',
       objects:[
         { id:'rack', name:'도구 걸이', art:'toolRack', comment:'갈퀴, 모종삽, 물뿌리개가 걸려 있어요. 모두 제자리에 있어요.' },
         { id:'log', name:'도구 정리 기록', art:'clipboard', comment:'도구 정리 기록에 "손수레 – 보관장으로 이동 중(유진)"이라고 적혀 있어요. 아직 도착 표시는 없어요.' },
@@ -977,47 +1268,37 @@ const CASES = [
   ],
   clues:{
     c1:{ n:1, req:true, title:'텃밭 관찰 기록', kind:'기록', cat:['장소','물리적 흔적'],
-      text:'관찰 기록에 "수도와 가까운 구역: 흙 촉촉 / 수도에서 먼 구역: 흙 바싹 마름"이라고 적혀 있어요.',
+      text:'가까운 구역 촉촉 · 먼 구역 바싹',
       doc:{ title:'텃밭 관찰 기록', lines:['가까운 구역 — 흙 촉촉 ○','가운데 구역 — 조금 마름 △','먼 구역 — 바싹 마름 ✕','(손가락으로 흙 확인)'] },
-      ai:{ say:'수도에서 멀어질수록 흙이 말라 있어요. "거리"에 따라 상태가 달라진다는 점이 중요한 특징이에요.',
-        type:'기록 · 장소와 상태 정보', related:'시든 식물의 위치, 물주기 기록', possible:'물이 먼 곳까지 충분히 가지 못했을 가능성', check:'물주기 기록과 실제 상태 비교' } },
+      ai:{ say:'멀수록 말라 있어요.', next:'물주기 기록과 비교' } },
     c2:{ n:2, req:true, title:'시든 식물의 위치', kind:'사실', cat:['장소'],
-      text:'시든 식물이 수도에서 먼 구역에 몰려 있어요. 가까운 구역 식물은 싱싱해요.',
-      ai:{ say:'식물이 시든 이유는 여러 가지일 수 있어요. 물 부족, 햇빛 부족 등 여러 가설을 함께 검토해 봐요.',
-        type:'관찰한 사실 · 장소 정보', related:'흙의 습도, 햇빛 조건', possible:'먼 구역에만 무언가 부족했을 가능성', check:'구역별 햇빛 조건과 물의 양' } },
+      text:'시든 식물 = 먼 구역',
+      ai:{ say:'먼 곳에만 뭔가 부족했어요.', next:'햇빛? 물?' } },
     c3:{ n:3, req:true, title:'물주기 기록', kind:'기록', cat:['시간','행동'],
-      text:'물주기 기록에는 최근 며칠 동안 "모든 구역"에 물을 주었다고 표시되어 있어요.',
+      text:'매일 ✔ 전 구역',
       doc:{ title:'물주기 기록표', lines:['월 ✔ 전 구역 — 서준','화 ✔ 전 구역 — 서준','수 ✔ 전 구역 — 서준','목 ✔ 전 구역 — 서준'] },
-      ai:{ say:'기록과 실제 흙 상태가 서로 반대예요! 기록이 틀렸을 수도, 물을 줬지만 도착하지 못했을 수도 있어요. 둘을 구분해야 해요.',
-        type:'기록 · 시간과 행동 정보', related:'텃밭 관찰 기록', possible:'물은 틀었지만 먼 곳까지 가지 못했을 가능성', check:'물이 지나가는 길(수도·호스)' } },
+      ai:{ say:'기록과 실제가 반대예요!', next:'물이 가는 길' } },
     c4:{ n:4, req:true, title:'호스 연결 부분', kind:'사실', cat:['물리적 흔적'],
-      text:'수도와 호스의 연결 부분은 단단히 끼워져 있고 물이 새지 않아요.',
-      ai:{ say:'연결 부분은 문제가 없어요. 물이 새는 곳을 하나씩 지워 나가고 있네요.',
-        type:'관찰한 사실 · 시설 상태', related:'수도꼭지 상태', possible:'문제는 연결 부분 뒤쪽 호스에 있을 가능성', check:'호스가 지나가는 길 전체' } },
+      text:'수도-호스 연결 이상 없음',
+      ai:{ say:'연결부는 정상!', next:'그 뒤의 호스' } },
     c5:{ n:5, req:true, title:'꺾인 호스', kind:'흔적', cat:['물리적 흔적','장소'],
-      text:'손수레 바퀴 아래에서 호스가 심하게 꺾이고 눌려 있어요.',
-      ai:{ say:'호스가 꺾이면 물이 지나가기 어려워요. 꺾인 곳 "뒤쪽"으로 물이 얼마나 가는지 확인해 볼까요?',
-        type:'흔적 · 물리적 흔적', related:'손수레, 먼 구역의 흙', possible:'호스 꺾임 때문에 물 흐름이 약해졌을 가능성', check:'손수레가 어떻게 이곳에 왔는지' } },
+      text:'손수레 바퀴 아래 호스 꺾임',
+      ai:{ say:'꺾인 뒤로 물이 갈까요?', next:'손수레를 옮긴 사람' } },
     c6:{ n:6, req:true, title:'수도꼭지 물의 압력', kind:'사실', cat:['물리적 흔적'],
-      text:'수도꼭지를 틀어 보니 물이 세게, 정상적으로 나와요.',
-      ai:{ say:'수도 자체는 정상이에요. "수돗물이 약해서"라는 설명은 맞지 않아요.',
-        type:'관찰한 사실 · 시설 상태', related:'호스 연결 부분', possible:'원인이 수도가 아닌 호스 쪽에 있을 가능성', check:'호스 연결과 호스 상태' } },
+      text:'수돗물 세기 정상',
+      ai:{ say:'수도 문제는 아니에요.', next:'호스' } },
     c7:{ n:7, req:true, title:'손수레 바퀴 자국', kind:'흔적', cat:['물리적 흔적','행동'],
-      text:'손수레 바퀴 자국이 도구 보관장 쪽에서 호스가 꺾인 위치까지 이어져 있어요.',
-      ai:{ say:'손수레가 움직인 길을 따라가면 호스가 꺾인 곳에 닿아요. 누가 손수레를 옮겼는지 알아봐야겠네요.',
-        type:'흔적 · 행동 정보', related:'꺾인 호스', possible:'손수레를 옮기다 호스를 눌렀을 가능성', check:'손수레를 옮긴 사람의 진술' } },
+      text:'보관장 쪽 → 꺾인 호스까지',
+      ai:{ say:'손수레가 지나간 길!', next:'누가 옮겼나' } },
     c8:{ n:8, req:true, title:'유진의 진술', kind:'진술', cat:['인물','행동'],
-      text:'유진: "도구를 정리하려고 손수레를 보관장 쪽으로 옮기다가, 다른 일이 생겨서 중간에 세워 뒀어. 호스가 깔린 줄은 몰랐어."',
-      ai:{ say:'유진이 손수레를 옮겼고, 호스가 있는 줄 몰랐다고 해요. 일부러 한 일이 아니라는 점도 함께 기억해요.',
-        type:'진술 · 인물과 행동 정보', related:'손수레 바퀴 자국, 꺾인 호스', possible:'정리 과정의 실수로 호스가 꺾였을 가능성', check:'호스를 펴면 물이 잘 흐르는지' } },
+      text:'"손수레 옮기다 중간에 세워 뒀어요"',
+      ai:{ say:'일부러 한 일은 아니에요.', next:'호스를 펴면?' } },
     c9:{ n:9, req:false, title:'햇빛 관찰', kind:'사실', cat:['장소'],
-      text:'시든 구역과 싱싱한 구역 모두 햇빛을 비슷하게 받고 있어요. 그늘 차이가 거의 없어요.',
-      ai:{ say:'햇빛 조건이 비슷하니 "햇빛 부족" 가설은 가능성이 낮아 보여요.',
-        type:'관찰한 사실 · 환경 정보', related:'시든 식물의 위치', possible:'햇빛이 원인이 아닐 가능성', check:'물 공급 상태' } },
+      text:'구역별 햇빛 차이 없음',
+      ai:{ say:'햇빛 가설은 약해요.', next:'물 공급' } },
     c10:{ n:10, req:false, title:'호스를 펴 본 결과', kind:'사실', cat:['물리적 흔적'],
-      text:'손수레를 치우고 꺾인 호스를 펴자, 호스 끝에서 물이 콸콸 나와 먼 구역까지 물이 공급돼요.',
-      ai:{ say:'호스를 펴니 물이 정상으로 흘렀어요! 꺾인 호스가 원인이었다는 가설을 직접 확인하는 실험 같은 단서예요.',
-        type:'관찰한 사실 · 확인 실험', related:'꺾인 호스', possible:'꺾임이 원인이라는 가설이 더 확실해짐', check:'다른 가설과 비교해 보기' } }
+      text:'호스 펴자 → 먼 구역까지 물!',
+      ai:{ say:'원인 확인 실험 성공!', next:'다른 가설과 비교' } }
   },
   relations:[
     ['c1','c2','장소','마른 구역 = 시든 구역'],
@@ -1037,21 +1318,21 @@ const CASES = [
     { id:'h5', title:'호스 연결 부분에서 물이 샜다', desc:'수도와 호스 사이에서 물이 새어 텃밭까지 가지 못했다.', sup:['c1'], con:['c4'], unk:[] }
   ],
   report:{
-    place:{ options:['수도꼭지와 호스 연결 부분','텃밭 도구 보관장 안','텃밭 수도에서 먼 구역으로 이어지는 호스 구간','햇빛이 드는 텃밭 가운데 구역','수도 배관 지하'], ok:2,
-      hint:['c4','c5','c6'], explain:'수도와 연결 부분은 정상이었고(단서 4, 6), 문제는 먼 구역으로 가는 호스가 꺾인 곳에 있었어요(단서 5).' },
-    person:{ ok:'yujin', hint:['c7','c8'], explain:'손수레를 옮긴 사람은 유진이에요(단서 7, 8). 유진은 도구를 정리하다가 호스를 보지 못한 것이에요.' },
-    coactor:{ ok:null, hint:['c8'], explain:'서준은 기록대로 물을 틀었을 뿐 손수레 이동과는 관련이 없어요. 공동 행동자는 없어요.' },
-    cause:{ options:['서준이 물을 주지 않고 기록만 함','수도 압력이 약해짐','햇빛이 부족함','도구를 정리하려고 손수레를 옮기다 바퀴가 호스를 눌러 꺾음','호스 연결 부분에서 물이 샘'], ok:3,
-      hint:['c5','c7','c8','c10'], explain:'손수레 바퀴 자국(단서 7)과 유진의 진술(단서 8), 호스를 폈을 때의 결과(단서 10)가 모두 이 원인을 가리켜요.' },
-    seq:{ steps:['유진이 손수레를 이동함','손수레 바퀴가 호스를 누름','호스가 꺾여 물의 흐름이 약해짐','기록은 완료되었지만 먼 구역에 물이 부족함','며칠 후 식물이 시들기 시작함'],
-      hint:['c8','c5','c3','c1','c2'], explain:'손수레 이동(단서 8) → 호스 꺾임(단서 5) → 기록과 실제의 차이(단서 3, 1) → 시듦(단서 2) 순서예요.' }
+    place:{ options:['수도꼭지·호스 연결부','도구 보관장 안','먼 구역으로 가는 호스','텃밭 가운데 구역','지하 수도 배관'], ok:2,
+      hint:['c4','c5','c6'], explain:'수도·연결부 정상(단서 4, 6) · 꺾인 호스(단서 5)' },
+    person:{ ok:'yujin', hint:['c7','c8'], explain:'손수레를 옮긴 사람(단서 7, 8)' },
+    coactor:{ ok:null, hint:['c8'], explain:'손수레는 유진 혼자 옮김(단서 8)' },
+    cause:{ options:['물을 안 주고 기록만 한 것','수돗물이 약해진 것','햇빛이 부족한 것','손수레 바퀴가 호스를 꺾은 것','호스 연결부에서 물이 샌 것'], ok:3,
+      hint:['c5','c7','c8','c10'], explain:'바퀴 자국(단서 7) · 진술(단서 8) · 펴 보니 물(단서 10)' },
+    seq:{ steps:['유진이 손수레 이동','바퀴가 호스를 누름','호스 꺾여 물이 약해짐','기록은 ✔, 먼 구역은 물 부족','며칠 뒤 식물이 시듦'],
+      hint:['c8','c5','c3','c1','c2'], explain:'손수레(단서 8) → 꺾임(단서 5) → 기록 vs 실제(단서 3, 1) → 시듦(단서 2)' }
   },
-  note:'유진은 도구를 정리하던 중 호스를 보지 못한 것이고, 서준도 기록대로 물을 주었어요. 기록이 맞아도 실제 결과는 다를 수 있으니 "결과까지 확인하기"가 중요해요.',
+  note:'기록이 ✔여도 결과는 다를 수 있어요. "결과까지 확인하기"!',
   keyPoint:'물주기 기록과 실제 흙의 습도 차이를 확인하고, 수도·호스·손수레 흔적을 연결해 원인을 추론했는지'
 }
 ];
 
-const SCORE = { place:15, person:15, coactor:10, cause:25, seq:35 };
+const SCORE = { place:25, person:25, coactor:15, cause:35 };
 const REL_COLORS = { '시간':'#4a6f8a', '장소':'#557a46', '인과':'#b5532d', '인물':'#7a4f86', '비교':'#9a7a2f' };
 const POST_QUESTIONS = [
   'AI가 어떤 정보를 가장 중요하게 활용했나요?',
@@ -1060,6 +1341,45 @@ const POST_QUESTIONS = [
   'AI의 판단이 타당한지 확인하려면 어떤 정보를 추가로 살펴봐야 할까요?',
   '실제 학교에서 비슷한 문제가 발생하면 어떤 절차로 확인하고 해결해야 할까요?'
 ];
+
+// AI 분석 카드에 쓰는 짧은 가설 이름
+const HYP_SHORT = {
+  case1:{ h1:'정리하며 바구니로 옮김', h2:'사물함에 두고 잊음', h3:'다른 반 학생이 가져감' },
+  case2:{ h1:'흙이 배수구를 막음', h2:'수도꼭지 고장', h3:'장난으로 배수구 막음', h4:'비커 씻다 물 넘침' },
+  case3:{ h1:'약한 자석 + 바람', h2:'학생이 떼어 냄', h3:'바람만', h4:'자석만' },
+  case4:{ h1:'매트 없어 빗물 들어옴', h2:'천장 누수', h3:'우산 물', h4:'카트 바퀴 물', h5:'장난으로 물 뿌림' },
+  case5:{ h1:'손수레가 호스를 꺾음', h2:'물 안 주고 기록만', h3:'수돗물이 약함', h4:'햇빛 부족', h5:'호스 연결부 누수' }
+};
+for (const c of CASES) c.hyps.forEach(h => { h.short = (HYP_SHORT[c.id] || {})[h.id] || h.title; });
+
+/* 인물과의 대화: [질문, 대답, 맞는 질문인가] — 맞는 질문을 해야 단서·정보를 들을 수 있어요 */
+const TALKS = {
+  case1:{
+    minjun:{ hi:'혹시 제 파란 색연필통 봤어요?', qs:[['색연필통을 마지막으로 어디서 썼어요?','수업이 끝나기 직전까지 공동 책상에서 썼어요. 그다음은 기억이 안 나요.',true],['색연필통은 무슨 색이에요?','파란색이에요. 제가 제일 아끼는 거예요.',false],['지금 기분이 어때요?','많이 속상해요. 꼭 찾고 싶어요.',false]] },
+    teacher:{ hi:'무엇이 궁금해요?', qs:[['미술 수업이 끝나고 무엇을 했나요?','바로 정리 활동을 했어요. 역할표대로 일을 나눴지요.',true],['오늘 점심 메뉴는 뭐예요?','하하, 그건 급식표를 보면 알 수 있어요.',false],['미술 시간 주제는 뭐였나요?','"내 꿈 그리기"였어요. 모두 열심히 그렸지요.',false]] },
+    seoa:{ hi:'저는 미술 도구 정리를 맡았어요.', qs:[['정리할 때 무엇을 했어요?','공동 책상에 남은 도구를 공동 바구니로 옮겼어요. 누구 것인지는 확인하지 못했어요.',true],['미술 시간은 재미있었어요?','네! 제 꿈을 그려서 재미있었어요.',false],['민준이와 친해요?','네, 같은 반 친구예요.',false]] }
+  },
+  case2:{
+    doyun:{ hi:'저는 실험 도구를 씻었어요.', qs:[['화분은 어떻게 씻었어요?','빨리 정리하고 싶어서, 흙 묻은 화분을 세면대에서 바로 씻었어요.',true],['실험은 재미있었어요?','네! 식물 관찰이 제일 재미있었어요.',false],['앞치마는 왜 입었어요?','옷이 젖을까 봐 입었어요.',false]] },
+    jimin:{ hi:'저는 실험 도구 정리를 맡았어요.', qs:[['화분은 누가 씻었어요?','도윤이가 씻었어요. 저는 비커와 시험관만 정리했어요.',true],['물이 넘치는 걸 봤어요?','아니요, 준비실에 있어서 못 봤어요.',false],['어떤 과목을 좋아해요?','과학을 제일 좋아해요!',false]] },
+    teacher:{ hi:'과학실 일을 조사하고 있군요.', qs:[['오늘 어떤 실험을 했나요?','3교시에 흙과 식물로 실험했어요. 정리는 학생들이 나눠서 했지요.',true],['세면대는 언제 생겼나요?','아주 오래전부터 있었어요.',false],['비커는 몇 개예요?','스무 개쯤 있어요.',false]] }
+  },
+  case3:{
+    hyunsu:{ hi:'저는 그때 복도를 지나가고 있었어요.', qs:[['창문이 열린 뒤에 무엇을 봤어요?','창문이 열리고 나서 게시판 종이들이 펄럭펄럭 흔들렸어요.',true],['어디에 가는 길이었어요?','화장실에 가는 길이었어요.',false],['현수의 작품도 걸려 있어요?','네, 왼쪽에 걸려 있어요!',false]] },
+    jimin:{ hi:'제가 게시판에 작품을 붙였어요.', qs:[['작품을 붙인 뒤에는 어땠어요?','그때는 잘 붙어 있었어요. 왜 떨어졌는지 저도 궁금해요.',true],['지민이의 작품은 어느 거예요?','왼쪽 아래에 있는 파란 그림이에요.',false],['그림 그리기를 좋아해요?','네, 정말 좋아해요!',false]] },
+    teacher:{ hi:'작품이 떨어져서 모두 속상해해요.', qs:[['게시판 자석은 괜찮았나요?','오른쪽 자석은 지난주 점검 때부터 힘이 약했어요.',true],['작품은 누가 그렸나요?','우리 반 친구들이 다 함께 그렸어요.',false],['전시는 언제 끝나요?','다음 주까지 해요.',false]] }
+  },
+  case4:{
+    sua:{ hi:'저는 아침에 현관에 있었어요.', qs:[['현관 매트는 왜 옮겼어요?','카트가 지나가게 옆으로 옮겼어요. 그런데 종이 쳐서 바로 교실로 갔어요.',true],['우산은 가져왔어요?','네, 노란 우산을 가져왔어요.',false],['비가 많이 왔어요?','네, 아침부터 많이 왔어요.',false]] },
+    staff:{ hi:'안녕하세요! 학교 시설을 돌보고 있어요.', qs:[['천장이나 벽에서 물이 새나요?','모두 점검했는데, 물이 샌 흔적은 없었어요.',true],['복도 청소는 언제 해요?','매일 오후에 해요.',false],['매트는 언제 샀어요?','작년에 새로 샀어요.',false]] },
+    hyunwoo:{ hi:'저는 체육 교구를 옮겼어요.', qs:[['카트가 지나간 뒤 매트는 어떻게 됐어요?','저는 카트를 옮기느라, 매트가 제자리로 돌아갔는지 확인하지 못했어요.',true],['카트로 무엇을 옮겼어요?','피구공과 콘을 옮겼어요.',false],['체육 시간을 좋아해요?','네, 제일 좋아해요!',false]] }
+  },
+  case5:{
+    teacher:{ hi:'텃밭 식물이 시들어서 걱정이에요.', qs:[['물은 계획대로 주었나요?','네, 계획표대로라면 모든 구역에 물이 충분히 갔어야 해요. 그래서 이상해요.',true],['어떤 식물을 심었나요?','상추와 방울토마토를 심었어요.',false],['텃밭은 언제 만들었나요?','올봄에 만들었어요.',false]] },
+    seojun:{ hi:'저는 텃밭 물주기를 맡았어요.', qs:[['물은 어떻게 줬어요?','기록표대로 매일 호스로 줬어요. 그런데 먼 구역 끝까지 가서 확인하지는 못했어요.',true],['모자는 어디서 샀어요?','할머니께서 사 주셨어요!',false],['식물 이름을 다 알아요?','상추는 알지만, 나머지는 잘 몰라요.',false]] },
+    yujin:{ hi:'저는 텃밭 도구 정리를 맡았어요.', qs:[['손수레는 어디에 뒀어요?','보관장으로 옮기다가 중간에 세워 뒀어요. 바닥에 호스가 있는 줄은 몰랐어요.',true],['장갑은 왜 꼈어요?','손에 흙이 묻을까 봐 꼈어요.',false],['도구는 몇 개예요?','열 개쯤 있어요.',false]] }
+  }
+};
 
 </script>
 <script>
@@ -1082,7 +1402,7 @@ const nj = (n, j) => ([2, 4, 5, 9].includes(n % 10) ? { 과:'와', 은:'는', �
    좌표: x = 뒷벽을 따라 오른쪽, z = 앞(카메라 쪽), y = 위 */
 
 const T = THREE;
-const VIEW = { W:1320, H:816 };
+const VIEW = { W:1600, H:900 };
 let GL = null, root = null, cur = null;
 
 function glRenderer(){
@@ -1244,7 +1564,7 @@ const A = {
     wbox(L, -6, -6, 0, L.w + 12, 8, 16, f); wbox(L, -6, L.h - 2, 0, L.w + 12, 8, 8, f); wbox(L, -6, 0, 0, 8, L.h, 8, f); wbox(L, L.w - 2, 0, 0, 8, L.h, 8, f);
     if (o.open){
       wbox(L, L.w * .5, 0, 18, L.w * .5, L.h, 2, '#bfe3ea', { transparent:true, opacity:.55 });
-      for (let i = 0; i < 7; i++) wbox(L, -14 + i * 10, -18, 8 + (i % 2) * 14 + i * 3, 10, L.h + 26 - i * 4, 4, i % 2 ? '#f08a6b' : '#f7a080');
+      const cu = wbox(L, -10, -6, 26, 46, L.h + 12, 6, '#f7a080'); cu.rotation.y = L.wall === 'B' ? .5 : -.5;   // 바람에 날리는 커튼 한 장
     } else {
       wbox(L, L.w/2 - 3, 0, 0, 6, L.h, 6, f);
       for (let i = 0; i < 6; i++) wbox(L, 0, L.h - 8 - i * 7, 6, L.w, 4, 7, '#fbf6e8');
@@ -1304,7 +1624,7 @@ const A = {
     mount(L, (g, W, H) => { rr(g, 0, 0, W, H, 0, '#c58a4e'); g.fillStyle = '#a8713d'; for (let x = 0; x < W; x += 46) g.fillRect(x, 0, 2, H); }, '#7a4a28', 5);
     const t = (u, h, c) => wbox(L, u, L.h - h - 16, 8, 6, h, 5, c);
     t(36, 165, '#8a5a34'); wbox(L, 16, L.h - 196, 8, 46, 12, 5, '#7f8b95'); t(106, 120, '#8a5a34'); wbox(L, 92, L.h - 166, 8, 34, 36, 4, '#aeb7bd');
-    wbox(L, 168, L.h - 112, 8, 62, 52, 22, '#3ea35a'); wbox(L, 228, L.h - 92, 8, 40, 8, 8, '#3ea35a'); t(L.w - 22, 96, '#8a5a34'); wbox(L, L.w - 32, L.h - 136, 8, 26, 30, 5, '#aeb7bd');
+    wbox(L, 168, L.h - 30, 4, 4, 18, 4, '#8a5a34'); wbox(L, 150, L.h - 96, 4, 50, 66, 26, '#3ea35a'); wbox(L, 140, L.h - 40, 4, 70, 8, 26, '#3ea35a'); t(L.w - 22, 96, '#8a5a34'); wbox(L, L.w - 32, L.h - 136, 8, 26, 30, 5, '#aeb7bd');
   },
 
   /* ───────── 바닥에 놓인 가구 ───────── */
@@ -1426,7 +1746,7 @@ const A = {
   },
   ballBasket(L){
     const C = ['#d9493f','#fff','#f7c94b','#2f7fc1','#ef7f3a','#3ea35a'];
-    [0,1].forEach(k => [0,1,2].forEach(i => [0,1].forEach(j => ball(L.x + 34 + i * 56, 30 + k * 50, L.z + 34 + j * 56 + k * 6, 27, C[(i + j * 2 + k * 3) % 6]))));
+    [0,1].forEach(k => [0,1,2].forEach(i => [0,1].forEach(j => ball(L.x + 40 + i * 52, 28 + k * 44, L.z + 42 + j * 52, 21, C[(i + j * 2 + k * 3) % 6]))));
     const b = '#6b7580';
     [[0,0],[L.w-5,0],[0,L.d-5],[L.w-5,L.d-5]].forEach(([a,c]) => box(L.x + a, 0, L.z + c, 5, L.h, 5, b));
     [10, L.h * .55, L.h].forEach(y => { box(L.x, y, L.z + L.d - 5, L.w, 4, 5, b); box(L.x, y, L.z, L.w, 4, 5, b); box(L.x + L.w - 5, y, L.z, 5, 4, L.d, b); box(L.x, y, L.z, 5, 4, L.d, b); });
@@ -1590,7 +1910,6 @@ function classDeco(){
   bookcase({ x:6, z:700, w:66, d:210, h:150, face:'x' });
   desk3d(130, 560); desk3d(350, 560); desk3d(570, 560, { cc:'#7fc06a' });
   plant(52, 56, 1.1);
-  cyl(640, 0, 40, 26, 58, '#7fb0d0', { top:30 });
 }
 function labDeco(){
   bookcase({ x:6, z:640, w:66, d:220, h:190, face:'x', c:'#78b49f' });
@@ -1603,7 +1922,7 @@ const LAYOUT = {
     classroom:{ room:ROOM.classroom, deco:classDeco, at:{
       door:{ wall:'L', a:420, y:0, w:112, h:210 }, window:{ wall:'L', a:100, y:96, w:270, h:130 }, clock:{ wall:'B', a:44, y:172, w:58, h:58 },
       board:{ wall:'B', a:130, y:90, w:400, h:136 }, timetable:{ wall:'B', a:560, y:90, w:104, h:136 }, locker:{ x:700, z:4, w:190, d:60, h:162 },
-      arttable:{ x:210, z:220, w:290, d:176, h:76 }, desk:{ x:610, z:270, w:130, d:126, h:100 }, minjun:{ foot:[110, 300] }, teacher:{ foot:[628, 170] } } },
+      arttable:{ x:210, z:220, w:290, d:176, h:76 }, desk:{ x:610, z:270, w:130, d:126, h:100 }, minjun:{ foot:[110, 300] }, teacher:{ foot:[820, 420] } } },
     storage:{ room:ROOM.storage, deco(){ stackBox(760, 20, '#e3b878'); stackBox(860, 90, '#d59a5a'); bookcase({ x:6, z:560, w:60, d:180, h:150, face:'x', c:'#8f6a42' }); plant(50, 90, .9, '#4faa55'); poster('L', 90, 110, 96, 96, '#fff8e6', '#ef7f3a'); }, at:{
       cabinet:{ x:4, z:220, w:76, d:230, h:196, face:'x' }, roles:{ wall:'B', a:80, y:82, w:120, h:150 }, shelf:{ x:240, z:4, w:230, d:66, h:206 }, record:{ wall:'B', a:500, y:100, w:90, h:122 },
       basket:{ x:320, z:290, w:190, d:130, h:66 }, seoa:{ foot:[610, 300] }, door:{ wall:'B', a:640, y:0, w:112, h:210 } } }
@@ -1612,7 +1931,7 @@ const LAYOUT = {
     lab:{ room:ROOM.lab, deco:labDeco, at:{
       schedule:{ wall:'L', a:370, y:88, w:116, h:140 }, sink:{ x:150, z:4, w:370, d:128, h:92, face:'z' }, faucet:{ box:[310, 92, 4, 56, 74, 64] }, drain:{ box:[292, 88, 44, 90, 6, 60] },
       puddle:{ x:170, z:150, w:330, d:150 }, door:{ wall:'B', a:640, y:0, w:112, h:210 }, labtable:{ x:300, z:400, w:340, d:130, h:86 }, doyun:{ foot:[640, 300] } } },
-    prep:{ room:ROOM.prep, deco(){ stackBox(760, 240, '#c9a468'); plant(56, 60, 1); poster('B', 60, 100, 100, 120, '#fff8e6', '#46a83f'); }, at:{
+    prep:{ room:ROOM.prep, deco(){ stackBox(880, 30, '#c9a468'); plant(56, 60, 1); poster('B', 60, 100, 100, 120, '#fff8e6', '#46a83f'); }, at:{
       door:{ wall:'L', a:520, y:0, w:112, h:210 }, guide:{ wall:'L', a:290, y:88, w:124, h:146 }, pots:{ x:170, z:280, w:300, d:110, h:94 }, worklog:{ wall:'B', a:210, y:96, w:96, h:128 },
       shelf:{ x:360, z:4, w:280, d:70, h:210, face:'z' }, jimin:{ foot:[580, 330] }, teacher:{ foot:[760, 160] } } }
   },
@@ -1675,7 +1994,7 @@ for (const c of CASES) for (const p of c.places){
 /* 현장 시점: 끌어서 이동, 확대·축소 */
 const VW = { x:0, z:0, zoom:1, tx:0, tz:0, tzoom:1, raf:0, onFrame:null };
 const CAM_P = new T.Vector3(760, 900, 1420), CAM_T = new T.Vector3(470, 20, 300);
-const ZOOM_MIN = .5, ZOOM_MAX = 1.22, FIT = 1.14;
+const ZOOM_MIN = .5, ZOOM_MAX = 1.22, FIT = 1.24;
 function applyView(cam){
   const off = new T.Vector3(VW.x, 0, VW.z);
   cam.position.copy(CAM_P).sub(CAM_T).multiplyScalar(FIT * VW.zoom).add(CAM_T).add(off).add(off.clone().multiplyScalar(.35));
@@ -1696,7 +2015,7 @@ function stepView(){
 }
 function kickView(){ clampView(); if (!VW.raf) VW.raf = requestAnimationFrame(stepView); }
 function setPan(x, z){ VW.tx = x; VW.tz = z; kickView(); }
-function setZoom(z){ VW.tzoom = z; kickView(); }
+function setZoom(z){ VW.tzoom = z; kickView(); if (typeof tutorDid === 'function') tutorDid('zoom'); }
 function resetView(){ VW.tx = VW.tz = 0; VW.tzoom = 1; kickView(); }
 /* 지금 시점으로 다시 그리고 인물·조사 영역을 맞춥니다 */
 function renderLive(){
@@ -1715,13 +2034,14 @@ function mountScene(c, p){
 }
 function hotLayerHTML(c, p){
   const hots = p.objects.map(ob => { const h = hotPath(ob, c.people); return h ? `<path class="hot ${ob.exit ? 'exit' : ''}" data-act="inspect" data-id="${ob.id}" d="${h.d}"><title>${esc(ob.name)}</title></path>` : ''; }).join('');
-  return `<svg class="hot-layer" viewBox="0 0 ${VIEW.W} ${VIEW.H}">${hots}</svg>`;
+  const tags = p.objects.filter(o => o.person).map(o => { const s = spriteBox(o, c.people); return `<div class="npc-name" data-act="inspect" data-id="${o.id}" style="left:${s.x + s.w/2}px; top:${s.y}px">${esc(c.people[o.person].name)}</div>`; }).join('');
+  return `<svg class="hot-layer" viewBox="0 0 ${VIEW.W} ${VIEW.H}">${hots}</svg>${tags}`;
 }
 function updateOverlays(c, p){
   for (const ob of p.objects){
     const el = document.querySelector(`.hot[data-id="${ob.id}"]`), h = el && hotPath(ob, c.people);
     if (h) el.setAttribute('d', h.d);
-    if (ob.person){ const sp = document.querySelector(`.sprite[data-foot="${ob.id}"]`); if (sp){ const s = spriteBox(ob, c.people); sp.style.cssText = `left:${s.x}px; top:${s.y}px; width:${s.w}px; height:${s.h}px`; } }
+    if (ob.person){ const sp = document.querySelector(`.sprite[data-foot="${ob.id}"]`); if (sp){ const s = spriteBox(ob, c.people); sp.style.cssText = `left:${s.x}px; top:${s.y}px; width:${s.w}px; height:${s.h}px`; const tg = document.querySelector(`.npc-name[data-id="${ob.id}"]`); if (tg){ tg.style.left = s.x + s.w/2 + 'px'; tg.style.top = s.y + 'px'; } } }
   }
 }
 
@@ -1951,7 +2271,6 @@ function facePaint(k){
   return (g, W, H) => {
     g.clearRect(0, 0, W, H);
     const cx = W / 2, ey = H * .55, dx = W * .07, A_ = !!k.adult;
-    if (!k.hat || k.hat === 'cap'){ const e = hairEdge(k.hs), L = cx - faceSpan(W), R = cx + faceSpan(W); g.filter = 'blur(3px)'; g.strokeStyle = 'rgba(130,70,40,.3)'; g.lineWidth = 9; g.beginPath(); for (let i = 0; i <= 60; i++){ const t = i / 60; g.lineTo(L + (R - L) * t, H * (e(t) + .018)); } g.stroke(); g.filter = 'none'; }
     [-1, 1].forEach(d => { const x = cx + d * dx * 1.55, y = H * .645, c = g.createRadialGradient(x, y, 1, x, y, 19); c.addColorStop(0, 'rgba(245,130,120,.62)'); c.addColorStop(1, 'rgba(245,130,120,0)'); g.fillStyle = c; g.beginPath(); g.ellipse(x, y, 19, 13, 0, 0, 7); g.fill(); });
     [-1, 1].forEach(d => {
       const x = cx + d * dx;
@@ -2219,10 +2538,13 @@ const ICON = {
 
 /* ───────── 상태 ───────── */
 const S = {
+  name:'',
   c:null, place:null, visited:[], got:[], lastNew:null,
   dialog:null, pendingSay:null, step:0, seenSteps:[],
-  rep:null, repStep:0, results:{}, nbSel:null
+  rep:null, repStep:0, results:{}, nbSel:null, guess:null, lastProgress:0, hintAt:0, blank:'place'
 };
+/* 조작법 안내: 처음 현장에 들어갈 때 꼭 한 번 */
+const TUTOR = { done:false, active:false, step:0, ok:false, timer:0 };
 
 function seededShuffle(arr, seed){
   let s = seed >>> 0; const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -2247,7 +2569,79 @@ const soundBtnHTML = () => `<button class="round sm sound-btn" data-act="sound" 
 function openModal(html, cls=''){ closeModal(true); const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal'; m.innerHTML = `<div class="paper ${cls}">${html}</div>`; stage.appendChild(m); }
 function closeModal(silent){
   const m = document.getElementById('modal'); if (m) m.remove();
+  if (!silent && S.fly){ const id = S.fly; S.fly = null; flyToBag(id); }
   if (!silent && S.pendingSay){ const p = S.pendingSay; S.pendingSay = null; if (p.sfx) SFX.play(p.sfx); note(p.text, p.mood); }
+}
+
+/* ───────── 이름 묻기 (이 창 안에서만 쓰고 어디에도 저장·전송하지 않아요) ───────── */
+const NAME_MAX = 6;
+const cleanName = v => { const s = [...v.replace(/\s+/g, ' ').trim()].slice(0, NAME_MAX).join('').trim(); return s.length > 2 ? s.replace(/님$/, '') : s; };
+/* 성은 떼고 "지우님"으로 부르기 (두 글자는 "지우"일 수도 있어서 그대로) */
+const SURNAMES = '김이박최정강조윤장임한오서신권황안송류유전홍고문양손배백허남심노하곽성차주우구나민진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용예경봉사부';
+function givenName(full){
+  const s = full.trim().split(' ').pop(), n = [...s].length;
+  if (!/^[가-힣]+$/.test(s) || n < 3) return s;
+  if (/^(남궁|제갈|독고|사공)/.test(s) || (n > 3 && /^(황보|선우|서문|동방)/.test(s))) return s.slice(2);
+  return SURNAMES.includes(s[0]) ? s.slice(1) : s;
+}
+const nm = () => givenName(S.name) || '친구';
+const nim = () => nm() + "님";
+/* 화면 자판: 마지막 글자를 풀어서 새 자모와 다시 합쳐요 (두벌식) */
+const KEY_ROWS = ['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ', 'ㅁㄴㅇㄹㅎㅗㅓㅏㅣ', 'ㅋㅌㅊㅍㅠㅜㅡ'];
+const KEY_SHIFT = { 'ㅂ':'ㅃ', 'ㅈ':'ㅉ', 'ㄷ':'ㄸ', 'ㄱ':'ㄲ', 'ㅅ':'ㅆ', 'ㅐ':'ㅒ', 'ㅔ':'ㅖ' };
+const V_CHO = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'], V_JUNG = [...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'], V_JONG = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+const V_PAIR = { 'ㅗㅏ':'ㅘ', 'ㅗㅐ':'ㅙ', 'ㅗㅣ':'ㅚ', 'ㅜㅓ':'ㅝ', 'ㅜㅔ':'ㅞ', 'ㅜㅣ':'ㅟ', 'ㅡㅣ':'ㅢ', 'ㄱㅅ':'ㄳ', 'ㄴㅈ':'ㄵ', 'ㄴㅎ':'ㄶ', 'ㄹㄱ':'ㄺ', 'ㄹㅁ':'ㄻ', 'ㄹㅂ':'ㄼ', 'ㄹㅅ':'ㄽ', 'ㄹㅌ':'ㄾ', 'ㄹㅍ':'ㄿ', 'ㄹㅎ':'ㅀ', 'ㅂㅅ':'ㅄ' };
+const V_SPLIT = Object.fromEntries(Object.entries(V_PAIR).map(([a, b]) => [b, a]));
+const hJoin = (c, v, j = '') => String.fromCharCode(0xAC00 + (V_CHO.indexOf(c) * 21 + V_JUNG.indexOf(v)) * 28 + V_JONG.indexOf(j));
+const hSplit = ch => { const n = ch.charCodeAt(0) - 0xAC00; return n < 0 || n > 11171 ? null : [V_CHO[Math.floor(n / 588)], V_JUNG[Math.floor(n % 588 / 28)], V_JONG[n % 28]]; };
+function hangulAdd(str, k){
+  const a = [...str], last = a.pop(); if (!last) return k;
+  const head = a.join(''), p = hSplit(last);
+  if (V_JUNG.includes(k)){
+    if (p && p[2]){ const s = V_SPLIT[p[2]]; return head + hJoin(p[0], p[1], s ? s[0] : '') + hJoin(s ? s[1] : p[2], k); }   // 받침이 다음 글자로
+    if (p) return head + (V_PAIR[p[1] + k] ? hJoin(p[0], V_PAIR[p[1] + k]) : last + k);
+    if (V_CHO.includes(last)) return head + hJoin(last, k);
+    return head + (V_PAIR[last + k] || last + k);
+  }
+  if (p && !p[2] && V_JONG.includes(k)) return head + hJoin(p[0], p[1], k);
+  if (p && p[2] && V_PAIR[p[2] + k]) return head + hJoin(p[0], p[1], V_PAIR[p[2] + k]);
+  return str + k;
+}
+function hangulBack(str){
+  const a = [...str], last = a.pop(); if (!last) return '';
+  const head = a.join(''), p = hSplit(last); if (!p) return head;
+  if (p[2]) return head + hJoin(p[0], p[1], V_SPLIT[p[2]] ? V_SPLIT[p[2]][0] : '');
+  return head + (V_SPLIT[p[1]] ? hJoin(p[0], V_SPLIT[p[1]][0]) : p[0]);
+}
+function renderName(){
+  setScreen(`<div class="main">
+    <img class="hero-art" src="${heroView()}" alt="" draggable="false">
+    <form class="paper name-card" id="nameForm" autocomplete="off">
+      <div class="name-top">${robot('happy', 170)}<div class="name-in"><h2>이름이 뭐예요?</h2>
+        <input id="nameInput" type="text" inputmode="none" maxlength="${NAME_MAX}" placeholder="이름" aria-label="이름" autocomplete="off" spellcheck="false" value="${esc(S.name)}"></div>
+        <button class="btn teal big" type="submit" id="nameGo">시작!</button></div>
+      <div class="kbd" id="kbd"></div>
+    </form></div>`);
+  const inp = document.getElementById('nameInput'), go = document.getElementById('nameGo'), kbd = document.getElementById('kbd');
+  const chk = () => { go.disabled = !cleanName(inp.value); };
+  let shift = false;
+  const draw = () => {
+    const key = (k, label, cls = '') => `<button type="button" class="key ${cls}" data-k="${k}">${label}</button>`;
+    const rows = KEY_ROWS.map(r => [...r].map(ch => { const c = shift && KEY_SHIFT[ch] || ch; return key(c, c, V_JUNG.includes(c) ? 'v' : ''); }).join(''));
+    kbd.innerHTML = `<div>${rows[0]}</div><div>${rows[1]}</div><div>${key('shift', '쌍자음', 'wide' + (shift ? ' on' : ''))}${rows[2]}${key('back', '⌫ 지우기', 'wide del')}</div>`;
+  };
+  // 손가락이 닿는 순간 바로 입력 (빠르게 쳐도 빠지지 않게)
+  kbd.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.key'); if (!b) return; e.preventDefault();
+    const k = b.dataset.k;
+    if (k === 'shift'){ shift = !shift; draw(); SFX.play('tap'); return; }
+    const v = k === 'back' ? hangulBack(inp.value) : hangulAdd(inp.value, k);
+    if ([...v].length > NAME_MAX){ SFX.play('locked'); return; }
+    inp.value = v; chk(); SFX.play('tap');
+    if (shift){ shift = false; draw(); }
+  });
+  draw(); inp.addEventListener('input', chk); chk(); inp.focus();
+  document.getElementById('nameForm').addEventListener('submit', e => { e.preventDefault(); const v = cleanName(inp.value); if (!v) return; S.name = v; SFX.play('unlock'); renderMain(); });
 }
 
 /* ───────── 메인 ───────── */
@@ -2260,17 +2654,17 @@ function renderMain(){
       ${done !== undefined ? `<span class="stamp done-stamp">해결 ${done}점</span>` : ''}
       <span class="stamp lv-${c.level}" style="align-self:flex-start">난이도 ${c.level}</span>
       <h3>${esc(c.title)}</h3>
-      <div class="meta">조사 장소 ${nPlaces}곳 · 단서 ${nAll}개 (필수 ${nReq})<br>${esc(c.core)}</div>
+      <div class="meta">📍 장소 ${nPlaces}곳 · 🔎 단서 ${nAll}개</div>
     </div>`;
   }).join('');
   setScreen(`<div class="main">
     <img class="hero-art" src="${heroView()}" alt="" draggable="false">
     <button class="btn ghost small help-btn" data-act="help">${ICON.book} 탐정 수칙</button>
     <div class="ribbon"><div class="logo-sub">초등 고학년 · AI 추론 수사대</div><h1 class="logo">우리 학교 탐정단</h1></div>
-    <div class="main-intro">${robot('happy', 84)}
-      <div class="bubble left">안녕하세요, 탐정님! 저는 부여의 백제금동대향로를 닮은 AI 로봇 조수 <b>부향이</b>예요. 단서는 탐정님이 찾고, 저는 정보 정리와 가설 비교를 도울게요. 최종 결론은 탐정님이 근거를 들어 직접 내려 주세요!</div>
-    </div>
-    <div class="cases">${cards}</div>
+    <div class="cases">${cards}<div class="robo-card">${robot('happy', 190)}<div><div class="bubble">${esc(nim())}이 찾고,<br>부향이가 정리!</div><button class="btn ghost small" data-act="rename">이름 바꾸기</button></div></div></div>
+
+
+
   </div>`);
 }
 
@@ -2287,7 +2681,7 @@ function startCase(id){
   const c = CASES.find(x => x.id === id);
   S.c = c; S.place = c.places[0].id; S.visited = [S.place]; S.got = []; S.step = 0; S.seenSteps = [0]; S.nbSel = null;
   S.rep = { place:null, person:null, coactor:null, cause:null, seq:[] }; S.repStep = 0;
-  S.dialog = null; S.note = null; S.thinkDone = {}; S.think = { i:0 };
+  S.dialog = null; S.note = null; S.anaSeen = {}; S.anaGot = -1; S.fly = null; S.asked = {}; S.hintLv = 0; S.thinkDone = {}; S.think = { i:0 }; S.guess = null; S.blank = 'place'; S.hintAt = 0;
   renderBrief();
 }
 /* 사건 파일 강조: **핵심 문제** , __살펴볼 곳·물건__ */
@@ -2302,10 +2696,8 @@ function briefHTML(c, inModal){
       <div class="fact"><b>${c.places.length}곳</b><span>조사 장소</span></div>
       <div class="fact"><b>${reqIds(c).length}개</b><span>필수 단서</span></div>
       <div class="fact"><b>${extIds(c).length}개</b><span>추가 단서</span></div>
-      <div class="fact"><b>${c.report.place.options.length}개</b><span>최종 선택지</span></div>
     </div>
-    ${inModal ? '' : `<div class="sec"><h4>조사 장소</h4><p>${c.places.map(p => esc(p.name)).join(' · ')}</p></div>
-    <div class="sec"><h4>수사 순서 (목표 약 5분 · 시간 제한은 없어요)</h4><div class="flow">${['현장 조사','단서 확인','AI 종합 분석','최종 추리','AI 평가'].map((t,i) => `<span><b>${i+1}</b>${t}</span>`).join('<em>→</em>')}</div></div>`}`;
+    ${inModal ? '' : `<div class="flow">${['🔎 찾기','🧠 AI와 분석','✅ 한 문장 결론'].map(t => `<span>${t}</span>`).join('<em>→</em>')}</div>`}`;
 }
 function renderBrief(){
   const c = S.c;
@@ -2314,7 +2706,7 @@ function renderBrief(){
     <div class="file paper"><div class="clip"></div>${briefHTML(c)}</div>
     <div class="side">
       <div class="paper people"><h4>사건 관련 인물</h4>${people}</div>
-      <div class="robot-talk">${robot('normal', 120)}<div class="bubble left">필수 단서 <b>${reqIds(c).length}개</b>를 모두 찾으면 <b>AI 종합 분석</b>을 시작할 수 있어요. 단서 위치는 표시되지 않으니, 수상해 보이는 곳을 직접 눌러 보세요!</div></div>
+      <div class="robot-talk">${robot('normal', 120)}<div class="bubble left">필수 단서 <b>${reqIds(c).length}개</b> 찾으면 → <b>함께 분석!</b><br>찾은 단서는 제가 바로 정리할게요.</div></div>
       <div style="display:flex; gap:12px; margin-top:auto">
         <button class="btn ghost" data-act="home">${ICON.home} 사건 목록</button>
         <button class="btn rust" style="flex:1" data-act="start">${ICON.search} 현장 조사 시작</button>
@@ -2349,36 +2741,104 @@ function renderInvestigate(){
       <div class="case-pill"><span class="lvdot lv-${c.level}">${c.level}</span>사건 ${c.no}. ${esc(c.title)}</div>
       <span class="sp"></span>
       <button class="round" data-act="brief-view">${ICON.file}<span>사건 파일</span></button>
-      <button class="round" data-act="notebook">${ICON.book}<span>탐정 수첩</span><i class="count" id="nbCount"></i></button>
+      <button class="round hint" data-act="hint">💡<span>힌트</span></button>
       <button class="round ai" data-act="analysis" id="anaBtn">${ICON.ai}<span>AI 분석</span></button>
       <button class="round ask" data-act="ask">${ICON.ask}<span>AI에게 질문</span></button>
     </div>
     <div class="scene-full" id="scene"></div>
     <div class="inv-left">
-      <div class="paper progress-box" id="progress"></div>
       <div class="paper robot-note" id="robotNote"></div>
       <div class="paper viewctl">
         <div class="vbtns"><button data-act="zoomout" title="축소">${ICON.minus}</button><button class="reset" data-act="zoomreset">처음 시점</button><button data-act="zoomin" title="확대">${ICON.plus}</button></div>
-        <small>화면을 끌면 시점이 움직여요</small>
+        <button class="howto" data-act="tutor-open">✋ 조작법 보기</button>
       </div>
       <div class="paper minimap" id="miniMap"></div>
     </div>
+    <div class="paper bag" id="bag"></div>
     <div class="dim" id="dim" data-act="dlg-close"></div>
     <div class="portrait" id="portrait"></div>
     <div class="talk" id="dialog" data-act="dlg-close"></div>
+    <div class="tutor" id="tutor"></div>
   </div>`);
   drawScene(); updateHud();
+  S.lastProgress = Date.now();
   if (S.note) note(S.note.text, S.note.mood);
-  else note(`${curPlace().intro} 단서 위치는 표시되지 않으니, 수상한 곳을 직접 눌러 보세요!`);
+  else note(`${nim()}, ${curPlace().intro} 수상한 곳을 톡 눌러 보세요!`);
+  if (!TUTOR.done) startTutor();
 }
-function drawScene(){
+
+/* ───────── 조작법 연습 (끌기 → 확대 → 누르기) ───────── */
+const TUTOR_STEPS = [
+  { key:'drag', title:'① 화면 끌기', text:'손가락으로 화면을 <b>꾹 누르고 밀어</b> 보세요.', anim:'hand-drag' },
+  { key:'zoom', title:'② 확대·축소', text:'왼쪽 <b>＋ −</b> 버튼(또는 두 손가락)을 눌러 보세요.', anim:'hand-zoom' },
+  { key:'tap', title:'③ 조사·이동', text:'물건·사람 <b>톡</b> → 🔍 조사<br>문·표지판에서 <b>➜</b> 표시 → 장소 이동', anim:'hand-tap' }
+];
+function startTutor(){ TUTOR.active = true; TUTOR.step = 0; renderTutor(); }
+function renderTutor(){
+  const el = document.getElementById('tutor'); if (!el) return;
+  if (!TUTOR.active){ el.innerHTML = ''; el.classList.remove('on'); stage.querySelector('.viewctl') && stage.querySelector('.viewctl').classList.remove('glow'); return; }
+  const st = TUTOR_STEPS[TUTOR.step], last = TUTOR.step === TUTOR_STEPS.length - 1;
+  TUTOR.ok = last; clearTimeout(TUTOR.timer);
+  if (!last) TUTOR.timer = setTimeout(() => { TUTOR.ok = true; const b = document.getElementById('tutorNext'); if (b){ b.disabled = false; b.textContent = '다음 ▶'; } }, 9000);
+  el.classList.add('on');
+  el.innerHTML = `<div class="tutor-card"><div class="tutor-head">${robot('happy', 54)}<b>조작 연습 ${TUTOR.step + 1}/3</b><span class="tdots">${TUTOR_STEPS.map((s, i) => `<i class="${i <= TUTOR.step ? 'on' : ''}"></i>`).join('')}</span></div>
+    <h3>${st.title}</h3><p>${st.text}</p>
+    <button class="btn teal small" id="tutorNext" data-act="tutor-next" ${last ? '' : 'disabled'}>${last ? '조사 시작! 🔍' : '해 보면 다음으로!'}</button></div>
+    <div class="tutor-hand ${st.anim}">☝️</div>`;
+  const vc = stage.querySelector('.viewctl'); if (vc) vc.classList.toggle('glow', st.key === 'zoom');
+}
+function tutorDid(key){
+  if (!TUTOR.active || TUTOR_STEPS[TUTOR.step].key !== key || TUTOR.ok) return;
+  TUTOR.ok = true; SFX.play('step');
+  const b = document.getElementById('tutorNext'); if (b){ b.disabled = false; b.textContent = '잘했어요! 다음 ▶'; b.classList.add('pulse'); }
+}
+function tutorNext(){
+  if (TUTOR.step < TUTOR_STEPS.length - 1){ TUTOR.step++; renderTutor(); return; }
+  TUTOR.active = false; TUTOR.done = true; clearTimeout(TUTOR.timer); resetView(); renderTutor();
+  S.lastProgress = Date.now();
+  note('준비 완료! 같이 단서를 찾아봐요. 막히면 제가 힌트를 줄게요.', 'happy');
+}
+
+/* ───────── 막히면 부향이가 먼저 힌트: 15초 → 말로, 25초 → 물건이 반짝 ───────── */
+const HINT_TALK = 15000, HINT_GLOW = 25000;
+function hintTarget(){
+  const c = S.c, p = curPlace(), open = o => o.clue && !has(o.clue) && !(o.requires && !has(o.requires));
+  const req = p.objects.find(o => open(o) && c.clues[o.clue].req), ext = p.objects.find(o => open(o));
+  if (req) return { ob:req, text:`💡 이 근처에 '${c.clues[req.clue].kind}' 단서가 있어요!` };
+  const other = c.places.find(pl => pl.id !== S.place && pl.objects.some(o => o.clue && c.clues[o.clue].req && !has(o.clue)));
+  if (other){ const ex = p.objects.find(o => o.exit === other.id) || p.objects.find(o => o.exit); return { ob:ex, text:`💡 '${other.name}'에 가 볼까요?` }; }
+  if (allReq()) return { ob:null, text:'💡 필수 단서 완료! AI 분석을 눌러 봐요.' };
+  if (ext) return { ob:ext, text:`💡 이 근처에 '${c.clues[ext.clue].kind}' 추가 단서가 있어요.` };
+  return { ob:null, text:'💡 다른 장소도 둘러봐요.' };
+}
+/* 힌트 버튼: 바로 단서를 반짝이게 */
+function hintNow(){
+  if (TUTOR.active) return;
+  clearHint(); const h = hintTarget(); S.hintLv = 2;
+  if (!h.ob){ note(h.text, 'happy'); return; }
+  const el = stage.querySelector(`.hot[data-id="${h.ob.id}"]`); if (el) el.classList.add('hinted');
+  note(h.ob.exit ? h.text + ' ✨' : '✨ 반짝이는 곳을 눌러 봐요!', 'happy');
+}
+function clearHint(){ S.hintLv = 0; stage.querySelectorAll('.hot.hinted').forEach(h => h.classList.remove('hinted')); }
+setInterval(() => {
+  if (!S.c || !document.querySelector('#stage > .inv') || document.getElementById('modal') || document.querySelector('.talk.on') || TUTOR.active) return;
+  const idle = Date.now() - S.lastProgress, h = hintTarget();
+  if (idle >= HINT_GLOW && S.hintLv < 2 && h.ob){
+    S.hintLv = 2; SFX.play('step'); note(`✨ ${nim()}, 반짝이는 곳을 눌러 봐요!`, 'happy');
+    const el = stage.querySelector(`.hot[data-id="${h.ob.id}"]`); if (el) el.classList.add('hinted');
+  } else if (idle >= HINT_TALK && !S.hintLv){
+    S.hintLv = 1; SFX.play('talk'); note(h.text, 'think');
+    const n = document.getElementById('robotNote'); if (n){ n.classList.remove('nudge'); void n.offsetWidth; n.classList.add('nudge'); }
+  }
+}, 2500);function drawScene(){
+  clearInfo();
   const p = curPlace(), c = S.c;
   mountScene(c, p);
   const sprites = p.objects.filter(o => o.person).map(o => {
     const s = spriteBox(o, c.people);
     return `<div class="sprite" data-foot="${o.id}" style="left:${s.x}px; top:${s.y}px; width:${s.w}px; height:${s.h}px">${charImg(o.person, Math.round(s.w), Math.round(s.h))}</div>`;
   }).join('');
-  document.getElementById('scene').innerHTML = `<canvas id="sceneCanvas" class="scene-art" width="${VIEW.W}" height="${VIEW.H}"></canvas>` + sprites + hotLayerHTML(c, p);
+  document.getElementById('scene').innerHTML = `<canvas id="sceneCanvas" class="scene-art" width="${VIEW.W}" height="${VIEW.H}"></canvas>` + ((hl, i) => hl.slice(0, i) + sprites + hl.slice(i))(hotLayerHTML(c, p), hotLayerHTML(c, p).indexOf('</svg>') + 6);   // 표시 테두리 → 인물 → 이름표 순서로 그려서 테두리가 인물을 덮지 않게
   VW.onFrame = () => updateOverlays(c, p);
   renderLive();
   lensCursor.classList.remove('exit');
@@ -2394,93 +2854,193 @@ function drawMiniMap(){
 function note(text, mood = 'normal'){
   S.note = { text, mood };
   const el = document.getElementById('robotNote'); if (!el) return;
-  el.innerHTML = `<div class="rn-head">${robot(mood, 54)}<b>부향이</b></div><p class="fade-in">${esc(text)}</p>`;
-}
-/* 이미 본 단서는 테두리 색을 바꿔 표시합니다 */
+  el.innerHTML = `<div class="rn-head">${robot(mood, 64)}<b>부향이</b></div><p class="typing"></p>`;
+  const p = el.querySelector('p'), chars = [...text]; let i = 0;
+  clearInterval(note.timer);
+  note.timer = setInterval(() => { if (!p.isConnected || i >= chars.length){ clearInterval(note.timer); p.classList.remove('typing'); return; } p.textContent += chars[i++]; }, 28);
+}/* 이미 본 단서는 테두리 색을 바꿔 표시합니다 */
 function markFound(){
   const p = curPlace();
   stage.querySelectorAll('.hot').forEach(el => { const ob = p.objects.find(o => o.id === el.dataset.id); el.classList.toggle('found', !!(ob && ob.clue && has(ob.clue))); });
 }
 /* 고른 물건의 테두리를 깜빡인 뒤 다음 동작을 합니다 */
-const BLINK_MS = 640;
+const BLINK_MS = 760;
 let blinking = false;
 function flashThen(id, next){
   const el = stage.querySelector(`.hot[data-id="${id}"]`);
   if (!el) return next();
   blinking = true; el.classList.add('flash');
-  setTimeout(() => { el.classList.remove('flash'); blinking = false; if (el.isConnected) next(); }, BLINK_MS);
+  const sc = document.createElement('div'); sc.className = 'scanning'; sc.innerHTML = '🧠 분석 중<i></i>';
+  stage.appendChild(sc); placeNear(sc, 18, id);
+  setTimeout(() => { el.classList.remove('flash'); sc.remove(); blinking = false; if (el.isConnected) next(); }, BLINK_MS);
 }/* 대화창: 화면 아래 둥근 말풍선 + 말하는 인물 크게 */
 function say(who, mood, text){
   S.dialog = { who, mood, text };
   const el = document.getElementById('dialog'); if (!el) return;
   const robo = who === 'robot';
   const name = robo ? '부향이 · AI 조수' : S.c.people[who].name;
-  el.innerHTML = `<div class="talk-box"><div class="talk-name ${robo ? 'robot' : ''}">${esc(name)}</div><div class="talk-text">${esc(text)}</div><div class="talk-next">▼</div></div>`;
+  el.innerHTML = `<div class="npc-bubble ${robo ? 'robot' : ''}"><div class="talk-name ${robo ? 'robot' : ''}">${esc(name)}</div><div class="talk-text">${esc(text)}</div></div><div class="tap-close">화면을 톡 → 대화 끝</div>`;
   document.getElementById('portrait').innerHTML = robo ? robot(mood, 330) : charImg(who, 420, 640);
   ['dialog','dim','portrait'].forEach(id => document.getElementById(id).classList.add('on'));
+  const iv = stage.querySelector('.inv'); if (iv) iv.classList.add('talking');
 }
-function closeTalk(){ ['dialog','dim','portrait'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('on'); }); }
+function closeTalk(){ ['dialog','dim','portrait'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('on'); }); const iv = stage.querySelector('.inv'); if (iv) iv.classList.remove('talking'); }
 function updateHud(){
   const c = S.c, rq = reqIds(c), ex = extIds(c);
   const nr = rq.filter(has).length, ne = ex.filter(has).length;
-  document.getElementById('progress').innerHTML =
-    `<div class="pg"><div class="pgh"><b>필수 단서</b><em>${nr} / ${rq.length}</em></div><span class="dots">${rq.map((k,i) => `<i class="${i < nr ? 'on' : ''}"></i>`).join('')}</span></div>`
-    + `<div class="pg ext"><div class="pgh"><b>추가 단서</b><em>${ne} / ${ex.length}</em></div><span class="dots">${ex.map((k,i) => `<i class="${i < ne ? 'on' : ''}"></i>`).join('')}</span></div>`
-    + `<div class="lock">${allReq() ? 'AI 분석을 시작할 수 있어요!' : `필수 단서 ${rq.length - nr}개 더 찾으면 AI 분석이 열려요`}</div>`;
-  document.getElementById('nbCount').textContent = S.got.length || '';
+  drawBag();
   markFound();
   const btn = document.getElementById('anaBtn');
   btn.disabled = !allReq(); btn.classList.toggle('ready', allReq());
 }
+/* 단서 아이템 그림 (제목 낱말로 고름) */
+const CLUE_ICONS = [[/진술/,'💬'],[/메모|쪽지/,'📝'],[/기상|날씨/,'🌧️'],[/햇빛/,'☀️'],[/우산/,'☂️'],[/시간표|일정표|기록|역할표|안내/,'📋'],[/바구니/,'🧺'],[/사물함|책상/,'🗄️'],[/거름망|배수/,'🕳️'],[/수도꼭지|연결/,'🚰'],[/호스/,'➰'],[/세면대|물기/,'💧'],[/화분|식물/,'🪴'],[/자석/,'🧲'],[/창문/,'🪟'],[/게시판|작품/,'🖼️'],[/발자국|신발/,'👣'],[/매트/,'🟫'],[/바퀴|손수레|카트/,'🛒']];
+const clueIcon = cl => (CLUE_ICONS.find(([r]) => r.test(cl.title)) || [0, '🔍'])[1];
+/* 단서 아이템 칸: 분석·보관함에서 같이 씀 */
+function clueTile(id, cls = ''){
+  const cl = S.c.clues[id];
+  return `<span class="ctile ${cl.req ? 'req' : 'ext'} ${cls}" data-act="clue" data-id="${id}" title="${esc(cl.title)}"><i>${clueIcon(cl)}</i><b>${cl.n}</b></span>`;
+}
+/* 오른쪽 단서 보관함 */
+function drawBag(){
+  const c = S.c, el = document.getElementById('bag'); if (!el) return;
+  const rq = reqIds(c), nr = rq.filter(has).length, ids = clueIds(c);
+  el.innerHTML = `<h4>🎒 단서 보관함</h4><div class="bagc"><span class="r">필수 ${nr}/${rq.length}</span><span class="e">추가 ${extIds(c).filter(has).length}/${extIds(c).length}</span></div>
+    <div class="slots">${ids.map(id => { const cl = c.clues[id];
+      return has(id) ? `<button class="slot2 got ${cl.req ? 'req' : 'ext'} ${S.lastNew === id ? 'newin' : ''}" data-act="clue" data-id="${id}" data-slot="${id}"><i>${clueIcon(cl)}</i><span>${esc(cl.title)}</span><b>${cl.n}</b></button>`
+        : `<div class="slot2 ${cl.req ? 'req' : 'ext'}" data-slot="${id}"><i>?</i><b>${cl.n}</b></div>`; }).join('')}</div>
+    <div class="lock">${allReq() ? '✅ AI 분석 열림!' : `필수 ${rq.length - nr}개 더 → AI 분석`}</div>`;
+}
+/* 단서를 보관함 칸으로 쏙 넣는 연출 */
+function flyToBag(id){
+  const slot = stage.querySelector(`[data-slot="${id}"]`); if (!slot) return;
+  const st = stage.getBoundingClientRect(), r = slot.getBoundingClientRect();
+  const f = document.createElement('span'); f.className = 'flyitem'; f.textContent = clueIcon(S.c.clues[id]);
+  stage.appendChild(f);
+  requestAnimationFrame(() => { f.style.transform = `translate(${(r.left - st.left) / scale + r.width / scale / 2 - 800}px, ${(r.top - st.top) / scale + r.height / scale / 2 - 450}px) scale(.45)`; f.style.opacity = '.9'; });
+  setTimeout(() => { f.remove(); slot.classList.add('newin'); SFX.play('pick'); }, 650);
+}
+/* 새 단서와 이어지는, 이미 찾은 단서들 */
+const linksOf = id => [...new Set(S.c.relations.filter(r => (r[0] === id && has(r[1])) || (r[1] === id && has(r[0]))).map(r => r[0] === id ? r[1] : r[0]))];
 function ripple(e){
   const sc = document.getElementById('scene'); if (!sc) return;
   const r = sc.getBoundingClientRect();
   const d = document.createElement('span'); d.className = 'ripple';
   d.style.left = (e.clientX - r.left) / scale + 'px'; d.style.top = (e.clientY - r.top) / scale + 'px';
+  const st = stage.getBoundingClientRect(); S.tap = [(e.clientX - st.left) / scale, (e.clientY - st.top) / scale];
   sc.appendChild(d); setTimeout(() => d.remove(), 600);
 }
 function inspect(id){
-  if (blinking) return;
+  if (blinking || TUTOR.active) return;
   const p = curPlace(); const ob = p.objects.find(o => o.id === id); if (!ob) return;
   if (ob.exit){
     SFX.play('door');
     S.place = ob.exit; if (!S.visited.includes(ob.exit)) S.visited.push(ob.exit);
+    S.lastProgress = Date.now(); clearHint();
     drawScene(); note(curPlace().intro); updateHud(); return;
   }
   SFX.play('inspect');
   flashThen(id, () => {
+    if (ob.person){ talkTo(ob); return; }
     if (ob.requires && !has(ob.requires)){ SFX.play('talk'); say('robot', 'think', ob.locked); return; }
     if (ob.clue){
       const isNew = !has(ob.clue);
-      if (isNew) S.got.push(ob.clue);
+      if (isNew){ S.got.push(ob.clue); S.fly = ob.clue; S.lastProgress = Date.now(); clearHint(); }
       const wasDone = isNew && allReq() && S.c.clues[ob.clue].req;
       SFX.play(isNew ? 'clue' : 'again');
       openZoom(ob.clue, isNew);
       updateHud();
-      if (wasDone) S.pendingSay = { who:'robot', mood:'happy', sfx:'unlock', text:`필수 단서 ${reqIds(S.c).length}개를 모두 찾았어요! 이제 오른쪽 위 'AI 분석' 버튼으로 종합 분석을 시작할 수 있어요. 추가 단서를 더 찾아보면 분석이 더 확실해져요.` };
-      else if (isNew) S.pendingSay = { who:'robot', mood:'happy', text:`'${S.c.clues[ob.clue].title}'을(를) 탐정 수첩에 저장했어요. 다른 곳도 살펴볼까요?` };
+      const lk = linksOf(ob.clue).map(k => S.c.clues[k].n);
+      if (wasDone) S.pendingSay = { who:'robot', mood:'happy', sfx:'unlock', text:'필수 단서 완료! 🎉 오른쪽 위 AI 분석에서 함께 정리해요.' };
+      else if (isNew) S.pendingSay = { who:'robot', mood:'happy', text: lk.length ? `단서 ${S.c.clues[ob.clue].n} 입력! 단서 ${lk.join('·')}와 연결됐어요 🔗` : `단서 ${S.c.clues[ob.clue].n} 입력! 아직 연결된 단서는 없어요.` };
       return;
     }
-    SFX.play('talk');
-    if (ob.person) say(ob.person, 'normal', ob.comment);
-    else say('robot', 'normal', ob.comment);
+    showInfo(ob.name, ob.comment, ob.id);
   });
 }
+/* ───────── 인물과 대화: 질문을 골라 묻기 ───────── */
+function talkTo(ob, ans){
+  const T = (TALKS[S.c.id] || {})[ob.id]; if (!T){ say(ob.person, 'normal', ob.comment); return; }
+  S.asked = S.asked || {}; const asked = S.asked[ob.id] || [];
+  say(ob.person, 'normal', ans ? ans.text : `${nim()}, ${T.hi}`);
+  const order = seededShuffle([...T.qs.keys()], S.c.no * 17 + ob.id.length);
+  const box = document.getElementById('dialog'); if (!box) return;
+  box.insertAdjacentHTML('beforeend', `<div class="me-area">${ans && ans.q ? `<div class="me-bubble"><b>🕵️ ${esc(nm())}</b>${esc(ans.q)}</div>` : ''}<div class="qchoices">${order.map(i => `<button class="qbtn ${asked.includes(i) ? 'used' : ''}" data-act="askp" data-o="${ob.id}" data-i="${i}">${esc(T.qs[i][0])}</button>`).join('')}</div></div>`);
+  if (ans && ans.badge){ const nb = box.querySelector('.npc-bubble'); if (nb) nb.insertAdjacentHTML('beforeend', `<div class="qbadge ${ans.good ? 'good' : 'bad'}">${ans.badge}</div>`); }
+}
+function askPerson(oid, i){
+  const p = curPlace(), ob = p.objects.find(o => o.id === oid), T = TALKS[S.c.id][oid], q = T.qs[i];
+  S.asked = S.asked || {}; (S.asked[oid] = S.asked[oid] || []).includes(i) || S.asked[oid].push(i);
+  let badge = q[2] ? '🧠 중요한 이야기!' : '🤔 사건과는 관계없는 이야기';
+  if (q[2] && ob.clue){
+    if (!has(ob.clue)){
+      S.got.push(ob.clue); S.lastProgress = Date.now(); clearHint(); SFX.play('clue');
+      const wasDone = allReq() && S.c.clues[ob.clue].req; updateHud(); setTimeout(() => flyToBag(ob.clue), 50);
+      const lk = linksOf(ob.clue).map(k => S.c.clues[k].n);
+      note(wasDone ? '필수 단서 완료! 🎉 AI 분석에서 함께 정리해요.' : lk.length ? `단서 ${S.c.clues[ob.clue].n} 입력! 단서 ${lk.join('·')}와 연결 🔗` : `단서 ${S.c.clues[ob.clue].n} 입력! 보관함에 넣었어요.`, 'happy');
+      badge = `🎒 단서 ${S.c.clues[ob.clue].n} 획득!`;
+    } else badge = '🎒 이미 들은 단서예요';
+  } else SFX.play(q[2] ? 'pick' : 'again');
+  talkTo(ob, { text:q[1], good:q[2], badge, q:q[0] });
+}
+/* 단서가 아닌 물건·빈 곳: 짧은 설명 카드 */
+function showInfo(name, text, id){
+  clearInfo();
+  const d = document.createElement('div'); d.className = 'infocard';
+  d.innerHTML = `<b>🔍 ${esc(name)}</b><p>${esc(text)}</p><small>🧠 단서는 아니에요</small>`;
+  stage.appendChild(d); placeNear(d, 22, id); SFX.play('tap');
+  showInfo.t = setTimeout(() => d.remove(), 4000);
+}
+function clearInfo(){ clearTimeout(showInfo.t); stage.querySelectorAll('.infocard').forEach(e => e.remove()); }
+/* 누른 곳 위에 두고, 위가 좁으면 아래에 둡니다. 위쪽 버튼·왼쪽 안내·오른쪽 보관함과 겹치지 않는 범위 안에서만 움직여요 */
+const SAFE = { l:264, r:1350, t:96, b:884 };
+/* 표시를 놓을 빈자리 찾기: 누른 물건·다른 물건·인물·이름표를 가장 덜 가리는 곳 (위 → 아래 → 옆 순서로 비교) */
+function stageBox(e){ const r = e.getBoundingClientRect(), s = stage.getBoundingClientRect(); return { l:(r.left - s.left) / scale, t:(r.top - s.top) / scale, r:(r.right - s.left) / scale, b:(r.bottom - s.top) / scale }; }
+const ovl = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+function placeNear(el, gap, id){
+  const [x, y] = S.tap || [800, 450], w = el.offsetWidth, h = el.offsetHeight;
+  const mine = e => id && (e.dataset.id === id || e.dataset.foot === id);
+  const all = [...stage.querySelectorAll('#scene .hot, #scene .sprite, #scene .npc-name')].map(e => { let b = stageBox(e); if (e.classList.contains('sprite')){ const m = (b.r - b.l) * .2; b = { l:b.l + m, t:b.t + (b.b - b.t) * .04, r:b.r - m, b:b.b }; } return { e, b }; }).filter(o => o.b.r > o.b.l && o.b.b > o.b.t);
+  const own = all.filter(o => mine(o.e)).map(o => o.b);
+  const T = own.length ? { l:Math.min(...own.map(b => b.l)), t:Math.min(...own.map(b => b.t)), r:Math.max(...own.map(b => b.r)), b:Math.max(...own.map(b => b.b)) } : { l:x - 4, t:y - 4, r:x + 4, b:y + 4 };
+  const others = all.filter(o => !mine(o.e));
+  const fit = (l, t) => { l = Math.max(SAFE.l, Math.min(SAFE.r - w, l)); t = Math.max(SAFE.t, Math.min(SAFE.b - h, t)); return { l, t, r:l + w, b:t + h }; };
+  const xs = [], ys = [];
+  for (let k = T.l - w; k <= T.r; k += 40) xs.push(k); xs.push(x - w / 2);
+  for (let k = T.t - h; k <= T.b; k += 30) ys.push(k); ys.push(y - h / 2);
+  const cands = [];
+  xs.forEach(cx => { cands.push([fit(cx, T.t - gap - h), 'up', 0]); cands.push([fit(cx, T.b + gap), 'down', 40]); });
+  ys.forEach(cy => { cands.push([fit(T.r + gap, cy), 'side', 80]); cands.push([fit(T.l - gap - w, cy), 'side', 80]); });
+  let best = null;
+  for (const [b, dir, pref] of cands){
+    let s = ovl(b, T) / Math.max(64, (T.r - T.l) * (T.b - T.t)) * 1e6 + pref;
+    for (const o of others){ const a = (o.b.r - o.b.l) * (o.b.b - o.b.t); s += ovl(b, o.b) / a * (o.e.classList.contains('hot') ? 3000 : 30000); }
+    s += Math.hypot((b.l + b.r) / 2 - x, (b.t + b.b) / 2 - y) * .4;
+    if (!best || s < best.s) best = { s, b, dir };
+  }
+  const { b, dir } = best;
+  const realDir = dir === 'side' ? 'side' : (b.b <= T.t + 1 ? 'up' : b.t >= T.b - 1 ? 'down' : 'side');
+  el.style.left = b.l + 'px'; el.style.top = b.t + 'px';
+  el.classList.remove('up', 'down', 'side'); el.classList.add(realDir);
+  el.style.setProperty('--tail', Math.max(34, Math.min(w - 34, x - b.l)) + 'px');
+}
+const EMPTY_LINES = ['특별한 건 없어 보여요.', '여기엔 단서가 없는 것 같아요.', '깨끗해요. 다른 곳을 볼까요?'];
+
 /* 단서 확대 화면 */
 function clueVisual(id){
   const cl = S.c.clues[id]; const f = findObj(id);
   if (cl.doc) return `<div class="docpaper"><h3>${esc(cl.doc.title)}</h3>${cl.doc.lines.map(l => `<div>${esc(l)}</div>`).join('')}</div>`;
   if (f && f.ob.person) return `<div class="speaker"><div class="zoom-person">${charImg(f.ob.person, 320, 520)}</div><div class="tag" style="font-size:20px; padding:6px 18px">${esc(S.c.people[f.ob.person].name)}의 이야기</div></div>`;
   return `<div class="lens"><img class="zoom-obj" src="${zoomView(S.c, f.place, f.ob)}" alt="" draggable="false"></div><div class="lens-handle"></div>`;}
-function aiBox(cl){
-  return `<div class="ai-box">${robot('think', 96)}<div><div class="say">${esc(cl.ai.say)}</div><dl>
-    <dt>정보 유형</dt><dd>${esc(cl.ai.type)}</dd>
-    <dt>관련 정보</dt><dd>${esc(cl.ai.related)}</dd>
-    <dt>추론 가능성</dt><dd>${esc(cl.ai.possible)}</dd>
-    <dt>추가 확인</dt><dd>${esc(cl.ai.check)}</dd></dl></div></div>`;
+/* 부향이가 단서를 처리하는 과정: 입력 → 분류 → 연결 → 다음 확인 */
+function aiBox(cl, id){
+  const lk = linksOf(id).map(k => S.c.clues[k].n);
+  const steps = [['입력', '✓'], ['분류', cl.kind], ['연결', lk.length ? '단서 ' + lk.join('·') : '아직 없음'], ['다음 확인', cl.ai.next]];
+  return `<div class="ai-box">${robot('think', 84)}<div class="ai-in"><div class="say">${esc(cl.ai.say)}</div>
+    <div class="aiflow">${steps.map(([k, v], i) => `<span class="af" style="animation-delay:${.15 + i * .35}s"><small>${k}</small>${esc(v)}</span>`).join('<em>›</em>')}</div></div></div>`;
 }
 function clueTags(cl){
-  return `<span class="tag ${cl.req ? 'req' : 'ext'}">${cl.req ? '필수 단서' : '추가 단서'}</span><span class="tag kind">${esc(cl.kind)}</span>${cl.cat.map(t => `<span class="tag cat">${esc(t)}</span>`).join('')}`;
+  return `<span class="tag ${cl.req ? 'req' : 'ext'}">${cl.req ? '필수' : '추가'}</span><span class="tag kind">${esc(cl.kind)}</span>`;
 }
 function openZoom(id, isNew){
   const cl = S.c.clues[id];
@@ -2490,8 +3050,8 @@ function openZoom(id, isNew){
       <h2>단서 ${cl.n}. ${esc(cl.title)}</h2>
       <div class="tags">${clueTags(cl)}</div>
       <div class="ctext">${esc(cl.text)}</div>
-      ${aiBox(cl)}
-      <div class="actions"><button class="btn green" data-act="close">${isNew ? '탐정 수첩에 저장하고 닫기' : '닫기'}</button></div>
+      ${aiBox(cl, id)}
+      <div class="actions"><button class="btn green" data-act="close">${isNew ? '🎒 보관함에 넣기' : '닫기'}</button></div>
     </div>`, 'zoom');
 }
 
@@ -2500,170 +3060,106 @@ function openNotebook(sel){
   const c = S.c; const ids = clueIds(c);
   if (sel) S.nbSel = sel;
   if (!S.nbSel || !has(S.nbSel)) S.nbSel = ids.find(has) || null;
-  const list = ids.filter(has).map(k => { const cl = c.clues[k]; return `<button class="nb-item ${cl.req ? '' : 'ext'} ${S.nbSel === k ? 'sel' : ''}" data-act="nbsel" data-id="${k}"><span class="num">${cl.n}</span><span><b>${esc(cl.title)}</b><br><span style="font-size:15px; color:#5a4636">${cl.req ? '필수' : '추가'} · ${esc(cl.kind)} · ${esc(findObj(k).place.name)}</span></span></button>`; }).join('')
+  const list = ids.filter(has).map(k => { const cl = c.clues[k]; return `<button class="nb-item ${cl.req ? '' : 'ext'} ${S.nbSel === k ? 'sel' : ''}" data-act="nbsel" data-id="${k}"><span class="num">${clueIcon(cl)}</span><b>${esc(cl.title)}</b></button>`; }).join('')
     + reqIds(c).filter(k => !has(k)).map(() => `<div class="nb-item unk"><span class="num">?</span><span>아직 찾지 못한 필수 단서</span></div>`).join('');
   let detail = `<div class="empty-msg">아직 수첩이 비어 있어요.<br>현장의 사물이나 사람을 눌러 단서를 찾아보세요!</div>`;
-  if (S.nbSel){ const cl = c.clues[S.nbSel]; detail = `<h3>단서 ${cl.n}. ${esc(cl.title)}</h3><div class="tags" style="display:flex; gap:8px; flex-wrap:wrap">${clueTags(cl)}<span class="tag cat">발견 장소: ${esc(findObj(S.nbSel).place.name)}</span></div><div class="ctext">${esc(cl.text)}</div>${aiBox(cl)}`; }
+  if (S.nbSel){ const cl = c.clues[S.nbSel]; detail = `<div class="nbbig">${clueIcon(cl)}</div><h3>${esc(cl.title)}</h3><div class="ctext">${esc(cl.text)}</div><div class="say1">🧠 ${esc(cl.ai.say)}</div>`; }
   const nr = reqIds(c).filter(has).length;
   openModal(`<div class="nb-head"><h2>탐정 수첩</h2><span class="tag req">필수 ${nr}/${reqIds(c).length}</span><span class="tag ext">추가 ${extIds(c).filter(has).length}/${extIds(c).length}</span><span style="flex:1"></span><button class="btn green small" data-act="close">닫기</button></div>
     <div class="nb-body"><div class="nb-list scroll">${list}</div><div class="nb-detail scroll">${detail}</div></div>`, 'nb');
 }
 
-/* ───────── AI 종합 분석 ───────── */
-const STEPS = ['정보 정리','관계 파악','가설 생성','가설 검증','잠정 결론'];
-const STEP_SAY = [
-  '먼저 모은 정보를 종류별로 나눴어요. "사실·기록·흔적"은 직접 확인한 정보이고, "진술"은 사람이 말한 것이라 다른 단서로 한 번 더 확인해야 해요.',
-  '단서와 단서 사이의 관계를 찾았어요. 시간 순서, 같은 장소, 원인과 결과, 같은 인물로 이어지는 단서를 선으로 연결했어요. 번호를 보며 관계를 읽어 보세요.',
-  '모은 정보로 사건을 설명할 수 있는 가능성을 여러 개 만들었어요. 아직 어느 것이 맞는지는 몰라요! 다음 단계에서 하나씩 검증할 거예요.',
-  '가설마다 뒷받침하는 근거, 맞지 않는 정보, 아직 확인하지 못한 내용을 나눠서 비교했어요. 단서 개수가 많다고 무조건 맞는 건 아니에요. 모순이 하나라도 있으면 다시 생각해야 해요.',
-  '지금까지 모은 정보로는 이 가설이 가장 타당해 보여요. 하지만 이건 "잠정" 결론이에요. 최종 보고서는 탐정님이 근거를 확인하고 직접 완성해 주세요!'
-];
+/* ───────── AI 종합 분석: 큰 글씨 4단계 (정리 → 가설 → 검증 → 결론) ───────── */
+const ANA_STEPS = ['가설','검증','결론'];
+const KINDS = ['사실','기록','흔적','진술'];
+const KIND_TIP = { '사실':'직접 봤어요', '기록':'적혀 있어요', '흔적':'자국이 남았어요', '진술':'확인 필요!' };
 function hypOrder(c){ return seededShuffle(c.hyps, c.no * 7 + 3); }
 function hypVerdict(h){
   const conGot = h.con.filter(has), supMiss = h.sup.filter(k => !has(k));
-  if (conGot.length) return { cls:'bad', t:'모순 발견\n가능성 낮음' };
-  if (h.best) return supMiss.length ? { cls:'ok', t:'가장 타당\n추가 확인 권장' } : { cls:'best', t:'가장 타당\n근거 충분' };
-  return { cls:'unk', t:'근거 부족\n추가 확인 필요' };
+  if (conGot.length) return { cls:'bad', t:'모순!' };
+  if (h.best) return supMiss.length ? { cls:'ok', t:'가장 그럴듯' } : { cls:'best', t:'가장 그럴듯' };
+  return { cls:'unk', t:'근거 부족' };
 }
+const hL = (c, h) => 'ABCDE'[hypOrder(c).indexOf(h)];
+const gotIds = () => clueIds(S.c).filter(has);
 function renderAnalysis(){
-  const c = S.c, st = S.step;
-  if (!S.seenSteps.includes(st)) S.seenSteps.push(st);
-  const pipe = ['정보 입력','정보 정리','관계 파악','가설 생성','가설 검증','결론 도출','결과 평가'];
-  const pipeHTML = pipe.map((t,i) => `<span class="${i === 0 || i - 1 < st ? 'done' : ''} ${i - 1 === st ? 'now' : ''}">${i+1}. ${t}</span>`).join('<em>→</em>');
-  const tabs = STEPS.map((t,i) => `<button class="step-tab ${i === st ? 'on' : ''} ${S.seenSteps.includes(i) ? 'seen' : ''}" data-act="astep" data-n="${i}"><b>${i+1}</b>${t}</button>`).join('');
-  let body = '';
-  if (st === 0) body = anaClassify(c);
-  if (st === 1) body = anaRelations(c);
-  if (st === 2) body = anaHyps(c);
-  if (st === 3) body = anaVerify(c);
-  if (st === 4) body = anaConclusion(c);
-  const prev = st > 0 ? `<button class="btn ghost small" data-act="astep" data-n="${st-1}">${ICON.prev} 이전</button>` : `<button class="btn ghost small" data-act="back-inv">${ICON.prev} 현장으로</button>`;
-  const next = st < 4 ? `<button class="btn teal" data-act="astep" data-n="${st+1}">다음 단계 ${ICON.next}</button>` : `<button class="btn ghost small" data-act="back-inv">${ICON.search} 현장 추가 조사</button><button class="btn rust" data-act="report">${ICON.pen} 최종 사건 보고서 작성</button>`;
+  const c = S.c, st = Math.min(S.step, 2), hs = hypOrder(c), best = hs.find(h => h.best);
+  S.step = st;
+  let body = '', say = '';
+  if (st === 0){
+    say = `${esc(nim())}은 어떤 게 맞을 것 같아요? ✋`;
+    body = `<div class="hcards n${hs.length}">${hs.map(h => `<button class="hcard ${S.guess === h.id ? 'guessed' : ''}" data-act="guess" data-id="${h.id}"><b class="hl">${hL(c, h)}</b><p>${esc(h.short)}</p></button>`).join('')}</div>`;
+  }
+  if (st === 1){
+    say = '✗가 있으면 의심!';
+    body = `<div class="hcards n${hs.length}">${hs.map(h => { const v = hypVerdict(h), ok = h.sup.filter(has).length, no = h.con.filter(has).length;
+      return `<div class="hcard v-${v.cls}"><b class="hl">${hL(c, h)}</b><p>${esc(h.short)}</p><div class="marks"><span class="mk ok">✓ ${ok}</span><span class="mk no">✗ ${no}</span></div></div>`; }).join('')}</div>`;
+  }
+  if (st === 2){
+    const g = hs.find(h => h.id === S.guess), miss = extIds(c).filter(k => !has(k)).length;
+    say = `결론은 ${esc(nim())}이 내려요!`;
+    body = `<div class="final"><div class="fbest"><small>🧠 부향이</small><b>${hL(c, best)}. ${esc(best.short)}</b>
+      ${g ? `<div class="vsl ${g.best ? 'same' : 'diff'}">✋ 내 예상 ${hL(c, g)} ${g.best ? '— 같아요 🤝' : '— 달라요 🤔'}</div>` : ''}
+      ${miss ? `<button class="btn ghost small" data-act="back-inv">🔎 단서 ${miss}개 더 찾기</button>` : ''}</div></div>`;
+  }
+  const prev = st > 0 ? `<button class="btn ghost" data-act="astep" data-n="${st-1}">${ICON.prev}</button>` : '';
+  const next = st < 2 ? `<button class="btn teal big" data-act="astep" data-n="${st+1}">다음 ${ICON.next}</button>` : `<button class="btn rust big" data-act="report">${ICON.pen} 결론 쓰기</button>`;
   setScreen(`<div class="ana">
-    <div class="topbar">${robot(st === 4 ? 'happy' : 'think', 56)}<span class="case-name">AI 종합 분석 — 사건 ${c.no}. ${esc(c.title)}</span><span class="sp"></span><button class="btn ghost small" data-act="ask">${ICON.ask} AI에게 질문</button><button class="btn ghost small" data-act="notebook">${ICON.book} 탐정 수첩</button><button class="btn ghost small" data-act="home">${ICON.home}</button></div>
-    <div class="pipeline">${pipeHTML}</div>
-    <div class="stepper">${tabs}</div>
-    <div class="ana-body">${body}</div>
-    <div class="limit-note">※ 실제 생성형 AI가 아니라, 미리 입력한 사건 정보와 규칙으로 <b>AI가 정보를 처리하는 과정</b>을 보여 주는 거예요.</div>
-    <div class="ana-foot">${robot(st === 4 ? 'happy' : 'think', 96)}<div class="talk-box static think"><div class="talk-name robot">부향이의 생각 <i id="thinkN"></i></div><div class="talk-text" id="thinkText"></div></div><div class="think-btns"><button class="btn teal small" id="thinkNext" data-act="think-next"></button><button class="btn ghost small" id="thinkAll" data-act="think-all">한 번에 보기</button></div>${prev}${next}</div>
+    <div class="topbar"><button class="btn gold" data-act="back-inv">${ICON.prev} 현장으로</button>${robot('think', 56)}<span class="case-name">AI 분석</span><span class="sp"></span><button class="btn ghost small" data-act="ask">${ICON.ask} 질문</button><button class="btn ghost small" data-act="home">${ICON.home}</button></div>
+    <div class="asteps">${ANA_STEPS.map((t,i) => `<button class="as ${i < st ? 'done' : ''} ${i === st ? 'now' : ''}" data-act="astep" data-n="${i}"><b>${i+1}</b>${t}</button>`).join('<em>›</em>')}</div>
+    <div class="abody">${body}</div>
+    <div class="afoot">${robot(st === 2 ? 'happy' : 'think', 90)}<div class="abubble">${say}</div>${prev}${next}</div>
   </div>`);
-  const lastT = thoughtsFor(c, st).length - 1;
-  S.think = { i:S.thinkDone[st] ? lastT : 0 };
-  applyThink();
-}
-function anaClassify(c){
-  const kinds = [['사실','직접 관찰한 상태'],['기록','문서·표에 적힌 내용'],['흔적','물건에 남은 자국'],['진술','사람이 말한 내용']];
-  const order = classOrder(c);
-  return `<div class="cols4">${kinds.map(([k,sub]) => {
-    const ids = clueIds(c).filter(id => has(id) && c.clues[id].kind === k);
-    return `<div class="col"><h4>${k} <small>${sub}</small></h4><div class="scroll" style="display:flex; flex-direction:column; gap:10px; min-height:0">${ids.map(id => { const cl = c.clues[id]; return `<div class="icard ${cl.req ? '' : 'ext'}" data-seq="${order.indexOf(id) + 1}" data-act="clue" data-id="${id}"><div class="n">단서 ${cl.n} · ${cl.req ? '필수' : '추가'}</div><div class="t">${esc(cl.title)}</div><div class="tags">${cl.cat.map(t => `<span class="tag cat">${esc(t)}</span>`).join('')}</div></div>`; }).join('') || '<div style="color:#7a8a84; font-size:16px">해당 정보 없음</div>'}</div></div>`;
-  }).join('')}</div>`;
-}
-function anaRelations(c){
-  const ids = clueIds(c), N = ids.length, W = 960, H = 470, cx = W/2, cy = H/2 + 6;
-  const pos = {}; ids.forEach((id,i) => { const a = -Math.PI/2 + i * 2*Math.PI/N; pos[id] = [cx + 375*Math.cos(a), cy + 188*Math.sin(a)]; });
-  let lines = '', marks = '', list = '';
-  c.relations.forEach(([a,b,k,label], i) => {
-    const ok = has(a) && has(b), col = ok ? REL_COLORS[k] : '#a9a29a';
-    const [x1,y1] = pos[a], [x2,y2] = pos[b];
-    lines += `<line data-seq="${i+1}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${ok ? 5 : 3}" ${ok ? '' : 'stroke-dasharray="8 8"'} opacity="${ok ? .9 : .6}"/>`;
-    const mx = (x1+x2)/2, my = (y1+y2)/2;
-    marks += `<g data-seq="${i+1}"><circle cx="${mx}" cy="${my}" r="15" fill="${ok ? col : '#d8d0c4'}" stroke="${INK}" stroke-width="2"/><text x="${mx}" y="${my+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${i+1}</text></g>`;
-    list += `<div class="rel-item ${ok ? '' : 'dim'}" data-seq="${i+1}"><span class="no" style="background:${ok ? col : '#a9a29a'}">${i+1}</span><span class="k" style="background:${ok ? col : '#a9a29a'}">${k}</span><span>${ok ? '' : '<b>[미확인]</b> '}단서 ${c.clues[a].n} ↔ 단서 ${c.clues[b].n}<br><b>${esc(label)}</b></span></div>`;
-  });
-  const nodes = ids.map(id => { const [x,y] = pos[id], cl = c.clues[id], g = has(id);
-    return `<g ${g ? `data-act="clue" data-id="${id}" style="cursor:pointer"` : ''}><rect x="${x-92}" y="${y-28}" width="184" height="56" rx="12" fill="${g ? (cl.req ? '#fff3e2' : '#e6f3f1') : '#efe9df'}" stroke="${g ? (cl.req ? '#b5532d' : '#4f8a8b') : '#a9a29a'}" stroke-width="3" ${g ? '' : 'stroke-dasharray="7 6"'}/>
-      <text x="${x}" y="${y-6}" text-anchor="middle" font-size="13" font-weight="800" fill="${g ? (cl.req ? '#b5532d' : '#3b6566') : '#8a8278'}">단서 ${cl.n}</text>
-      <text x="${x}" y="${y+15}" text-anchor="middle" font-size="${cl.title.length > 11 ? 13 : 15}" font-weight="700" fill="${g ? INK : '#8a8278'}">${g ? esc(cl.title) : '? 아직 못 찾음'}</text></g>`; }).join('');
-  const legend = Object.entries(REL_COLORS).map(([k,v]) => `<span style="display:inline-flex; align-items:center; gap:4px; margin-right:12px"><i style="width:22px; height:6px; background:${v}; display:inline-block; border-radius:3px"></i>${k}</span>`).join('');
-  return `<div class="rel-wrap"><div class="rel-graph"><svg viewBox="0 0 ${W} ${H+30}">${lines}${marks}${nodes}</svg><div style="position:absolute; left:14px; bottom:8px; font-size:15px; font-weight:700">${legend}<span style="color:#8a8278">점선 = 아직 확인 안 됨</span></div></div><div class="rel-list scroll">${list}</div></div>`;
-}
-function anaHyps(c){
-  const hs = hypOrder(c);
-  const cols = hs.length === 3 ? 3 : (hs.length === 4 ? 2 : 3);
-  return `<div class="hyp-grid scroll" style="grid-template-columns:repeat(${cols},1fr)">${hs.map((h,i) => `<div class="hyp" data-seq="${i+1}"><div class="h">가설 ${'ABCDE'[i]}</div><div class="ti">${esc(h.title)}</div><div class="de">${esc(h.desc)}</div></div>`).join('')}</div>`;
-}
-function anaVerify(c){
-  const hs = hypOrder(c), ids = gotIds(), last = ids.length + 1;
-  const tag = (html, n) => html.replace('<span ', `<span data-seq="${n}" `), none = `<span data-seq="${last}" style="color:#8a8278">없음</span>`;
-  const rows = hs.map((h,i) => {
-    const v = hypVerdict(h);
-    const sup = h.sup.filter(has).map(k => tag(chipC(k,'s'), ids.indexOf(k) + 1)).join('') || none;
-    const con = h.con.filter(has).map(k => tag(chipC(k,'c'), ids.indexOf(k) + 1)).join('') || none;
-    const miss = [...h.sup, ...h.con].filter(k => !has(k));
-    const unk = miss.map(() => `<span class="cc u" data-seq="${last}">찾지 못한 단서</span>`).join('') + h.unk.map(t => `<span class="unk-txt" data-seq="${last}">· ${esc(t)}</span>`).join('');
-    return `<tr><td><span class="hl">가설 ${'ABCDE'[i]}</span> <span class="ht">${esc(h.title)}</span></td><td>${sup}</td><td>${con}</td><td>${unk || none}</td><td style="text-align:center"><span class="verdict ${v.cls}" data-seq="${last}" style="white-space:pre-line">${v.t}</span></td></tr>`;
-  }).join('');
-  return `<div class="scroll" style="height:100%"><table class="vtable"><thead><tr><th>가설</th><th>맞는 단서</th><th>부딪히는 단서</th><th>아직 모르는 것</th><th style="text-align:center">AI 판단</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-function anaConclusion(c){
-  const hs = hypOrder(c), best = hs.find(h => h.best), idx = hs.indexOf(best);
-  const v = hypVerdict(best);
-  const missExt = extIds(c).filter(k => !has(k));
-  const others = hs.filter(h => !h.best).map(h => { const i = hs.indexOf(h); const con = h.con.filter(has); return `<li><b>가설 ${'ABCDE'[i]}</b> — ${esc(h.title)}: ${con.length ? con.map(k => chipC(k,'c')).join('') + '와(과) 맞지 않아요.' : '아직 근거가 부족해 판단을 미뤄요.'}</li>`; }).join('');
-  return `<div class="concl">
-    <div class="paper rep scroll"><h3>AI 분석 보고서 <span class="tag" style="vertical-align:middle">잠정</span></h3>
-      <p>현재 수집한 정보로 볼 때 가장 타당한 설명은</p>
-      <div class="best" data-seq="2">가설 ${'ABCDE'[idx]}. ${esc(best.title)}</div>
-      <p data-seq="2"><b>지지 근거:</b> ${best.sup.filter(has).map(k => chipC(k,'s')).join('')}</p>
-      <p data-seq="3"><b>근거 수준:</b> <span class="level" style="background:${v.cls === 'best' ? '#cfe6c6' : '#f6e3a8'}">${v.cls === 'best' ? '근거 충분' : '근거가 일부 부족함 — 추가 확인 권장'}</span></p>
-      <div data-seq="1"><p><b>다른 가설을 낮게 본 이유</b></p><ul style="margin:0; padding-left:24px; font-size:18px; line-height:1.7">${others}</ul></div>
-    </div>
-    <div class="paper warn scroll" data-seq="4"><h4>탐정님, 꼭 확인하세요!</h4><ul style="margin:0; padding-left:22px">
-      <li>이 결론은 <b>지금까지 모은 정보</b>에 따른 판단이에요. 정보가 바뀌면 결론도 바뀔 수 있어요.</li>
-      ${missExt.length ? `<li>아직 찾지 못한 <b>추가 단서가 ${missExt.length}개</b> 있어요. 현장으로 돌아가 더 조사하면 판단이 더 확실해져요.</li>` : '<li>추가 단서까지 모두 찾았어요. 근거가 탄탄해요!</li>'}
-      <li>부향이는 사건의 <b>순서</b>나 인물의 <b>역할</b>까지 정해 주지 않아요. 단서를 보고 직접 추리해 보세요.</li>
-      <li>AI의 판단도 틀릴 수 있어요. 근거가 정말 맞는지 스스로 검토하는 것이 진짜 탐정의 자세예요!</li></ul></div>
-  </div>`;
+  S.anaSeen = S.anaSeen || {};
+  if (!S.anaSeen[st]){ S.anaSeen[st] = true; const ab = stage.querySelector('.abody'); const th = document.createElement('div'); th.className = 'thinking'; th.innerHTML = `<div>${robot('think', 150)}<b>🧠 부향이가 ${['가설을 만드는', '단서를 맞춰 보는', '결론을 고르는'][st]} 중…</b><i></i></div>`; ab.appendChild(th); setTimeout(() => th.remove(), 1300); }
 }
 
 /* ───────── AI에게 질문하기 (정해진 질문 + 규칙으로 만든 답) ───────── */
 const plainChip = id => `<span class="cc s plain">단서 ${S.c.clues[id].n}</span>`;
-const gotIds = () => clueIds(S.c).filter(has);
 const ASK = [
   { group:'수사 도움받기', items:[
-    { id:'sum', q:'지금까지 알아낸 걸 정리해 줘.', a(){
+    { id:'sum', q:'지금까지 알아낸 걸 정리해 줄래요?', a(){
       const ids = gotIds(), n = k => ids.filter(i => S.c.clues[i].kind === k).length;
       return { used:ids, rule:'모은 단서를 사실·기록·흔적·진술로 나눠 개수를 세요.', level:ids.length ? 'part' : 'none',
-        ans: ids.length ? `지금 단서는 ${ids.length}개예요. 사실 ${n('사실')}개, 기록 ${n('기록')}개, 흔적 ${n('흔적')}개, 진술 ${n('진술')}개를 모았어요. 사건의 결론은 아직 내리지 않았어요.` : '아직 모은 단서가 없어서 정리할 내용이 없어요. 입력된 정보가 없으면 저도 답을 만들 수 없어요.' };
+        ans: ids.length ? `단서 ${ids.length}개: 사실 ${n('사실')} · 기록 ${n('기록')} · 흔적 ${n('흔적')} · 진술 ${n('진술')}. 결론은 아직이에요.` : '아직 단서가 없어요. 입력이 없으면 답도 없어요!' };
     } },
-    { id:'first', q:'어떤 단서부터 다시 보면 좋을까?', a(){
+    { id:'first', q:'어떤 단서부터 다시 보면 좋을까요?', a(){
       const ids = gotIds(), score = i => S.c.relations.filter(r => (r[0] === i && has(r[1])) || (r[1] === i && has(r[0]))).length;
       const best = ids.slice().sort((a, b) => score(b) - score(a))[0];
-      if (!best || !score(best)) return { used:ids, rule:'다른 단서와 연결이 가장 많은 단서를 골라요.', level:'none', ans:'아직 서로 이어지는 단서가 없어요. 단서를 조금 더 찾아 주세요.' };
-      return { used:[best], rule:'다른 단서와 연결이 가장 많은 단서를 골라요.', level:'part', ans:`'${S.c.clues[best].title}'을(를) 먼저 보면 좋겠어요. 지금 모은 단서 중 ${score(best)}개와 이어져요. 연결이 많다고 꼭 중요한 건 아니니, 내용도 직접 읽어 보세요.` };
+      if (!best || !score(best)) return { used:ids, rule:'다른 단서와 연결이 가장 많은 단서를 골라요.', level:'none', ans:'아직 이어지는 단서가 없어요.' };
+      return { used:[best], rule:'다른 단서와 연결이 가장 많은 단서를 골라요.', level:'part', ans:`'${S.c.clues[best].title}'부터! 다른 단서 ${score(best)}개와 이어져요.` };
     } },
-    { id:'link', q:'서로 이어지는 단서가 있어?', a(){
+    { id:'link', q:'서로 이어지는 단서가 있어요?', a(){
       const rs = S.c.relations.filter(r => has(r[0]) && has(r[1]) && r[2] !== '비교').slice(0, 3);
       return { used:[...new Set(rs.flatMap(r => [r[0], r[1]]))], rule:'두 단서의 시간·장소·인물·원인이 겹치는지 비교해요.', level:rs.length ? 'sure' : 'none',
-        ans: rs.length ? rs.map(r => `단서 ${S.c.clues[r[0]].n}${nj(S.c.clues[r[0]].n,'과')} 단서 ${S.c.clues[r[1]].n}${nj(S.c.clues[r[1]].n,'은')} ${r[2]} 관계로 이어져요.`).join(' ') + ' 왜 이어지는지는 탐정님이 생각해 보세요!' : '아직 이어지는 단서를 찾지 못했어요. 다른 사물도 조사해 보세요.' };
+        ans: rs.length ? rs.map(r => `단서 ${S.c.clues[r[0]].n}${nj(S.c.clues[r[0]].n,'과')} 단서 ${S.c.clues[r[1]].n}${nj(S.c.clues[r[1]].n,'은')} ${r[2]} 관계.`).join(' ') + ' 왜 이어질까요?' : '아직 없어요. 더 조사해 봐요!' };
     } },
-    { id:'conflict', q:'비교해 봐야 할 정보가 있어?', a(){
+    { id:'conflict', q:'비교해 봐야 할 정보가 있어요?', a(){
       const rs = S.c.relations.filter(r => has(r[0]) && has(r[1]) && r[2] === '비교').slice(0, 2);
       return { used:[...new Set(rs.flatMap(r => [r[0], r[1]]))], rule:'같은 일을 다르게 말하거나, 다른 설명을 지워 주는 단서 쌍을 찾아요.', level:rs.length ? 'sure' : 'none',
-        ans: rs.length ? rs.map(r => `단서 ${S.c.clues[r[0]].n}${nj(S.c.clues[r[0]].n,'과')} 단서 ${S.c.clues[r[1]].n}${nj(S.c.clues[r[1]].n,'을')} 나란히 놓고 비교해 보세요.`).join(' ') + ' 무엇이 다른지 찾으면 가능성을 줄일 수 있어요.' : '지금 모은 단서에서는 비교할 쌍을 찾지 못했어요.' };
+        ans: rs.length ? rs.map(r => `단서 ${S.c.clues[r[0]].n}${nj(S.c.clues[r[0]].n,'과')} 단서 ${S.c.clues[r[1]].n}${nj(S.c.clues[r[1]].n,'을')} 비교!`).join(' ') + ' 다른 점을 찾으면 가능성이 줄어요.' : '아직 비교할 단서가 없어요.' };
     } },
-    { id:'left', q:'아직 확인하지 못한 게 뭐야?', a(){
+    { id:'left', q:'아직 확인하지 못한 게 뭐예요?', a(){
       const c = S.c, left = reqIds(c).filter(k => !has(k)).length, ex = extIds(c).filter(k => !has(k)).length, unv = c.places.filter(p => !S.visited.includes(p.id));
       return { used:[], rule:'찾아야 할 단서 수와 찾은 단서 수, 가 본 장소를 비교해요.', level:'sure',
-        ans:`필수 단서는 ${left}개, 추가 단서는 ${ex}개 남았어요. ${unv.length ? `아직 '${unv.map(p => p.name).join("', '")}'에는 가 보지 않았어요.` : '장소는 모두 가 봤어요.'} 단서의 위치는 탐정님이 직접 찾아야 해서 알려 줄 수 없어요.` };
+        ans:`필수 ${left}개 · 추가 ${ex}개 남음. ${unv.length ? `안 가 본 곳: ${unv.map(p => p.name).join(', ')}` : '장소는 다 가 봤어요.'}` };
     } },
-    { id:'trust', q:'어떤 정보를 조심해서 봐야 해?', a(){
+    { id:'trust', q:'어떤 정보를 조심해서 봐야 해요?', a(){
       const v = gotIds().filter(i => S.c.clues[i].kind === '진술');
       return { used:v, rule:'사람이 말한 정보(진술)를 골라 “확인 필요” 표시를 붙여요.', level:v.length ? 'sure' : 'none',
-        ans: v.length ? `진술 ${v.length}개를 조심해서 봐 주세요. 거짓말이라는 뜻이 아니라, 기억은 틀릴 수 있으니 흔적이나 기록으로 한 번 더 확인하자는 뜻이에요.` : '아직 모은 진술이 없어요. 사람들에게 말을 걸어 보세요.' };
+        ans: v.length ? `진술 ${v.length}개 → 기록·흔적으로 한 번 더 확인!` : '아직 진술이 없어요. 사람에게 말을 걸어 봐요.' };
     } },
-    { id:'who', q:'누가 그랬는지 그냥 알려 줘!', a(){
-      return { used:[], rule:'결론을 바로 말하지 않고, 근거를 비교하도록 안내해요.', level:'none', ans:'그건 알려 주지 않을게요. 제가 답을 말하면 탐정님이 근거를 확인할 기회가 없어지니까요. 그리고 이 사건에 꼭 잘못한 사람이 있는 것도 아니에요. 단서를 모아 AI 분석으로 함께 비교해 봐요.' };
+    { id:'who', q:'누가 그랬는지 그냥 알려 주세요!', a(){
+      return { used:[], rule:'결론을 바로 말하지 않고, 근거를 비교하도록 안내해요.', level:'none', ans:nim() + ', 그건 비밀! 근거는 직접 확인해야 해요. 잘못한 사람이 꼭 있는 것도 아니에요.' };
     } }
   ] },
   { group:'AI에 대해 알아보기', items:[
-    { id:'how', q:'너는 어떻게 답을 만들어?', a(){ return { used:[], rule:'질문 → 정보 찾기 → 규칙 적용 → 답 만들기', level:'sure', ans:'질문을 읽고, 지금까지 입력된 단서를 찾아보고, 미리 정해 둔 규칙을 적용해서 답을 만들어요. 오른쪽에 보이는 ①~④가 바로 그 과정이에요.' }; } },
-    { id:'real', q:'너는 진짜로 생각하는 거야?', a(){ return { used:[], rule:'이 프로그램이 만들어진 방식을 그대로 설명해요.', level:'sure', ans:'사람처럼 생각하거나 느끼는 건 아니에요. 저는 이 게임 안의 사건 정보와 규칙으로 움직이는 프로그램이에요. 실제 AI도 데이터에서 찾은 규칙으로 답을 만들지만, 저보다 훨씬 복잡해요.' }; } },
-    { id:'wrong', q:'네 답은 항상 맞아?', a(){ return { used:[], rule:'입력 정보와 규칙의 한계를 확인해요.', level:'sure', ans:'아니요, 틀릴 수 있어요. 입력된 정보가 부족하거나 틀리면 제 답도 틀려요. 그래서 AI의 답은 근거를 직접 확인하고 판단해야 해요.' }; } },
-    { id:'many', q:'단서가 많은 쪽이 정답이야?', a(){ return { used:[], rule:'지지 단서 수보다 모순 여부를 먼저 봐요.', level:'sure', ans:'꼭 그렇지 않아요. 맞는 단서가 많아도 분명히 어긋나는 단서가 하나 있으면 그 설명은 다시 생각해야 해요. 개수보다 단서가 얼마나 직접 뒷받침하는지가 중요해요.' }; } },
-    { id:'unknown', q:'모르는 질문도 대답할 수 있어?', a(){ return { used:[], rule:'입력된 질문 목록 안에서만 답해요.', level:'sure', ans:'아니요. 저는 인터넷에 연결되어 있지 않고, 여기 있는 질문에만 답할 수 있어요. 모르는 걸 아는 척하지 않는 것도 AI에게 중요한 일이에요.' }; } },
-    { id:'privacy', q:'내 이름이나 답을 기억해?', a(){ return { used:[], rule:'게임에 저장되는 정보를 확인해요.', level:'sure', ans:'아니요. 이름을 묻지 않고, 답을 밖으로 보내지도 않아요. 게임 창을 닫으면 모두 지워져요. AI를 쓸 때는 개인정보를 함부로 입력하지 않는 습관이 중요해요.' }; } }
+    { id:'how', q:'부향이는 어떻게 답을 만들어요?', a(){ return { used:[], rule:'질문 → 정보 찾기 → 규칙 적용 → 답 만들기', level:'sure', ans:'질문 읽기 → 단서 찾기 → 규칙 적용 → 답! 위 ①~④가 그 과정이에요.' }; } },
+    { id:'real', q:'부향이는 진짜로 생각해요?', a(){ return { used:[], rule:'이 프로그램이 만들어진 방식을 그대로 설명해요.', level:'sure', ans:'사람처럼 생각하진 않아요. 사건 정보와 규칙으로 움직이는 프로그램이에요.' }; } },
+    { id:'wrong', q:'부향이의 답은 항상 맞아요?', a(){ return { used:[], rule:'입력 정보와 규칙의 한계를 확인해요.', level:'sure', ans:'틀릴 수 있어요! 정보가 부족하면 답도 틀려요. 근거를 꼭 확인!' }; } },
+    { id:'many', q:'단서가 많은 쪽이 정답이에요?', a(){ return { used:[], rule:'지지 단서 수보다 모순 여부를 먼저 봐요.', level:'sure', ans:'아니요! 부딪히는 단서 1개가 더 중요할 수 있어요.' }; } },
+    { id:'unknown', q:'모르는 질문도 대답할 수 있어요?', a(){ return { used:[], rule:'입력된 질문 목록 안에서만 답해요.', level:'sure', ans:'아니요. 인터넷 없이, 여기 있는 질문에만 답해요.' }; } },
+    { id:'privacy', q:'제 이름이나 답을 기억해요?', a(){ return { used:[], rule:'게임에 저장되는 정보를 확인해요.', level:'sure', ans:'이 창이 열려 있는 동안만 기억해요. 창을 닫으면 다 지워져요.' }; } }
   ] }
 ];
 const ASK_LEVEL = { sure:['확인된 내용','sure'], part:['일부만 확인됨','part'], none:['아직 알 수 없음','none'] };
@@ -2671,12 +3167,12 @@ function askItem(id){ for (const g of ASK) for (const it of g.items) if (it.id =
 function openAsk(sel){
   S.askSel = sel || null;
   const list = ASK.map(g => `<h4>${g.group}</h4>` + g.items.map(it => `<button class="ask-q ${it.id === sel ? 'sel' : ''}" data-act="askq" data-id="${it.id}">${esc(it.q)}</button>`).join('')).join('');
-  let right = `<div class="ask-empty">${robot('normal', 130)}<p>왼쪽에서 질문을 골라 주세요.<br>제가 <b>어떤 정보와 규칙으로</b> 답을 만드는지 함께 보여 드릴게요!</p></div>`;
+  let right = `<div class="ask-empty">${robot('normal', 130)}<p>질문을 골라 주세요!<br>제가 <b>어떻게</b> 답을 만드는지 보여 줄게요.</p></div>`;
   if (sel){
     const it = askItem(sel), r = it.a(), lv = ASK_LEVEL[r.level];
     right = `<div class="ask-steps">
       <div class="astep" style="animation-delay:.05s"><b>①</b><div><small>질문 읽기</small><p>“${esc(it.q)}”</p></div></div>
-      <div class="astep" style="animation-delay:.4s"><b>②</b><div><small>찾아본 정보</small><p>${r.used.length ? r.used.map(plainChip).join('') : '이번 질문은 단서 대신 게임에 입력된 규칙과 진행 상황을 봐요.'}</p></div></div>
+      <div class="astep" style="animation-delay:.4s"><b>②</b><div><small>찾아본 정보</small><p>${r.used.length ? r.used.map(plainChip).join('') : '규칙과 진행 상황'}</p></div></div>
       <div class="astep" style="animation-delay:.75s"><b>③</b><div><small>적용한 규칙</small><p>${esc(r.rule)}</p></div></div>
       <div class="astep ans" style="animation-delay:1.1s"><div class="ans-head">${robot(r.level === 'none' ? 'think' : 'happy', 62)}<small>④ 부향이의 답</small><span class="conf ${lv[1]}">${lv[0]}</span></div><p>${esc(r.ans)}</p></div>
     </div>`;
@@ -2685,109 +3181,57 @@ function openAsk(sel){
     <div class="nb-body"><div class="ask-list scroll">${list}</div><div class="ask-panel scroll">${right}</div></div>`, 'nb');
 }
 
-/* ───────── AI 분석: 부향이의 생각을 한 단계씩 ───────── */
-const KIND_THOUGHT = { '사실':'직접 확인한 상태라서 믿을 만한 정보로 분류해요.', '기록':'적힌 내용이에요. 실제로도 그랬는지는 다른 단서와 비교할게요.', '흔적':'물건에 남은 자국이에요. 왜 생겼는지는 다른 단서가 필요해요.', '진술':'사람의 말이에요. 기억은 틀릴 수 있으니 “확인 필요” 표시를 붙여요.' };
-const KINDS = ['사실','기록','흔적','진술'];
-const classOrder = c => KINDS.flatMap(k => clueIds(c).filter(id => has(id) && c.clues[id].kind === k));
-const hName = (c, h) => '가설 ' + 'ABCDE'[hypOrder(c).indexOf(h)];
-function thoughtsFor(c, st){
-  const list = [STEP_SAY[st]], clue = id => c.clues[id];
-  if (st === 0) classOrder(c).forEach(id => list.push(`단서 ${clue(id).n} '${clue(id).title}' → ${KIND_THOUGHT[clue(id).kind]}`));
-  if (st === 1) c.relations.forEach(([a, b, k, label]) => list.push(has(a) && has(b)
-    ? `단서 ${clue(a).n}${nj(clue(a).n,'과')} 단서 ${clue(b).n}${nj(clue(b).n,'을')} 나란히 놓아 봐요. '${k}' 규칙에 맞네요! → ${label}`
-    : `단서 ${clue(a).n}${nj(clue(a).n,'과')} 단서 ${clue(b).n}${nj(clue(b).n,'은')} 이어질 수도 있지만 한쪽을 아직 못 찾았어요. 점선으로 남겨 둘게요.`));
-  if (st === 2) hypOrder(c).forEach(h => { const s = h.sup.filter(has); list.push(s.length
-    ? `단서 ${s.map(i => clue(i).n).join(', ')}을(를) 설명할 수 있는 이야기를 만들어 봐요. → ${hName(c, h)}: ${h.title}`
-    : `뒷받침하는 단서는 없지만, 가능성을 놓치지 않으려고 일부러 후보에 넣어요. → ${hName(c, h)}: ${h.title}`); });
-  if (st === 3){
-    const hs = hypOrder(c);
-    gotIds().forEach(id => {
-      const ok = hs.filter(h => h.sup.includes(id)).map(h => hName(c, h).replace('가설 ', '')), no = hs.filter(h => h.con.includes(id)).map(h => hName(c, h).replace('가설 ', ''));
-      list.push(`단서 ${clue(id).n}${nj(clue(id).n,'을')} 모든 가설에 대 봐요. ` + (ok.length ? `가설 ${ok.join(', ')}와(과) 맞아요. ` : '') + (no.length ? `가설 ${no.join(', ')}와(과)는 부딪혀요!` : (ok.length ? '' : '직접 관련된 가설은 없네요.')));
-    });
-    const out = hs.filter(h => h.con.some(has)).map(h => hName(c, h).replace('가설 ', ''));
-    list.push(out.length ? `검사 끝! 가설 ${out.join(', ')}은(는) 맞지 않는 단서가 있어서 가능성을 낮춰요. 맞는 단서가 있어도 모순을 그냥 넘어가지 않아요.` : '검사 끝! 뚜렷하게 부딪히는 가설은 없어요.');
-  }
-  if (st === 4){
-    const hs = hypOrder(c), best = hs.find(h => h.best), miss = extIds(c).filter(k => !has(k)).length, out = hs.filter(h => !h.best).map(h => hName(c, h).replace('가설 ', ''));
-    list.push(`다른 가설 ${out.join(', ')}은(는) 모순이 있거나 근거가 부족해서 뒤로 미뤄요.`);
-    list.push(`남은 것은 ${hName(c, best)}예요. 모은 단서를 모순 없이 가장 많이 설명하니까요.`);
-    list.push(miss ? `하지만 못 찾은 추가 단서가 ${miss}개 있어요. 그 단서가 결과를 바꿀 수도 있으니 '근거 일부 부족'으로 표시해요.` : `추가 단서까지 모두 살펴봤어요. 그래서 '근거 충분'으로 표시해요.`);
-    list.push('그래도 이건 “지금 가진 정보로는 이렇다”는 잠정 결론이에요. 최종 판단은 탐정님이 해 주세요!');
-  }
-  return list;
-}
-function applyThink(){
-  const list = thoughtsFor(S.c, S.step), i = S.think.i, last = list.length - 1;
-  stage.querySelectorAll('[data-seq]').forEach(el => { const s = +el.dataset.seq; el.classList.toggle('seq-wait', s > i); el.classList.toggle('seq-now', s === i); });
-  const now = stage.querySelector('.rel-item.seq-now, .icard.seq-now'); if (now) now.scrollIntoView({ block:'nearest' });   // 칸이 길어도 지금 보는 항목이 보이게
-  const tt = document.getElementById('thinkText'); if (!tt) return;
-  tt.textContent = list[i]; tt.classList.remove('pop'); void tt.offsetWidth; tt.classList.add('pop');
-  document.getElementById('thinkN').textContent = `생각 ${i + 1} / ${last + 1}`;
-  const nx = document.getElementById('thinkNext'); nx.disabled = i >= last; nx.textContent = i >= last ? '생각 끝!' : '다음 생각 ▶';
-  document.getElementById('thinkAll').style.visibility = i >= last ? 'hidden' : 'visible';
-  if (i >= last) S.thinkDone[S.step] = true;
-}
-
-/* ───────── 최종 사건 보고서 ───────── */
+/* ───────── 최종 사건 보고서: 한 문장 결론 + 순서 ───────── */
 const REP_ITEMS = [
-  { k:'place', label:'사건 장소', q:'사건이 일어난 핵심 장소는 어디인가요?', help:'장소와 세부 위치까지 생각해 보세요.' },
-  { k:'person', label:'주요 관련 인물', q:'사건 전개에 가장 핵심적으로 관련된 인물은 누구인가요?', help:'"범인"을 찾는 것이 아니라, 사건의 흐름에 직접 관련된 사람을 고르는 거예요.' },
-  { k:'coactor', label:'공동 행동자', q:'주요 관련 인물과 함께 행동한 사람이 있나요?', help:'함께 행동한 사람이 없다면 "없음"을 고르세요. 목격자는 공동 행동자가 아니에요.' },
-  { k:'cause', label:'행동 목적 또는 발생 원인', q:'왜 이런 일이 일어났나요?', help:'고의가 아닌 실수, 시설 상태, 환경도 원인이 될 수 있어요.' },
-  { k:'seq', label:'사건 전개 순서', q:'사건이 일어난 순서대로 카드를 눌러 주세요.', help:'카드를 차례로 누르면 1, 2, 3… 번호가 붙어요. 번호가 붙은 카드를 다시 누르면 빠져요.' }
+  { k:'place', label:'장소', icon:'📍', empty:'장소?' },
+  { k:'person', label:'관련 인물', icon:'🧑', empty:'누구?' },
+  { k:'coactor', label:'함께한 사람', icon:'🤝', empty:'함께?' },
+  { k:'cause', label:'원인', icon:'💡', empty:'왜?' }
 ];
 function optOrder(item){ const c = S.c; const n = c.report[item].options.length; return seededShuffle([...Array(n).keys()], c.no * 13 + (item === 'place' ? 1 : 5)); }
 function seqOrder(){ const n = S.c.report.seq.steps.length; let o = seededShuffle([...Array(n).keys()], S.c.no * 31 + 9); if (o.every((v,i) => v === i)) o = o.reverse(); return o; }
 function answerText(k, val){
   const c = S.c, r = c.report;
   if (k === 'place' || k === 'cause') return val === null ? null : r[k].options[val];
-  if (k === 'person') return val === null ? null : (val === 'none' ? '해당 없음' : c.people[val].name);
+  if (k === 'person') return val === null ? null : (val === 'none' ? '관련 인물 없음' : c.people[val].name);
   if (k === 'coactor') return val === null ? null : (val === 'none' ? '없음' : c.people[val].name);
-  if (k === 'seq') return val.length === r.seq.steps.length ? `${val.length}단계 완성` : (val.length ? `${val.length} / ${r.seq.steps.length}단계 선택` : null);
+  if (k === 'seq') return val.length === r.seq.steps.length ? `${val.length}단계 완성` : (val.length ? `${val.length} / ${r.seq.steps.length}단계` : null);
 }
 const repDone = k => k === 'seq' ? S.rep.seq.length === S.c.report.seq.steps.length : S.rep[k] !== null;
+/* 결론 문장: 📍[장소]에서 🧑[인물](🤝 함께: [사람])의 행동으로, 💡[원인] 때문에 일어났어요. */
+function sentenceHTML(get, cls){
+  const b = k => { const it = REP_ITEMS.find(x => x.k === k), v = get(k); return `<button class="blank ${cls(k)} ${v ? 'filled' : ''}" data-act="blank" data-k="${k}">${it.icon} ${v ? esc(v) : it.empty}</button>`; };
+  return `${b('place')}에서 ${b('person')}<span class="sm">(${b('coactor')})</span>의 행동으로,<br>${b('cause')} 때문에 일어났어요.`;
+}
 function renderReport(){
-  const c = S.c, it = REP_ITEMS[S.repStep], r = c.report;
-  const side = REP_ITEMS.map((x,i) => { const a = answerText(x.k, S.rep[x.k]); return `<button class="rs-item ${i === S.repStep ? 'on' : ''}" data-act="rstep" data-n="${i}"><span class="ck ${repDone(x.k) ? 'ok' : ''}">${repDone(x.k) ? '✓' : i+1}</span><span><span class="q">${i+1}. ${x.label}</span><br><span class="a ${a ? '' : 'none'}">${a ? esc(a) : '아직 선택하지 않음'}</span></span></button>`; }).join('');
-  const allDone = REP_ITEMS.every(x => repDone(x.k));
-  let main = '';
-  if (it.k === 'place' || it.k === 'cause'){
-    main = `<div class="opts">${optOrder(it.k).map(i => `<button class="opt ${S.rep[it.k] === i ? 'sel' : ''}" data-act="pick" data-k="${it.k}" data-v="${i}"><span class="mk"></span>${esc(r[it.k].options[i])}</button>`).join('')}</div>`;
-  } else if (it.k === 'person' || it.k === 'coactor'){
-    const ppl = Object.entries(c.people).map(([id,p]) => `<button class="opt ${S.rep[it.k] === id ? 'sel' : ''}" data-act="pick" data-k="${it.k}" data-v="${id}"><span class="mk"></span>${headOf(id, 64)}<span>${esc(p.name)}<small>${esc(p.role)}</small></span></button>`);
-    const none = `<button class="opt ${S.rep[it.k] === 'none' ? 'sel' : ''}" data-act="pick" data-k="${it.k}" data-v="none"><span class="mk"></span><span>${it.k === 'person' ? '해당 없음' : '없음'}<small>${it.k === 'person' ? '특정 인물과 관련 없이 일어난 일' : '함께 행동한 사람이 없음'}</small></span></button>`;
-    main = `<div class="opts persons">${it.k === 'coactor' ? none + ppl.join('') : ppl.join('') + none}</div>`;
-  } else {
-    const steps = r.seq.steps, n = steps.length;
-    const slots = [...Array(n).keys()].map(i => { const v = S.rep.seq[i]; return `<div class="slot ${v !== undefined ? 'filled' : ''}"><span class="sn">${i+1}</span><span class="st">${v !== undefined ? esc(steps[v]) : ''}</span></div>`; }).join('<span class="seq-arrow">→</span>');
-    const pool = seqOrder().map(i => { const pos = S.rep.seq.indexOf(i); return `<button class="scard ${pos >= 0 ? 'used' : ''}" data-act="seq" data-v="${i}"><span class="badge">${pos >= 0 ? pos+1 : ''}</span>${esc(steps[i])}</button>`; }).join('');
-    main = `<div class="seq-slots">${slots}</div><div class="seq-pool" style="margin-top:6px">${pool}</div><div><button class="btn ghost small" data-act="seq-reset">${ICON.redo} 순서 다시 고르기</button></div>`;
-  }
-  const prev = S.repStep > 0 ? `<button class="btn ghost" data-act="rstep" data-n="${S.repStep-1}">${ICON.prev} 이전 항목</button>` : `<button class="btn ghost" data-act="back-ana">${ICON.prev} AI 분석 다시 보기</button>`;
-  const next = S.repStep < 4 ? `<button class="btn teal" data-act="rstep" data-n="${S.repStep+1}">다음 항목 ${ICON.next}</button>` : `<button class="btn rust" data-act="submit" ${allDone ? '' : 'disabled'}>${ICON.pen} 보고서 제출</button>`;
+  const left = REP_ITEMS.filter(x => !repDone(x.k)).length;
   setScreen(`<div class="rep-screen">
-    <div class="topbar"><span class="case-name">최종 사건 보고서 — 사건 ${c.no}. ${esc(c.title)}</span><span class="sp"></span><button class="btn ghost small" data-act="notebook">${ICON.book} 탐정 수첩</button><button class="btn ghost small" data-act="home">${ICON.home}</button></div>
-    <div class="rep-body">
-      <div class="paper rep-side"><h3>나의 보고서</h3>${side}
-        <button class="btn rust" style="margin-top:auto" data-act="submit" ${allDone ? '' : 'disabled'}>${ICON.pen} 보고서 제출</button>
-        <div style="font-size:15px; color:#5a4636; text-align:center">${allDone ? '모든 항목을 채웠어요. 제출해 볼까요?' : '5개 항목을 모두 채우면 제출할 수 있어요.'}</div></div>
-      <div class="paper rep-main"><div class="tag" style="align-self:flex-start">항목 ${S.repStep+1} / 5 · ${it.label}</div><h2>${it.q}</h2><div class="qhelp">${it.help}</div>${main}<div class="rep-nav">${prev}${next}</div></div>
-    </div></div>`);
+    <div class="topbar"><span class="case-name">✅ 한 문장 결론</span><span class="sp"></span><button class="btn ghost small" data-act="home">${ICON.home}</button></div>
+    <div class="paper rep-full"><div class="sent">${sentenceHTML(x => answerText(x, S.rep[x]), () => '')}</div><p class="rep-tip">빈칸을 톡!</p></div>
+    <div class="rep-foot"><button class="btn ghost big" data-act="back-ana">🧠 AI 분석</button>
+      <button class="btn rust big" data-act="submit" ${left ? 'disabled' : ''}>${ICON.pen} ${left ? `${left}칸 남음` : '제출!'}</button></div>
+  </div>`);
+}
+/* 빈칸을 누르면 고르는 창 */
+function openPick(k){
+  const c = S.c, r = c.report, it = REP_ITEMS.find(x => x.k === k);
+  let ch;
+  if (k === 'place' || k === 'cause') ch = optOrder(k).map(i => `<button class="opt ${S.rep[k] === i ? 'sel' : ''}" data-act="pick" data-k="${k}" data-v="${i}">${esc(r[k].options[i])}</button>`);
+  else {
+    const ppl = Object.entries(c.people).map(([id,p]) => `<button class="opt person ${S.rep[k] === id ? 'sel' : ''}" data-act="pick" data-k="${k}" data-v="${id}">${headOf(id, 56)}${esc(p.name)}</button>`);
+    const none = `<button class="opt ${S.rep[k] === 'none' ? 'sel' : ''}" data-act="pick" data-k="${k}" data-v="none">${k === 'person' ? '없음' : '없음 (혼자)'}</button>`;
+    ch = k === 'coactor' ? [none, ...ppl] : [...ppl, none];
+  }
+  openModal(`<h2>${it.icon} ${it.label}</h2><div class="pick-grid">${ch.join('')}</div>`, 'dlg pickdlg');
 }
 
 /* ───────── AI 평가 ───────── */
 function evaluate(){
-  const c = S.c, r = c.report, a = S.rep;
-  const n = r.seq.steps.length, seqOk = a.seq.filter((v,i) => v === i).length;
-  const coA = a.coactor === 'none' ? null : a.coactor;
+  const c = S.c, r = c.report, a = S.rep, coA = a.coactor === 'none' ? null : a.coactor;
   const items = [
-    { k:'place', ok: a.place === r.place.ok, pts: a.place === r.place.ok ? SCORE.place : 0 },
-    { k:'person', ok: a.person === r.person.ok, pts: a.person === r.person.ok ? SCORE.person : 0 },
-    { k:'coactor', ok: coA === r.coactor.ok, pts: coA === r.coactor.ok ? SCORE.coactor : 0 },
-    { k:'cause', ok: a.cause === r.cause.ok, pts: a.cause === r.cause.ok ? SCORE.cause : 0 },
-    { k:'seq', ok: seqOk === n, pts: Math.round(SCORE.seq * seqOk / n), part: seqOk }
-  ];
+    { k:'place', ok: a.place === r.place.ok }, { k:'person', ok: a.person === r.person.ok },
+    { k:'coactor', ok: coA === r.coactor.ok }, { k:'cause', ok: a.cause === r.cause.ok }
+  ].map(x => Object.assign(x, { pts: x.ok ? SCORE[x.k] : 0 }));
   return { items, total: items.reduce((s,x) => s + x.pts, 0) };
 }
 function correctText(k){
@@ -2797,56 +3241,27 @@ function correctText(k){
   if (k === 'coactor') return r.coactor.ok ? c.people[r.coactor.ok].name : '없음';
 }
 function renderResult(){
-  const c = S.c, ev = evaluate(), r = c.report;
+  const c = S.c, ev = evaluate();
   SFX.play(ev.total >= 90 ? 'great' : ev.total >= 60 ? 'good' : 'retry');
   S.results[c.id] = Math.max(S.results[c.id] || 0, ev.total);
   const rank = ev.total >= 90 ? '명탐정' : ev.total >= 70 ? '우수 탐정' : ev.total >= 50 ? '견습 탐정' : '수습 탐정';
-  const missExt = extIds(c).filter(k => !has(k));
-  const rows = ev.items.map((x,i) => {
-    const it = REP_ITEMS[i];
-    let mine;
-    if (x.k === 'seq') mine = `<b>내 선택</b>${S.rep.seq.length}단계 중 <b class="hit ${x.ok ? 'ok' : 'no'}">${x.part}단계</b>가 올바른 위치`;
-    else mine = `<b>내 선택</b>${esc(answerText(x.k, S.rep[x.k]))}${x.ok ? '' : `<br><b>정답</b>${esc(correctText(x.k))}`}`;
-    const hint = `<div class="res-hint">${r[x.k].hint.map(k => has(k) ? chipC(k,'s') : `<span class="cc u">단서 ${c.clues[k].n} (못 찾음)</span>`).join('')}</div>`;
-    return `<div class="res-row ${x.ok ? 'ok' : 'no'}"><div class="it">${i+1}. ${it.label}<small>${x.ok ? '정답과 일치' : '다시 검토해 봐요'}</small></div><div><div class="mine">${mine}</div>${hint}</div><div class="ex">${esc(r[x.k].explain)}</div><div class="pts">${x.pts}<small>/ ${SCORE[x.k]}점</small></div></div>`;
-  }).join('');
+  const okOf = k => ev.items.find(x => x.k === k).ok;
   const wrong = ev.items.filter(x => !x.ok);
-  const improve = wrong.length
-    ? wrong.map(x => `<b>${REP_ITEMS.find(y => y.k === x.k).label}</b> 단서 ${r[x.k].hint.map(k => c.clues[k].n).join(', ')}`).join(' · ')
-    : '모든 항목을 근거와 함께 정확하게 추리했어요!';
-  const timeline = r.seq.steps.map((s,i) => `<div><b>${i+1}</b>${esc(s)}</div>`).join('');
-  const robotLine = ev.total === 100 ? '완벽해요! 단서와 단서를 정확히 연결했어요. 탐정님의 추리가 제 분석보다 더 구체적이에요!'
-    : ev.total >= 70 ? '훌륭해요! 대부분을 근거로 추리했어요. 표시된 항목의 관련 단서를 다시 보면 더 완벽해질 거예요.'
-    : '좋은 시도예요! 틀린 항목과 연결된 단서를 다시 확인하고 한 번 더 추리해 볼까요?';
   setScreen(`<div class="res">
-    <div class="topbar"><span class="case-name">AI 평가 결과 — 사건 ${c.no}. ${esc(c.title)}</span><span class="sp"></span><button class="btn ghost small" data-act="notebook">${ICON.book} 탐정 수첩</button></div>
-    <div class="res-body">
-      <div class="paper res-score">
-        <div class="score-big">${ev.total}<small>/100</small></div><div class="rank">${rank}</div>
-        ${robot(ev.total >= 70 ? 'happy' : 'normal', 84)}<div class="bubble">${robotLine}</div>
-        <div class="res-count">단서: 필수 ${reqIds(c).length}/${reqIds(c).length} · 추가 ${extIds(c).length - missExt.length}/${extIds(c).length}</div>
-        <div class="res-actions">
-          <button class="btn teal small" data-act="retry">${ICON.pen} 다시 추리하기</button>
-          <button class="btn ghost small" data-act="restart">${ICON.redo} 처음부터 다시 조사</button>
-          <button class="btn ghost small" data-act="questions">${ICON.book} 생각 나누기 질문</button>
-          <button class="btn rust small" data-act="home">${ICON.home} 사건 목록으로</button>
-        </div>
-      </div>
-      <div class="paper res-main">
-        ${rows}
-        <div class="res-flow"><b>올바른 사건 전개</b><div class="timeline">${timeline}</div></div>
-        <div class="res-notes">
-          <div class="notebox"><h4>다시 볼 단서</h4>${improve}${missExt.length ? `<br>찾지 못한 추가 단서가 ${missExt.length}개 있어요.` : ''}</div>
-          <div class="notebox warm"><h4>생각해 볼 점</h4>${esc(c.note)}</div>
-        </div>
-        <div class="res-foot">※ 미리 정해 둔 정답 데이터와 규칙에 따른 자동 평가예요. 실제 생성형 AI의 자유 평가가 아니에요.</div>
-      </div>
+    <div class="topbar"><span class="case-name">결과</span><span class="sp"></span></div>
+    <div class="res2">
+      <div class="res-top"><div class="score-big">${ev.total}<small>점</small></div><div class="rank">${rank}</div>${robot(ev.total >= 70 ? 'happy' : 'normal', 96)}<div class="bubble">${esc(nim()) + (ev.total === 100 ? ', 완벽해요! 🤝' : ', 빨간 칸만 다시 봐요!')}</div></div>
+      <div class="paper res-sent"><small>✅ 정답</small><div class="sent">${sentenceHTML(correctText, k => okOf(k) ? 'ok' : 'no')}</div>
+        ${wrong.length ? `<div class="res-hint">🔎 다시 볼 단서 ${[...new Set(wrong.flatMap(x => c.report[x.k].hint))].map(k => has(k) ? clueTile(k) : '').join('')}</div>` : ''}</div>
+      <div class="res-actions"><button class="btn teal big" data-act="retry">${ICON.pen} 다시 쓰기</button><button class="btn ghost big" data-act="restart">${ICON.redo} 처음부터</button><button class="btn ghost big" data-act="questions">💬 생각 나누기</button><button class="btn rust big" data-act="home">${ICON.home} 사건 목록</button></div>
+      <div class="res-foot">💬 ${esc(c.note)}</div>
     </div></div>`);
 }
 
 /* ───────── 입력 처리 (클릭/터치) ───────── */
 const ACT = {
   help: () => helpModal(),
+  rename: () => renderName(),
   close: () => closeModal(),
   case: d => startCase(d.id),
   home: () => {
@@ -2854,13 +3269,17 @@ const ACT = {
     openModal(`<h2>사건 목록으로 돌아갈까요?</h2><p>지금 사건의 조사 내용은 초기화돼요.</p><div class="actions"><button class="btn ghost" data-act="close">계속 조사하기</button><button class="btn rust" data-act="home-yes">사건 목록으로</button></div>`, 'dlg');
   },
   'dlg-close': () => closeTalk(),
+  askp: d => askPerson(d.o, +d.i),
+  hint: () => hintNow(),
+  'tutor-next': () => tutorNext(),
+  'tutor-open': () => { if (!TUTOR.active) startTutor(); },
+  guess: d => { S.guess = S.guess === d.id ? null : d.id; stage.querySelectorAll('.hcard').forEach(h => h.classList.toggle('guessed', h.dataset.id === S.guess)); },
+  blank: d => openPick(d.k),
   ask: () => openAsk(),
   askq: d => openAsk(d.id),
   zoomin: () => setZoom(VW.tzoom - .13),
   zoomout: () => setZoom(VW.tzoom + .13),
   zoomreset: () => resetView(),
-  'think-next': () => { S.think.i++; applyThink(); },
-  'think-all': () => { S.think.i = thoughtsFor(S.c, S.step).length - 1; applyThink(); },
   sound: () => { SFX.on = !SFX.on; if (SFX.on) SFX.play('pick'); stage.querySelectorAll('.sound-btn').forEach(b => b.innerHTML = SFX.on ? ICON.soundOn : ICON.soundOff); },
   'home-yes': () => { closeModal(true); renderMain(); },
   start: () => renderInvestigate(),
@@ -2869,21 +3288,24 @@ const ACT = {
   clue: d => { if (has(d.id)) openZoom(d.id, false); },
   notebook: () => openNotebook(),
   nbsel: d => openNotebook(d.id),
-  analysis: () => { if (!allReq()) return; S.step = 0; renderAnalysis(); },
+  analysis: () => {
+    if (!allReq()) return;
+    if (S.anaGot !== S.got.length){ S.anaGot = S.got.length; S.anaSeen = {}; }   // 새 단서가 생겼으면 부향이가 다시 생각해요
+    renderAnalysis();   // 보던 단계부터 이어서
+  },
   astep: d => { S.step = +d.n; renderAnalysis(); },
-  'back-inv': () => { S.note = { mood:'normal', text:'다시 현장으로 왔어요. 아직 찾지 못한 추가 단서가 있는지 살펴볼까요?' }; renderInvestigate(); },
-  'back-ana': () => { S.step = 4; renderAnalysis(); },
-  report: () => { S.repStep = 0; renderReport(); },
-  rstep: d => { S.repStep = +d.n; renderReport(); },
-  pick: d => { const v = (d.k === 'place' || d.k === 'cause') ? +d.v : d.v; S.rep[d.k] = v; renderReport(); },
+  'back-inv': () => { clearHint(); S.note = { mood:'normal', text: clueIds(S.c).every(has) ? '단서를 모두 찾았어요! 언제든 AI 분석으로!' : `${nim()}, 남은 단서를 찾아봐요!` }; renderInvestigate(); },
+  'back-ana': () => { S.step = 2; renderAnalysis(); },
+  report: () => { S.blank = 'place'; renderReport(); },
+  pick: d => { const v = (d.k === 'place' || d.k === 'cause') ? +d.v : d.v; S.rep[d.k] = v; closeModal(true); renderReport(); const nx = ['place','person','coactor','cause'].find(k => S.rep[k] === null); if (nx) openPick(nx); },
   seq: d => { const v = +d.v, i = S.rep.seq.indexOf(v); if (i >= 0) S.rep.seq.splice(i, 1); else if (S.rep.seq.length < S.c.report.seq.steps.length) S.rep.seq.push(v); renderReport(); },
   'seq-reset': () => { S.rep.seq = []; renderReport(); },
   submit: () => { if (REP_ITEMS.every(x => repDone(x.k))) renderResult(); },
-  retry: () => { S.repStep = 0; renderReport(); },
+  retry: () => { S.blank = 'place'; renderReport(); },
   restart: () => startCase(S.c.id),
   questions: () => openModal(`<h2>생각 나누기 질문</h2><ol>${POST_QUESTIONS.map(q => `<li>${esc(q)}</li>`).join('')}</ol><div class="actions"><button class="btn green" data-act="close">닫기</button></div>`, 'dlg')
 };
-const ACT_SFX = { ask:'paper', askq:'pick', zoomin:'tap', zoomout:'tap', zoomreset:'tap', 'think-next':'pick', 'think-all':'step', help:'paper', close:'tap', case:'paper', home:'tap', 'home-yes':'tap', start:'door', 'brief-view':'paper', clue:'again', notebook:'paper', nbsel:'pick', analysis:'unlock', astep:'step', 'back-inv':'door', 'back-ana':'step', report:'paper', rstep:'step', pick:'pick', seq:'pick', 'seq-reset':'tap', submit:'submit', retry:'paper', restart:'paper', questions:'paper', 'dlg-close':'tap' };
+const ACT_SFX = { rename:'paper', hint:'step', askp:'tap', 'tutor-open':'paper', guess:'pick', blank:'tap', ask:'paper', askq:'pick', zoomin:'tap', zoomout:'tap', zoomreset:'tap', 'think-next':'pick', 'think-all':'step', help:'paper', close:'tap', case:'paper', home:'tap', 'home-yes':'tap', start:'door', 'brief-view':'paper', clue:'again', notebook:'paper', nbsel:'pick', analysis:'unlock', astep:'step', 'back-inv':'door', 'back-ana':'step', report:'paper', rstep:'step', pick:'pick', seq:'pick', 'seq-reset':'tap', submit:'submit', retry:'paper', restart:'paper', questions:'paper', 'dlg-close':'tap' };
 // 태블릿에서 길게 눌렀을 때 뜨는 메뉴 막기
 window.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -2891,6 +3313,7 @@ window.addEventListener('contextmenu', e => e.preventDefault());
 const DRAG = { pts:new Map(), moved:false, suppress:false };
 stage.addEventListener('pointerdown', e => {
   if (!e.target.closest('#scene')) return;
+  clearInfo();
   DRAG.pts.set(e.pointerId, [e.clientX, e.clientY]);
   if (DRAG.pts.size === 1) Object.assign(DRAG, { sx:e.clientX, sy:e.clientY, vx:VW.tx, vz:VW.tz, moved:false });
   if (DRAG.pts.size === 2){ const [a, b] = [...DRAG.pts.values()]; DRAG.d0 = Math.hypot(a[0]-b[0], a[1]-b[1]); DRAG.z0 = VW.tzoom; DRAG.moved = true; }
@@ -2901,7 +3324,7 @@ window.addEventListener('pointermove', e => {
   if (DRAG.pts.size === 1){
     const dx = (e.clientX - DRAG.sx) / scale, dy = (e.clientY - DRAG.sy) / scale;
     if (!DRAG.moved && Math.hypot(dx, dy) > 10) DRAG.moved = true;
-    if (DRAG.moved) setPan(DRAG.vx - dx * VW.tzoom * 1.05, DRAG.vz - dy * VW.tzoom * 1.5);
+    if (DRAG.moved){ tutorDid('drag'); } if (DRAG.moved) setPan(DRAG.vx - dx * VW.tzoom * 1.05, DRAG.vz - dy * VW.tzoom * 1.5);
   } else { const [a, b] = [...DRAG.pts.values()]; setZoom(DRAG.z0 * DRAG.d0 / Math.max(20, Math.hypot(a[0]-b[0], a[1]-b[1]))); }
 });
 const dragEnd = e => {
@@ -2914,7 +3337,11 @@ stage.addEventListener('wheel', e => { if (e.target.closest('#scene')){ e.preven
 stage.addEventListener('click', e => {
   if (DRAG.suppress || blinking) return;   // 테두리가 깜빡이는 동안의 터치는 무시
   const t = e.target.closest('[data-act]');
-  if (!t) { if (e.target.id === 'modal') closeModal(); return; }
+  if (!t) {
+    if (e.target.id === 'modal') closeModal();
+    else if (e.target.closest('#scene') && !TUTOR.active && !blinking){ const st = stage.getBoundingClientRect(); S.tap = [(e.clientX - st.left) / scale, (e.clientY - st.top) / scale]; showInfo('주변', EMPTY_LINES[Math.floor(Math.random() * EMPTY_LINES.length)]); }
+    return;
+  }
   if (t.disabled) return;
   if (ACT_SFX[t.dataset.act]) SFX.play(ACT_SFX[t.dataset.act]);
   const fn = ACT[t.dataset.act]; if (fn) fn(t.dataset, e, t);
@@ -2922,10 +3349,11 @@ stage.addEventListener('click', e => {
 
 /* 글꼴을 먼저 불러온 뒤 시작합니다 (3D 칠판·게시물 글씨에 쓰임) */
 function boot(){
-  try { glRenderer(); renderMain(); }
+  try { glRenderer(); renderName(); }
   catch (err){ console.error(err); stage.innerHTML = '<div class="no-gl paper"><h2>3D 화면을 켤 수 없어요</h2><p>Microsoft Edge나 Chrome 최신 버전으로 열어 주세요. 그래도 안 되면 브라우저 설정의 “그래픽 가속 사용”을 켜 주세요.</p></div>'; }
 }
 document.fonts.load('32px Jua', '한글').then(boot, boot);
+
 </script>
 </body>
 </html>

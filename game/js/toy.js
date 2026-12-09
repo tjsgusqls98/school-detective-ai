@@ -87,7 +87,6 @@ function facePaint(k){
   return (g, W, H) => {
     g.clearRect(0, 0, W, H);
     const cx = W / 2, ey = H * .55, dx = W * .07, A_ = !!k.adult;
-    if (!k.hat || k.hat === 'cap'){ const e = hairEdge(k.hs), L = cx - faceSpan(W), R = cx + faceSpan(W); g.filter = 'blur(3px)'; g.strokeStyle = 'rgba(130,70,40,.3)'; g.lineWidth = 9; g.beginPath(); for (let i = 0; i <= 60; i++){ const t = i / 60; g.lineTo(L + (R - L) * t, H * (e(t) + .018)); } g.stroke(); g.filter = 'none'; }
     [-1, 1].forEach(d => { const x = cx + d * dx * 1.55, y = H * .645, c = g.createRadialGradient(x, y, 1, x, y, 19); c.addColorStop(0, 'rgba(245,130,120,.62)'); c.addColorStop(1, 'rgba(245,130,120,0)'); g.fillStyle = c; g.beginPath(); g.ellipse(x, y, 19, 13, 0, 0, 7); g.fill(); });
     [-1, 1].forEach(d => {
       const x = cx + d * dx;
